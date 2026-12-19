@@ -1,0 +1,139 @@
+# History
+
+How this project got to where it is, oldest round first. For every round: what was built, the question it asked, what the designer said, and why the next round changed direction.
+
+Read this before planning a round. Nothing listed under "Rejected directions" is to be proposed again. The orchestrator adds the new entry at the end of each round, and records the designer's decisions and his reasons when he gives them.
+
+## 01 · Cellar level
+
+**Built.** A short first-person level in an abandoned cheese cellar: five rooms and a hallway, lit by a carried torch. The player has a sword and a fireball. Deep inside, a boy hacks at the growth with a lantern on the ground beside him. The growth blocks passages, shrinks where it is hit and regrows.
+
+**Question.** How should the growth react to fire and blade in a way that is cheap, reusable, and could later be rebuilt at high-end quality?
+
+**Designer's feedback.**
+- Drop the level and the boy for now. Build an empty gym with many walls, and growth of different shapes and thickness between them, such as a wall or a blob.
+- No regrowth in front of the player: in the setting it takes far longer. Moving effects on the wound are enough.
+- Judge everything as a realistic-looking fantasy game at high-end quality with a reasonable shipping budget.
+- Watch for things that look odd at that quality, such as the player clipping into the growth.
+- Show a range from cheap to somewhat expensive, taking cues from mid- and high-budget games.
+- Keep each iteration as a separate, archived release.
+
+**Why the next round changed.** The level mixed too many things. He wanted to isolate the reaction itself and compare many constructions side by side.
+
+## 02 · Reaction gym
+
+**Built.** One empty hall with eight gates, each blocked by growth built a different way: a valve, hanging tendrils, lobes, three layered membranes of increasing depth, and a blob. Nothing regrows; wounds only have moving effects.
+
+**Question.** Which construction holds up visually and on budget, from cheap to more expensive, without problems such as the player clipping into it?
+
+**Designer's feedback.**
+- The gym is too dark, and no light toggle is needed. The only focus is how the growth reacts.
+- The valve, the tendrils and the lobes are more promising than the membranes and the blob.
+- Ground the design in real-world experience, with some abstraction.
+- The growth is the taisui of folklore: closer to a fungus, but it looks like flesh. Its ambiguity is an advantage. It can be rubbery, fungal, fleshy or a little fantastical.
+- It need not be a gate. It can be a continuous tunnel that gets denser toward a core.
+- Make openings to pass through. Do not delete the growth.
+- Fire has the stronger effect. Hacking alone should do nothing.
+- Reaching the boy is a traversal challenge: fire first to make space, then jump, squeeze, climb or crouch. The animation can be cheap.
+- Added later: fire only works for a while and the growth closes behind the player; blades thicken it; it looks like raw liver and feels like a wet sponge.
+
+**Why the next round changed.** The goal moved from "remove a blocker" to "open a way through and use a movement verb", and the material was pinned to the taisui.
+
+## 03 · Traversal course
+
+**Built.** One tunnel turning from brick to growth, with six stations. Fire makes the growth recoil, shrink, shrivel, tighten or swell for a few seconds. The player then squeezes, crouches, climbs or jumps past before it closes. Blades only make it thicker.
+
+**Question.** Can fire plus a movement verb, combined with the cellar's structure, make small traversal puzzles?
+
+**Designer's feedback.**
+- The ideas were on brief, but too mechanical: single shapes changing size on a timer. Fine for a low-poly retro game, too gamey at high-end quality.
+- Stop coding and collect film and game references to narrow the direction.
+- On the references: a horror game set on an oil rig is the closest visually. Two science-fiction horror games that block paths with biomass are the closest as a gameplay prop, and they are cheap and gamey. A swarm of small creatures fleeing fire feels off.
+- No dynamic morphing of the mass: too expensive, and not a fit for the level he imagines.
+- Design from the start, with these requirements:
+  - One consistent organism above and below ground.
+  - A chunk of meat in a room that grows to divide it, leaving a gap that one burst of fire opens enough to squeeze through. Reuse this in the cellar.
+  - Ways to investigate its growth, testing first with no marker on the growth itself.
+  - At the end, the boy hacks at something that looks like a weak spot or a heart, behind a see-through structure the player cannot affect. He could crawl out, and the player cannot get in.
+  - The environment must show in real time that his hacking is trapping him.
+  - In one ending it closes in front of the player character, and she must get out.
+  - Everything budget-friendly and reused.
+  - Outside, a mix of flesh and fungus. Inside, plain meat with no structure. Close to the real reference, not a copied flesh cave.
+- Process he prefers: concept first, then define look and function, then a playable prototype.
+
+**Why the next round changed.** He paused code, reviewed references, ruled out dynamic morphing and asked to restart from a concept with one consistent, cheap, reusable solution.
+
+## 04 · Concept sheet
+
+**Built.** Not playable: nine rough sketches, a parts list and open questions. The mass is static, and one reusable seam, the fold, is the only moving part. Fire opens it like a drying sponge, scars record harm, and one mood value drives the whole organism. The kit has five parts: lobe, fold, threads and cords, bulb, scar.
+
+**Question.** Can one cheap prop carry the room above ground, the cellar hurdles, the boy's chamber and the ending?
+
+**Designer's feedback.** He likes the direction: split the growth into a few reusable parts, some plain dressing and some functional, layered together. He does not accept the result.
+- The props are far too big. Rooms and props must follow the interior metrics of a typical third-person game.
+- Five part types may be too many. He wants to see three.
+- It is not clear how the parts layer, nor which only dress the room and which do something.
+- The form and surface of the flesh are not what he has in mind, and the sketches were too rough to judge.
+- Every solution must balance how it will look at high-end quality against what it costs to build. He asked for a dedicated reviewer for that.
+- Open questions are to be settled by playable A/B comparisons, which he decides by playing.
+
+**Why the next round changed.** Sketches could not answer questions of size, look or cost. The next round had to be playable, at true scale, in third person, with every option carrying its cost.
+
+## 05 · A/B room
+
+**How it was run.** The first round with separate agents: a metrics researcher, a kit designer, builders that each own one test, a production reviewer, and an orchestrator that briefs them. The independent playtester did not run this round; the orchestrator ran those checks.
+
+**Built.** A third-person room at sourced sizes, with five comparisons that can be switched from where you stand, each variant carrying a production cost card. Also a viewer for three looks of the growth.
+
+| Test | Variants |
+|---|---|
+| Lumps or pieces | A three room-sized lumps · B stacked pieces, none over 1.5 m |
+| Five kinds of part, or three | A five parts · B lump, strand, skin · C lump, lip, ridge |
+| What it is made of | A liver · B pale and waxy · C shelves |
+| The boy's opening | A keyhole fold · B web of cords · C burrow under ordinary pieces |
+| First visit: props or marks | A props only · B marks on the growth as well |
+
+**Found: sizes** (`05-ab/notes/metrics.md`)
+- Rooms are about one and a half times real size, doors only slightly enlarged, props not enlarged at all.
+- Door 1.3 by 2.3 m. Granary 7 by 9 m. Squeeze gap 0.45 m. Child-only hole 0.45 m square.
+- One growth piece is 1.5 m across normally and 2 m at most. From 3 m it is a one-off. The lobes in the 04 sheet were two to three times too big.
+- Least certain: the indoor camera distance of 2.2 m, which no shipped game confirmed.
+
+**Found: production** (`05-ab/notes/production-review.md`)
+- The fold is the biggest cost, a little under half of the whole. It is three sculpts with five to seven states each, not one rig, and it depends on the target game having squeeze and crawl moves.
+- Cutting five part types to three saves almost nothing. It is a question of readability, not of budget.
+- A body that never moves will look like wax at full quality. The cheapest life is sound, and colour and wetness pulsing in the material.
+- First thing to cut: the beat where the player presses the flesh and it sinks. Scars should sit at fixed, authored spots.
+- The three ways to open the seam differ most in cost. Rigged lips are the expensive one. A stack that is scaled is nearly free but reads as a prop shrinking. Rigid blocks swapped behind steam are cheap and keep strictly to "no dynamic morphing", but shut in one step.
+- The reviewer's ranking by value for cost: stacked pieces over big lumps; lump-lip-ridge, then five parts, then lump-strand-skin; liver, then pale, then shelves; web, then burrow, then keyhole. Props and marks cost the same.
+
+**Designer's decisions.** None yet. He is playing the five comparisons.
+
+**Known rough edges.** The three looks are rough sketches, and the pale one is the weakest. Walking into a burnt seam needs a fairly straight approach. One cut makes a seam impassable after the next burn, which may be too strict.
+
+## Rejected directions
+
+Do not propose these again.
+
+- **Growth that disappears or is deleted when hit** (the blob, burn-and-gone). It looks wrong at high quality and does not feel like flesh.
+- **Several layered-membrane variants as separate designs.** They are one design at almost the same cost. Keep one at most.
+- **The blade as a way through.** Hacking alone does nothing; it only thickens the growth.
+- **A paste or potion as the tool in the cellar.** Too slow when rescuing a boy in a hurry.
+- **A dark gym with a light toggle.** Irrelevant to testing the reaction.
+- **A mass of many small things fleeing fire.** Feels off.
+- **Dynamic morphing of the mass.** Too expensive, and not a fit for the level.
+- **Regrowth in front of the player.** In the setting it takes far longer.
+- **The mechanical station set from 03.** Too gamey at high-end quality.
+- **Copying a typical flesh cave from another game.** Only as a last resort.
+- **Room-sized one-off lumps as the default.** Pieces are prop-sized and stacked, unless the scale comparison in 05 is decided the other way.
+
+## Open questions
+
+1. The five comparisons of round 05: piece size, five parts or three, the look, the boy's opening, props or marks.
+2. Whether the thing the boy hacks should be a false heart, given that the growth has no root.
+3. Which growth state stands for the room above ground: "nearly fills it" or "divides it in two".
+4. Whether a canned open-and-close on the fold is acceptable under "no dynamic morphing", and whether the beat where it closes behind the player stays.
+5. Whether the target game already has squeeze-through and crawl moves. If not, the fold costs far more.
+6. The target game's own indoor camera distance, if it differs from 2.2 m.
+7. How the seal on the cellar is broken, and where the growth comes out into the yard.
+8. Not yet built in any playable: the hidden time pressure in the boy's chamber as a full sequence, and both endings.

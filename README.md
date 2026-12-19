@@ -1,8 +1,9 @@
 # The Flesh
 
 Prototypes for one obstacle: a growth of living flesh and fungus that has taken over a small medieval farm,
-and how fire and blade make it give way. Everything here is a sketch. Each release exists to compare
-options before anything is built for real.
+and how fire and blade make it give way. The growth is a taisui, the lump of living flesh from Chinese
+folklore, set in a grounded, dark, late-medieval fantasy. Everything here is a sketch. Each release exists
+to compare options before anything is built for real.
 
 ## Releases
 
@@ -15,6 +16,8 @@ Each release is kept in its own folder and stays playable as it was; `index.html
 - `01-cellar/` — first level: five rooms and a hallway, find the boy, flesh regrows.
 
 A new iteration that differs a lot gets a new numbered folder; small fixes go into the current one.
+
+`HISTORY.md` tells how the project got here, round by round: what was tried, what the designer said, what was decided.
 
 ## How a round is run
 

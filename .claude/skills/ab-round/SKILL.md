@@ -11,7 +11,7 @@ This round: $ARGUMENTS
 
 ## Steps
 
-1. **Orient.** Read `CLAUDE.md`, the newest release folder and its `notes/`. If this round differs a lot from the last, create the next numbered folder; otherwise work in the current one.
+1. **Orient.** Read `CLAUDE.md`, `HISTORY.md`, the newest release folder and its `notes/`. If this round differs a lot from the last, create the next numbered folder; otherwise work in the current one.
 2. **Write the test list.** For each comparison: an id, the one question it answers, the variants (two, three at most), which room, and what is held equal. Show it to the designer in ten lines or fewer. If he is there, wait for his yes. If he is not, go on and say so in the final report.
 3. **Paper work, in parallel.** Start only the ones this round needs:
    - `metrics-researcher`, if a size is missing or disputed.
@@ -22,8 +22,8 @@ This round: $ARGUMENTS
 6. **Integrate.** Register the tests, apply the shared-file changes the builders asked for, and run `node tools/shot.mjs` on every variant.
 7. **Independent checks, in parallel.** `playtester` on everything; `production-reviewer` to fill the cost cards. Give them file paths only, never a builder's explanation.
 8. **Fix.** Send defects back to the builder that owns the file. Two loops at most; after that, list what is still wrong.
-9. **Publish.** Update the root `index.html` and `README.md`. Commit.
-10. **Report to the designer.** For each test: the question, each variant in one line, the reviewer's cost in one line, known defects. End with a numbered list of what he needs to decide. Give your own view only if he asks.
+9. **Publish.** Update the root `index.html` and `README.md`. Add the round to `HISTORY.md`: what was built, what was found, what the designer has decided so far, what is still open. Commit.
+10. **Report to the designer.** For each test: the question, each variant in one line, the reviewer's cost in one line, known defects. End with a numbered list of what he needs to decide. Give your own view only if he asks. When he answers, record his decisions and his reasons in the round's entry in `HISTORY.md`.
 
 ## How to brief a subagent
 

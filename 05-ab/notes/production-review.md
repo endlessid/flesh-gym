@@ -2,7 +2,7 @@
 
 Cheaper routes below are options for the designer, not decisions.
 
-**Assumptions.** Current consoles and PC, 60 fps indoors. Unreal Engine 5 with dense sculpted geometry (Nanite), real-time bounce light (Lumen) and cached shadows (Virtual Shadow Maps). Engine facts are from the 5.9 documentation ([released 10 December 2026](https://forums.unrealengine.com/t/unreal-engine-5-9-released/2880274)); teams on older versions must re-check. Sizes are estimates: **S** one prop, **M** a small kit, **L** weeks across disciplines, **XL** a new system.
+**Assumptions.** Current consoles and PC, 60 fps indoors. Unreal Engine 5 with dense sculpted geometry (Nanite), real-time bounce light (Lumen) and cached shadows (Virtual Shadow Maps). Engine facts are from the 5.9 documentation; teams on older versions must re-check. Sizes are estimates: **S** one prop, **M** a small kit, **L** weeks across disciplines, **XL** a new system.
 
 **In short.** Sound direction, mostly cheap. **Biggest cost driver:** the fold. **First cut:** the press-and-sink beat. The sheet draws its lobes about 3 m across (scaled from the post spacing), twice the 1.5 m cap in `metrics.js`. Its "no runtime deformation" line is broken three times by its own notes: breathing, the flinch, the press.
 
@@ -43,7 +43,7 @@ Earlier builds assumed blend shapes: the best shrivel, but such a fold [has to g
 ## Top five
 
 1. Fund the skin material first: every piece inherits it.
-2. Ask now whether the host game already has squeeze-through and crawl. Without them the fold is an XL.
+2. Ask now whether the target game already has squeeze-through and crawl. Without them the fold is an XL.
 3. One standard opening (the door in `metrics.js`), so one standing fold fits post, frame and arch.
 4. Only fold lips deform. The rest lives in shading, light and sound.
 5. Everything that persists is a fixed step. Drive the light wedge from the step, not from a shadow through a moving shape.
@@ -57,7 +57,7 @@ Earlier builds assumed blend shapes: the best shrivel, but such a fold [has to g
 - Changes not covered by steam or a flinch are smooth.
 - Other teams it depends on are named.
 
-**Unverified.** Whether the host game has squeeze, crawl and fire-reactive props. Whether the engine saves the active layer (docs silent; assume the quest system must). Bounce light leaking through a moving fold (inferred, untested). The status of skinned dense geometry on the team's engine version. The sharpness target (assumed 512–1,024 px/m). The frame cost of full-screen wet skin.
+**Unverified.** Whether the target game has squeeze, crawl and fire-reactive props. Whether the engine saves the active layer (docs silent; assume the quest system must). Bounce light leaking through a moving fold (inferred, untested). The status of skinned dense geometry on the team's engine version. The sharpness target (assumed 512–1,024 px/m). The frame cost of full-screen wet skin.
 
 ## Variants
 
@@ -86,4 +86,4 @@ Ranked by value for cost, best first; sizes cover the whole variant. One card pe
 - B marked growth with one change (S); A props only (no added cost).
 - Know first: cost does not separate them. The empty sketch room flatters A, and B's marks reuse signals already taken: pale means scar, weeping means agitation.
 
-**Overall.** Balanced set: prop scale with two lump shapes per size; the swapped lip with threads, cords and raised scars from A; liver; the web; props plus a drip. Biggest cost driver: the rigged fold. Unverified: the frame cost of pale skin; the cost of a state on every lump; whether the host game already marks clues.
+**Overall.** Balanced set: prop scale with two lump shapes per size; the swapped lip with threads, cords and raised scars from A; liver; the web; props plus a drip. Biggest cost driver: the rigged fold. Unverified: the frame cost of pale skin; the cost of a state on every lump; whether the target game already marks clues.

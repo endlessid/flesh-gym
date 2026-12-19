@@ -8,6 +8,26 @@ A sandbox for designing one obstacle before a AAA team builds it for real: a liv
 
 The final version belongs in a third-person, open-world RPG built in Unreal Engine 5. Nothing here ships. Every page is a cheap three.js sketch with one job: let the designer see options side by side and choose.
 
+## Setting and tone
+
+**The growth is a taisui.** In Chinese folklore a taisui is a lump of living flesh found in the ground: neither animal nor plant, part meat and part fungus, and it grows back when it is cut. People who dig one up fear it, and some eat it. Nobody in the stories is sure what it is, and that ambiguity is the point. It can be rubbery, fungal, fleshy or slightly uncanny.
+
+**The world around it is a grounded, dark, late-medieval fantasy** in the Central and Eastern European mould.
+
+- A poor countryside not long after a war. Timber and thatch, mud, smoke, tools mended many times. Nothing is clean or new.
+- Folk belief runs daily life. People meet what they cannot explain with omens, salt, chalk rings, iron and prayer, and most of what they try does not work.
+- Monsters are part of the natural order, not demons from somewhere else. They have habits, needs and weaknesses that can be learned, and they tend to appear where people did something wrong or failed to do something.
+- The stakes are small and human: one farm, one family, one boy. There is no clean answer. Every choice costs someone, and the cost shows up later.
+- The player character is a travelling professional, hired for problems like this one. She reads a place before she acts: tracks, damage, what people have already tried. Her tools are a blade and a short burst of fire, and neither is a superpower.
+- The look is realistic: muted colours, overcast daylight, lantern and hearth indoors. The horror is wrongness in an ordinary place, not gore.
+
+**What that means for the growth.**
+
+- It belongs in the room the way damp or rot does. It comes up through the floor of a working building and grows around what people left there.
+- Outside it is a mix of flesh and fungus. Inside it is plain, even meat with no organs and no structure. Stay close to the real thing; do not build a "flesh cave".
+- It is slow. It never visibly grows in front of the player. Between visits it has simply spread.
+- People have already tried to deal with it: stakes, a chalk ring, a pitchfork, cuts. Those traces are how the player reads it.
+
 ## Who decides, and how
 
 The designer decides by playing, not by reading.
@@ -40,8 +60,7 @@ Keep these unless the designer changes them or the production review shows a che
 ## Wording
 
 - Plain, descriptive English. A stranger should understand every label.
-- Never write internal codes, the real game's name, the studio's name or the names of the real game's characters, in any file, page title, search description or commit message. Say "the player character", "the boy", "the farmer", "the granary", "the cellar".
-- The 04 sheet once contained a few such names. They have been replaced with plain descriptions: keep it that way.
+- The setting is our own. Use no names of existing games, companies, characters or places, and no codes or abbreviations for things, in any file, page title, search description or commit message. Say "the player character", "the boy", "the farmer", "the granary", "the cellar".
 
 ## Repo rules
 
@@ -50,6 +69,7 @@ Keep these unless the designer changes them or the production review shows a che
 - Sizes are in metres. Every size comes from the round's `metrics.js`: no magic numbers for rooms, doors, gaps or the character.
 - Tunables go in one `CFG` object at the top of the file that uses them.
 - The root `index.html` and `README.md` list releases, newest first. Only the orchestrator edits them.
+- `HISTORY.md` records every round: what was built, what the designer said, what was decided and what was dropped. Read it before planning anything, and never propose again what it shows as rejected. Only the orchestrator edits it, adding one entry at the end of each round.
 - Do not commit, push or switch branches unless the orchestrator's brief says so.
 
 ## Roles
@@ -72,5 +92,5 @@ The reviewer and the playtester never see a builder's reasoning, only the files.
 - The page loads with no console errors (`node tools/shot.mjs <page>` prints them).
 - You have looked at a screenshot of what you built, not only at the code.
 - Every size you used traces back to `metrics.js`.
-- No internal names anywhere in your output.
+- No names of existing games, companies, characters or places anywhere in your output.
 - Your final message says what you made, what you checked, and what you are unsure about.
