@@ -32,6 +32,7 @@ export const CFG = {
     cuts: 3,                           // the cut that shuts it for good
     spare: 0.02,                       // after the last cut but one, the gap is this much over the least she needs
     give: 0.41,                        // a closing lip presses on her but leaves this much, and pushes her out
+    yield: 2.5,                        // and gives way this fast, per second, as she is pushed along
     pucker: 0.24, quiver: 0.022,       // how uneven a dried edge is, and how far it trembles
     heat: M.lip.top + 0.4,             // fire counts as hitting the lip up to this height
   },
@@ -511,11 +512,11 @@ function assemble({ group, world, room, parts, lips, fills, skinned, fx }) {
           if (T > 0 && o > 0.02) {
             const near = 1 - ramp(0.25, 0.55, abs(w - p.w));
             const need = inSlit ? (C.give * (lip.pair ? 0.5 : 1) - lip.rest) / T : low ? (me.y + me.h + 0.03 - lip.rest) / T : 0;
-            if (near > 0 && need > 0 && need <= 1) { const keep = Math.min(o, need * near); if (keep > v) { v = keep; if (near > 0.98 && need - o > -0.02) held = true; } }
+            if (near > 0 && need > 0 && need <= 1) { const keep = Math.min(need * near, o + C.yield * dt); if (keep > v) { v = keep; if (near > 0.98 && need - o > -0.02) held = true; } }
           }
           if (v !== o) { lip.open[j] = v; lip.moved = true; }
         }
-        if (held) self.now.pressed = { along: [lip.frame.B[0], lip.frame.B[2]], w: p.w, half: lip.half };
+        if (held) self.now.pressed = { along: [lip.frame.B[0], lip.frame.B[2]], w: p.w, half: lip.half, ahead: [-1, 1].map(way => abs(p.w + 0.4 * way) > lip.half ? 1 : lip.opened(p.w + 0.4 * way)) };
         lip.shake = any && least < C.warn ? ramp(C.warn, C.warn * 0.5, least) : 0;
         if (lip.shake > 0) lip.moved = true;
         lip.seal = clamp(lip.seal + (lip.sealed ? dt / 0.8 : 0), 0, 1);

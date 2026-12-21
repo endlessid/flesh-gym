@@ -222,15 +222,19 @@ function slide(mx, mz, need) {
   return null;
 }
 // If something has grown into the body (a closing lip, a new layout), move it out.
+const caught = () => { if (toastLeft <= 0.4) toast('It has closed round you. Burn it again to get out.'); };
 function settle(dt, atOnce = false) {
   const press = !atOnce && growth?.now?.pressed;
-  if (press) {                                           // a lip is closing on her: out along the slit, by the nearer end
+  if (press) {                                           // a lip is closing on her: out along the slit, by the end that is open, or else the nearer one
+    const [back, on] = press.ahead;
+    if (!me.pushed) me.way = Math.abs(on - back) > 0.15 ? Math.sign(on - back) : press.w < 0 ? -1 : 1;
     const own = clear(me.x, me.z);
-    for (const way of press.w < 0 ? [-1, 1] : [1, -1]) {   // never into something solid: then the other way
+    let out = false;
+    for (const way of [me.way, -me.way]) {   // never into something solid: then the other way
       const d = CFG.shove * dt * way, x = me.x + press.along[0] * d, z = me.z + press.along[1] * d;
-      if (clear(x, z) >= Math.min(own, SLIM) - 0.01) { me.x = x; me.z = z; break; }
+      if (clear(x, z) >= Math.min(own, SLIM) - 0.01) { me.x = x; me.z = z; out = true; break; }
     }
-    if (!me.pushed) toast('It closes on you and pushes you out.');
+    if (!out) caught(); else if (!me.pushed) toast('It closes on you and pushes you out.');
     me.pushed = true;
     return;
   }
@@ -238,7 +242,7 @@ function settle(dt, atOnce = false) {
   if (fits(me.x, me.z, false)) return;
   if (fits(me.x, me.z, true)) { me.squeeze = true; return; }
   const spot = world.free(me.x, me.z, (x, z) => fits(x, z, false));
-  if (!spot) return;
+  if (!spot) { caught(); return; }
   const d = Math.hypot(spot[0] - me.x, spot[1] - me.z), go = atOnce ? d : Math.min(d, CFG.shove * dt);
   if (d < 1e-6) return;
   me.x += (spot[0] - me.x) / d * go; me.z += (spot[1] - me.z) / d * go;

@@ -126,6 +126,37 @@ Read this before planning a round. Nothing listed under "Rejected directions" is
 
 **Why the next round changed.** Look and space are now separate problems. The look needs one good body, and the space needs many quick layouts, so the round splits into two pages.
 
+## 06 · Looks and Space
+
+**How it was run.** Two pages in parallel, one for the look and one for the space, sharing one set of sizes and one skin. A production reviewer and a playtester saw only the files. Most of what they found was fixed before the designer saw the pages; the review lists what changed.
+
+**Built: 06A, Looks.** One unbroken body lining the end of a cellar passage: walls, vault and the edges of the floor, grown over a stone rib and round a cask. The skin is half sponge, half flesh, with a pale fungal rim where it is still spreading. Water stands in pores and creases and runs off steep places; between them the skin is only damp.
+
+| What is compared | Options |
+|---|---|
+| How it shows danger | Redder (from round 05) · Sweats: rust-brown juice beads up from the pores and runs · Bruises: it stains blue-black from the hurt outward · Bristles: the pores shut and the skin stands up |
+| The weak spot | Soft spot: a taut blister with dark juice behind thin skin · Wrung knot: every fold runs to one pale stump · Open cut: a wound that has not healed, the farmer's billhook still in it |
+
+All three weak spots follow one rule: a blow gives at once, and a moment later the whole body answers and the spot is bigger than before.
+
+**Built: 06B, Space.** Third person, plain on purpose. Five parts (panel, bulkhead, hood, skirt, lip) melt into one body, and only the lip works. The slit is 1.4 m deep by default and can be changed while playing. `L` puts the 06A skin on it.
+
+| Test | Variants |
+|---|---|
+| Where the growth leaves its doorway, in the granary | A across the room · B around the back door · C along the wall |
+| In a passage, one side or both | A one side · B both sides · C staggered |
+| How much of the passage is growth | A only at the obstacles · B thickening · C lined throughout |
+
+**Found: production** (`06b-space/notes/production-review.md`)
+- One kit builds all nine layouts: about ten sculpts if the joins are merged by a tool per room, about fifteen if pieces only overlap.
+- One continuous body is possible without sculpting rooms: the kit stays the source, and a tool turns each layout into one skin. That tool is unproven. The cheapest fallback is overlapping pieces that share one skin and meet only at folds.
+- The biggest cost is still the lip together with the character's squeeze, about two fifths of the whole.
+- Depth: up to 1.4 m one burst does it. From 1.6 m the lip has to be open in one place and shut in another, she has to burn from inside, and the camera lives between two wet walls. The cost jumps there.
+- The reviewer's ranking by value for cost: sweats, bruises, redder, bristles. Open cut, soft spot, wrung knot. Granary A, B, C. Passage A, B, C. Cellar B, C, A.
+- First thing to cut: the lip that hangs from the vault, a second full sculpt used once.
+
+**Designer's feedback.** Not in yet.
+
 ## Rejected directions
 
 Do not propose these again.
@@ -149,13 +180,12 @@ Do not propose these again.
 
 ## Open questions
 
-1. Where the way through sits in the granary, and how deep the squeeze is.
-2. In the cellar: a gap on one side, on both, or staggered. How much of the passage the growth covers.
-3. How the growth shows that it is agitated, beyond turning redder.
-4. What the weak spot is. This replaces the older question of a "false heart".
-5. How the boy's opening is made. None of the three versions in 05 drew a reaction.
-6. Whether anything on the growth marks the places worth investigating on the first visit.
-7. Whether the target game already has squeeze-through and crawl moves. If not, the lip costs far more.
-8. The target game's own indoor camera distance, if it differs from 2.2 m.
-9. How the seal on the cellar is broken, and where the growth comes out into the yard.
-10. Not yet built in any playable: the hidden time pressure in the boy's chamber as a full sequence, and both endings.
+1. Waiting for the designer, both pages of round 06: which sign of danger, which weak spot, where the granary doorway sits, one side or both in a passage, how much of the cellar is lined, how deep the slit is.
+2. Whether a tool can merge a room's kit into one skin at full quality. Worth one hand-made trial before anyone sculpts.
+3. Where the weak spot sits in the boy's chamber, and whether the player reaches it or only watches him strike it. If he is only seen from far away, the spot has to read from there.
+4. How the boy's opening is made. None of the three versions in 05 drew a reaction.
+5. Whether anything on the growth marks the places worth investigating on the first visit.
+6. Whether the target game already has squeeze-through and crawl moves. If not, the lip costs far more.
+7. The target game's own indoor camera distance, if it differs from 2.2 m.
+8. How the seal on the cellar is broken, and where the growth comes out into the yard.
+9. Not yet built in any playable: the hidden time pressure in the boy's chamber as a full sequence, and both endings.
