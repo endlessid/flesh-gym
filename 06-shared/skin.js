@@ -8,6 +8,9 @@
 // Each vertex may carry   aAO    1 open .. 0 deep in a crease      aEdge  0 at the growing margin .. 1 a metre inside it
 //                         aSpot  0 .. 1 surface of the weak spot   aPale  0 .. 1 scar tissue
 //
+// createSkin({ space: true }) reads the attributes of 06b-space instead: aAO, aEdge the other way round
+// (1 on the rim, 0 on the body), aDry 0 soaked .. 1 dried out by fire, aScar 0 .. 1.
+//
 // Wet does not mean polished. Water sits in the pores and creases and runs off steep places; the skin
 // between them is only damp. So the highlight is broken into many small ones, and the colour goes dark
 // where it is soaked. All of it is one shader with two tiling textures drawn in code.
@@ -73,7 +76,7 @@ const GLSL_PARS = /* glsl */`
   uniform sampler2D tPore, tHide;
   uniform float uTime, uWet, uSponge, uFungus, uRed, uSweat, uBruise, uBristle, uWave, uWaveAmt, uPulse, uSpill, uGlow, uFill, uSize;
   uniform vec3 uWound; uniform int uKind;
-  varying vec3 vPw; varying vec3 vNw; varying float vAO, vEdge, vSpot, vPale;
+  varying vec3 vPw; varying vec3 vNw; varying float vAO, vEdge, vSpot, vPale, vDry;
   float gWrap = 0.0; vec3 gSSS = vec3(0.0); float gAO = 1.0; vec3 gGlow = vec3(0.0);
   vec4 hash4(vec2 p) { vec4 q = fract(vec4(p.xyxy) * vec4(.1031, .1030, .0973, .1099)); q += dot(q, q.wzxy + 33.33); return fract((q.xxyz + q.yzzw) * q.zywx); }
   float vnoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hash4(i).x, hash4(i + vec2(1., 0.)).x, f.x), mix(hash4(i + vec2(0., 1.)).x, hash4(i + vec2(1., 1.)).x, f.x), f.y); }
@@ -118,7 +121,7 @@ const GLSL_SURFACE = /* glsl */`
   float sA = smoothstep(th - .10, th + .08, porA.b), sB = smoothstep(th - .04, th + .14, porB.b);
 
   // ---- water: how soaked it is here, and where it stands as a film
-  float soak = clamp(uWet * mix(.62, 1.08, smoothstep(.30, .68, blot)) + (.30 * crease + .22 * down) * uWet + .5 * wave, 0., 1.15) * (1. - .85 * tanz) * (1. - .5 * vPale);
+  float soak = clamp(uWet * mix(.62, 1.08, smoothstep(.30, .68, blot)) + (.30 * crease + .22 * down) * uWet + .5 * wave, 0., 1.15) * (1. - .85 * tanz) * (1. - .5 * vPale) * (1. - vDry);
   float low = 1. - .80 * pit - .34 * (1. - hideT.b) - .62 * crease, level = mix(-.45, .60, soak);
   float film = 1. - smoothstep(level - .16, level + .02, low);
   float hx = sW.x > sW.z ? vPw.z : vPw.x, wander = (texture2D(tHide, vec2(hx * .9, vPw.y * .45)).a - .5) * .15;
@@ -141,6 +144,7 @@ const GLSL_SURFACE = /* glsl */`
   float dust = uFungus * smoothstep(.60, .86, .52 * mott + .22 * hideT.b + .30 * vAO + .16 * upw) * (1. - .7 * clamp(soak, 0., 1.)) * (1. - pit);
   col = mix(col, vec3(.42, .29, .21), dust * .42);
   col = mix(col, vec3(.50, .30, .225) * (.85 + .3 * hideT.b), vPale * .9);
+  col = mix(col, vec3(.215, .112, .074) * (.45 + 1.1 * hideT.b) * mix(1., .4, pit), vDry * .85);        // dried by fire: pale, matt, shrivelled
 
   // ---- how it shows danger
   // redder: the generic one, for comparison
@@ -154,7 +158,7 @@ const GLSL_SURFACE = /* glsl */`
   float rough = mix(mix(.95, .60, clamp(soak * 1.15, 0., 1.)), .15, film);
   col *= mix(1., .55, clamp(soak, 0., 1.)); { float l = dot(col, vec3(.3, .6, .1)); col = max(vec3(0.), mix(vec3(l), col, 1. + .22 * clamp(soak, 0., 1.))); }
   vec3 bump = (gP * sA * 1.05 + gQ * sB * .60) - gH * .34 * (1. - pit);
-  bump *= 1. - .86 * film;
+  bump *= 1. - .86 * film; bump -= gH * .5 * vDry;
 
   // ---- bristle: pores shut, the skin draws tight toward the hurt and stands up in goose-flesh
   if (uBristle > .001) {
@@ -212,7 +216,7 @@ const GLSL_SURFACE = /* glsl */`
   gGlow += uRed * vec3(.035, .0015, .001) * (.5 + .5 * uPulse);
 `;
 
-export function createSkin({ kind = 0 } = {}) {
+export function createSkin({ kind = 0, space = false } = {}) {
   const U = {
     tPore: { value: pores() }, tHide: { value: hide() }, uTime: { value: 0 }, uWet: { value: 0.7 }, uSponge: { value: 0.6 }, uFungus: { value: 0.5 },
     uRed: { value: 0 }, uSweat: { value: 0 }, uBruise: { value: 0 }, uBristle: { value: 0 }, uWave: { value: 0 }, uWaveAmt: { value: 0 }, uPulse: { value: 0 }, uSpill: { value: 0 }, uGlow: { value: 1 }, uFill: { value: 0.85 }, uSize: { value: 0.225 },
@@ -220,14 +224,25 @@ export function createSkin({ kind = 0 } = {}) {
   };
   const material = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, metalness: 0 });
   material.shadowSide = THREE.FrontSide;
+  if (space) material.defines = { ...material.defines, SPACE: 1 };
   material.onBeforeCompile = s => {
     Object.assign(s.uniforms, U);
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
-      attribute float aAO, aEdge, aSpot, aPale; varying vec3 vPw; varying vec3 vNw; varying float vAO, vEdge, vSpot, vPale;
+      varying vec3 vPw; varying vec3 vNw; varying float vAO, vEdge, vSpot, vPale, vDry;
+      #ifdef SPACE
+        attribute float aAO, aEdge, aDry, aScar;
+      #else
+        attribute float aAO, aEdge, aSpot, aPale;
+      #endif
       uniform float uTime, uBreath, uRate, uWave, uWaveAmt, uBristle; uniform vec3 uWound;`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>
-      vPw = (modelMatrix * vec4(position, 1.)).xyz; vNw = normalize(mat3(modelMatrix) * objectNormal); vAO = aAO; vEdge = aEdge; vSpot = aSpot; vPale = aPale;
-      { float in1 = smoothstep(.05, .6, aEdge), b = .5 + .5 * sin(uTime * uRate + vPw.z * 1.5 + vPw.x * .8 + sin(vPw.y * 1.7));
+      vPw = (modelMatrix * vec4(position, 1.)).xyz; vNw = normalize(mat3(modelMatrix) * objectNormal); vAO = aAO;
+      #ifdef SPACE
+        vEdge = (1. - aEdge) * .75; vSpot = 0.; vPale = aScar; vDry = aDry;
+      #else
+        vEdge = aEdge; vSpot = aSpot; vPale = aPale; vDry = 0.;
+      #endif
+      { float in1 = smoothstep(.05, .6, vEdge), b = .5 + .5 * sin(uTime * uRate + vPw.z * 1.5 + vPw.x * .8 + sin(vPw.y * 1.7));
         float wq = (distance(vPw, uWound) - uWave) / .38, w = uWaveAmt * exp(-wq * wq);
         transformed += objectNormal * in1 * (uBreath * b + .035 * w); }`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${GLSL_PARS}`)
