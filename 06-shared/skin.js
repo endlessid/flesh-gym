@@ -100,7 +100,7 @@ const GLSL_PARS = /* glsl */`
 const GLSL_SURFACE = /* glsl */`
   vec3 nW = normalize(vNw), sW = pow(abs(nW), vec3(6.)); sW /= sW.x + sW.y + sW.z;
   float dist = distance(vPw, uWound), down = clamp(-nW.y, 0., 1.), upw = clamp(nW.y, 0., 1.), steep = 1. - abs(nW.y);
-  float wave = uWaveAmt * exp(-pow((dist - uWave) / .38, 2.)), crease = 1. - vAO;
+  float wq = (dist - uWave) / .38, wave = uWaveAmt * exp(-wq * wq), crease = 1. - vAO;
   vec3 gB, gH, gP, gQ;
   vec4 broad = tri(tHide, vPw * .33 + .13, sW, gB), hideT = tri(tHide, vPw * 2.1, sW, gH), porA = tri(tPore, vPw * 1.75, sW, gP), porB = tri(tPore, vPw * 4.3 + .37, sW, gQ);
   float mott = broad.a, blot = broad.b;
@@ -228,7 +228,7 @@ export function createSkin({ kind = 0 } = {}) {
       .replace('#include <begin_vertex>', `#include <begin_vertex>
       vPw = (modelMatrix * vec4(position, 1.)).xyz; vNw = normalize(mat3(modelMatrix) * objectNormal); vAO = aAO; vEdge = aEdge; vSpot = aSpot; vPale = aPale;
       { float in1 = smoothstep(.05, .6, aEdge), b = .5 + .5 * sin(uTime * uRate + vPw.z * 1.5 + vPw.x * .8 + sin(vPw.y * 1.7));
-        float w = uWaveAmt * exp(-pow((distance(vPw, uWound) - uWave) / .38, 2.));
+        float wq = (distance(vPw, uWound) - uWave) / .38, w = uWaveAmt * exp(-wq * wq);
         transformed += objectNormal * in1 * (uBreath * b + .035 * w); }`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${GLSL_PARS}`)
       .replace('#include <lights_physical_pars_fragment>', THREE.ShaderChunk.lights_physical_pars_fragment.replace(
