@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Flesh · 06A Looks: one body</title>
+<meta name="claude:search" content="Look study for The Flesh: a living growth, half sponge and half flesh with fungus in it, lining the end of a brick cellar passage as one unbroken body beside a person and a boy for scale. Drag to look around, switch between ways it shows danger, and strike one of three weak spots to see it give and then answer. Works by touch.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  :root { --bg:#0b0908; --panel:#171311; --line:#3a312b; --ink:#eadfce; --dim:#a8998a; --on:#d98a4c; --on-ink:#1a120c; }
+  * { box-sizing: border-box; } [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); overflow: hidden; font: 15px/1.42 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
+  body { display: grid; height: 100vh; height: 100dvh; grid-template: "stage" minmax(0, 1fr) "panel" auto / minmax(0, 1fr); }
+  #stage { grid-area: stage; position: relative; min-width: 0; min-height: 0; }
+  #c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; } #c:active { cursor: grabbing; }
+  #name { position: absolute; left: 14px; top: max(10px, env(safe-area-inset-top)); margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--dim); pointer-events: none; text-shadow: 0 1px 3px #000; }
+  #hint { position: absolute; left: 14px; top: calc(max(10px, env(safe-area-inset-top)) + 22px); margin: 0; font-size: 12.5px; color: var(--dim); pointer-events: none; transition: opacity .6s; text-shadow: 0 1px 3px #000; } #hint.gone { opacity: 0; }
+  #views { position: absolute; right: 10px; top: max(8px, env(safe-area-inset-top)); display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; max-width: 74%; }
+  #note { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); width: max-content; max-width: min(620px, 92%); margin: 0; padding: 8px 14px; background: rgba(11, 9, 8, .78); border-radius: 9px; text-align: center; font-size: 14.5px; } #note:empty { display: none; }
+  #wait { position: absolute; inset: 0; display: grid; place-items: center; color: var(--dim); }
+  #panel { grid-area: panel; min-width: 0; background: var(--panel); border-top: 1px solid var(--line); padding: 8px 12px max(10px, env(safe-area-inset-bottom)); max-height: 48dvh; overflow-y: auto; }
+  h2 { margin: 0 0 6px; font-size: 16px; font-weight: 650; } p { margin: 0; } .says { color: var(--dim); font-size: 13.5px; margin-top: 8px; } .says b { color: var(--ink); font-weight: 600; }
+  .row { display: flex; gap: 7px; } .row + .row { margin-top: 7px; }
+  button { font: inherit; color: var(--ink); background: #241d19; border: 1px solid var(--line); border-radius: 9px; padding: 0 10px; min-height: 42px; flex: 1 1 0; min-width: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  button:active { background: #30261f; } button[aria-pressed="true"] { background: var(--on); border-color: var(--on); color: var(--on-ink); font-weight: 650; }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--on); outline-offset: 2px; }
+  #views button { flex: 0 0 auto; min-height: 36px; padding: 0 11px; font-size: 13px; background: rgba(23, 19, 17, .8); } #views button[aria-pressed="true"] { background: var(--on); }
+  #strike { flex: 2 1 0; background: #6b2a22; border-color: #8f3f2e; font-weight: 650; } #strike:active { background: #8f3f2e; }
+  .slide { display: grid; grid-template-columns: 4.6em minmax(0, 1fr) 5em; align-items: center; gap: 10px; font-size: 13.5px; color: var(--dim); margin-top: 6px; } .slide span:last-child { text-align: right; }
+  input[type=range] { width: 100%; height: 30px; margin: 0; accent-color: var(--on); touch-action: pan-y; }
+  #tabs { margin-bottom: 9px; } #tabs button { min-height: 38px; font-size: 14px; }
+  section { display: none; } [data-tab="body"] #danger, [data-tab="spot"] #weak, [data-tab="skin"] #mix { display: block; }
+  @media (max-width: 700px) { #views { left: 10px; right: 10px; max-width: none; top: calc(max(8px, env(safe-area-inset-top)) + 26px); flex-wrap: nowrap; } #views button { flex: 1 1 auto; padding: 0 6px; }
+    #hint { top: auto; bottom: 12px; left: 0; right: 0; text-align: center; } #note:not(:empty) ~ #hint, #hint:has(~ #note:not(:empty)) { opacity: 0; } #again { flex: 1.5 1 0; padding: 0 4px; } }
+  @media (min-width: 900px) and (min-aspect-ratio: 5/4) {
+    body { grid-template: "stage panel" minmax(0, 1fr) / minmax(0, 1fr) 348px; } #panel { border-top: 0; border-left: 1px solid var(--line); padding: 16px 18px; max-height: none; }
+    #tabs { display: none; } section { display: block !important; padding-bottom: 18px; } section + section { border-top: 1px solid var(--line); padding-top: 14px; } #views { max-width: 60%; }
+    #ways, #spots { flex-wrap: wrap; } #ways button { flex: 1 1 40%; } #spots button { flex: 1 1 28%; padding: 0 6px; }
+  }
+</style>
+</head>
+<body data-tab="body">
+<div id="stage">
+  <canvas id="c"></canvas>
+  <p id="name">06A · Looks</p>
+  <p id="hint">Drag to look around · pinch or scroll to zoom</p>
+  <div id="views" role="group" aria-label="View"></div>
+  <p id="note" aria-live="polite"></p>
+  <div id="wait">Growing…</div>
+</div>
+<div id="panel">
+  <div class="row" id="tabs" role="group" aria-label="What to change">
+    <button type="button" data-tab="body">Danger</button><button type="button" data-tab="spot">Weak spot</button><button type="button" data-tab="skin">Skin</button>
+  </div>
+  <section id="danger">
+    <h2>How it shows danger</h2>
+    <div class="row" id="ways" role="group" aria-label="Signs of danger, switch on any"></div>
+    <label class="slide"><span>Calm</span><input id="calm" type="range" min="0" max="1" step="0.01" value="0" aria-label="How agitated it is"><span>furious</span></label>
+    <p class="says" id="waysays"></p>
+  </section>
+  <section id="weak">
+    <h2>Where you would strike it</h2>
+    <div class="row" id="spots" role="group" aria-label="Weak spot"></div>
+    <div class="row"><button id="strike" type="button">Strike it</button><button id="again" type="button">Start again</button><button id="boy" type="button">Boy</button></div>
+    <p class="says"><b>Why you want to:</b> <span id="why"></span></p>
+    <p class="says"><b>What it does:</b> <span id="truth"></span></p>
+  </section>
+  <section id="mix">
+    <h2>What the skin is made of</h2>
+    <label class="slide"><span>Damp</span><input id="wet" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="How wet"><span>soaked</span></label>
+    <label class="slide"><span>Flesh</span><input id="sponge" type="range" min="0" max="1" step="0.01" value="0.6" aria-label="How open the pores are"><span>sponge</span></label>
+    <label class="slide"><span>Bare</span><input id="fungus" type="range" min="0" max="1" step="0.01" value="0.5" aria-label="How much fungus shows"><span>fungus</span></label>
+  </section>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
