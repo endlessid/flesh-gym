@@ -63,10 +63,10 @@ const sound = (() => { let ac = null, noise = null, low = null;
 const S = { time: 0, spot: SPOTS[0], calm: 0, heat: 0, show: { red: false, sweat: true, bruise: false, bristle: false }, blows: 0, level: 0, hit: 0, give: 0, since: 99, queued: 0, answered: true, boy: true, shape: '' };
 const look = { turn: 0, lift: 0, far: 4, at: new THREE.Vector3(), name: '', shake: 0 };
 const WAYS = {
-  red: { name: 'Redder', says: 'Round 05’s version, kept to compare with. Clear, but any monster could do it.' },
-  sweat: { name: 'Sweats', says: 'Dark juice is pressed out of its pores, beads up and runs. Young fungi really do this when they are full of water. The angrier it is, the wetter the room.' },
-  bruise: { name: 'Bruises', says: 'It stains blue-black from the hurt outward, pores first. Some mushrooms really do this within moments of a cut. You can see how far the anger has spread, and which way it is coming.' },
-  bristle: { name: 'Bristles', says: 'The pores shut, the skin draws tight toward the hurt and stands up in goose-flesh. Nothing changes colour: it is a posture, like an animal that has noticed you.' },
+  red: { name: 'Redder', says: 'The version from round 05, kept to compare with. It reads at once from anywhere, but says nothing about what this thing is.' },
+  sweat: { name: 'Sweats', says: 'Dark juice is pressed out of its pores, beads up and runs. Some young fungi really do this when they are full of water. It reads best up close.' },
+  bruise: { name: 'Bruises', says: 'It stains blue-black from the hurt outward, pores first. Some mushrooms really do this within moments of a cut. You see how far the anger has spread, but the room gets darker as it does.' },
+  bristle: { name: 'Bristles', says: 'The pores shut, the skin draws tight toward the hurt and stands up in goose-flesh. No change of colour, only of posture, like an animal that has noticed you. The easiest to miss from far away.' },
 };
 function setSpot(id) {
   const s = SPOTS.find(x => x.id === id) || null; S.spot = s; S.blows = 0; S.level = S.hit = S.give = 0; S.since = 99; S.answered = true; S.shape = ''; S.heat = 0;

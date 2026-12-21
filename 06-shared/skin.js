@@ -9,7 +9,8 @@
 //                         aSpot  0 .. 1 surface of the weak spot   aPale  0 .. 1 scar tissue
 //
 // createSkin({ space: true }) reads the attributes of 06b-space instead: aAO, aEdge the other way round
-// (1 on the rim, 0 on the body), aDry 0 soaked .. 1 dried out by fire, aScar 0 .. 1.
+// (1 on the rim, 0 on the body), aDry 0 soaked .. 1 dried out by fire, aScar 0 .. 1, and aRest, the place
+// a point has at rest, so that the pattern does not slide when a lip moves.
 //
 // Wet does not mean polished. Water sits in the pores and creases and runs off steep places; the skin
 // between them is only damp. So the highlight is broken into many small ones, and the colour goes dark
@@ -118,7 +119,8 @@ const GLSL_SURFACE = /* glsl */`
   open = mix(open, .10, .9 * uBristle) * (1. - hard);
   float th = 1. - open * .93;
   float pitA = smoothstep(th, th + .24, porA.b), pitB = .8 * smoothstep(th + .06, th + .30, porB.b), pit = max(pitA, pitB);
-  float sA = smoothstep(th - .10, th + .08, porA.b), sB = smoothstep(th - .04, th + .14, porB.b);
+  float away = smoothstep(1.6, 4.6, length(vViewPosition)); pitB *= 1. - .85 * away; pit = max(pitA * (1. - .25 * away), pitB);
+  float sA = smoothstep(th - .10, th + .08, porA.b), sB = smoothstep(th - .04, th + .14, porB.b) * (1. - .8 * away);
 
   // ---- water: how soaked it is here, and where it stands as a film
   float soak = clamp(uWet * mix(.62, 1.08, smoothstep(.30, .68, blot)) + (.30 * crease + .22 * down) * uWet + .5 * wave, 0., 1.15) * (1. - .85 * tanz) * (1. - .5 * vPale) * (1. - vDry);
@@ -148,17 +150,17 @@ const GLSL_SURFACE = /* glsl */`
 
   // ---- how it shows danger
   // redder: the generic one, for comparison
-  col = mix(col, col * vec3(2.3, .85, .80) + vec3(.060, .0, .0), uRed * .85);
+  col = mix(col, col * vec3(1.9, .80, .76) + vec3(.030, .0, .0), uRed * .85);
   // bruise: it stains blue-black from the hurt outward, pores and creases first
-  float front = uBruise * 4.1 - .25, bd = front - dist - (mott - .5) * 2.2 - (blot - .5) * 1.1 - (hideT.b - .5) * .35;
-  float br = smoothstep(0., .75, bd) * step(.001, uBruise), fr = smoothstep(-.10, .10, bd) * (1. - smoothstep(.10, .60, bd)) * step(.001, uBruise);
+  float front = uBruise * 1.75 - .15, bd = front - dist - (mott - .5) * 1.5 - (blot - .5) * .8 - (hideT.b - .5) * .35;
+  float br = smoothstep(0., .45, bd) * step(.001, uBruise), fr = smoothstep(-.10, .10, bd) * (1. - smoothstep(.10, .50, bd)) * step(.001, uBruise);
   br *= clamp(.72 + .4 * pit + .4 * crease, 0., 1.);
   col = mix(col, vec3(.0085, .0160, .0330) * (.7 + .6 * hideT.b), br * .93); col = mix(col, vec3(.030, .090, .100), fr * .62);
 
   float rough = mix(mix(.95, .60, clamp(soak * 1.15, 0., 1.)), .15, film);
   col *= mix(1., .55, clamp(soak, 0., 1.)); { float l = dot(col, vec3(.3, .6, .1)); col = max(vec3(0.), mix(vec3(l), col, 1. + .22 * clamp(soak, 0., 1.))); }
   vec3 bump = (gP * sA * 1.05 + gQ * sB * .60) - gH * .34 * (1. - pit);
-  bump *= 1. - .86 * film; bump -= gH * .5 * vDry;
+  bump *= (1. - .86 * film) * (1. - .35 * away); rough = mix(rough, max(rough, .26), away); bump -= gH * .5 * vDry;
 
   // ---- bristle: pores shut, the skin draws tight toward the hurt and stands up in goose-flesh
   if (uBristle > .001) {
@@ -175,8 +177,8 @@ const GLSL_SURFACE = /* glsl */`
     float sure = smoothstep(.45, .62, max(sW.x, max(sW.y, sW.z))) * (1. - .8 * tanz);
     vec4 d1 = drops(uv, vec2(.075, .30), .0125, uSweat * .75 * sure, slide, .11), d2 = drops(uv + .37, vec2(.031, .036), .0068, uSweat * .85 * sure, 0., .06), d3 = drops(uv * vec2(-1., 1.) + .81, vec2(.052, .19), .0085, uSweat * .6 * sure, slide, .15);
     vec4 d = d1.z > d3.z ? d1 : d3; d = d.z > d2.z ? d : vec4(d2.xyz, d.w); float tr = max(d1.w, d3.w);
-    vec3 juice = vec3(.145, .0085, .0035);
-    col = mix(col, juice * .42, tr * .85); film = max(film, tr); rough = mix(rough, .14, tr); bump *= 1. - .8 * tr;
+    vec3 juice = vec3(.120, .040, .0105);
+    col = mix(col, juice * .30, tr * .85); film = max(film, tr); rough = mix(rough, .14, tr); bump *= 1. - .8 * tr;
     col = mix(col, juice * (1.1 + 2.2 * clamp(-d.y * .8 + .35, 0., 1.)), d.z * .95); rough = mix(rough, .07, d.z);
     bump = mix(bump, (tU * d.x + tV * d.y) * 1.9, d.z); film = max(film, d.z);
     float st = uSweat * .55; col *= 1. - st * .35; rough = mix(rough, .42, st * .5 * (1. - film));
@@ -189,7 +191,7 @@ const GLSL_SURFACE = /* glsl */`
     float c1 = texture2D(tHide, so * .62 + vec2(.017 * uTime, .04 * sin(uTime * .19))).a - .5, c2 = texture2D(tHide, so * 1.9 - vec2(.011 * uTime, -.015 * uTime)).a - .5;
     float deepJ = max(0., uFill * dome * (2.35 - 4.4 * sn.y + 8. * c1 + 3.2 * c2));
     vec3 thin = vec3(.400, .190, .128) * (.55 + .75 * hideT.b) * (1. - .35 * smoothstep(.55, .75, broad.b));
-    vec3 mem = thin * exp(-deepJ * vec3(1.35, 3.6, 3.1));                                      // juice swallows green and blue first, so it goes from pink through red to black
+    vec3 mem = thin * exp(-deepJ * vec3(1.55, 3.0, 2.7));                                      // juice swallows green and blue first, so it goes from pink through red to black
     col = mix(col, mem, vSpot); rough = mix(rough, mix(.50, .33, hideT.b) - .06 * dome * uFill, vSpot); film *= 1. - vSpot;
     bump = mix(bump, -gH * .26, vSpot);
     gGlow += vSpot * uGlow * (.10 + .06 * uPulse) * thin * exp(-deepJ * vec3(.60, 2.8, 2.8));  // light let through where the skin is thinnest
@@ -213,7 +215,7 @@ const GLSL_SURFACE = /* glsl */`
   // light goes in a little way and comes out red: soft shadows, no hard terminator
   gWrap = .34; gSSS = mix(col, vec3(.30, .035, .018), .55) * mix(1., .10, clamp(br, 0., 1.)) * (1. - .5 * rim);
   if (uKind == 1) { gSSS += vSpot * vec3(.45, .14, .05); }
-  gGlow += uRed * vec3(.035, .0015, .001) * (.5 + .5 * uPulse);
+  gGlow += uRed * vec3(.012, .0006, .0004) * (.5 + .5 * uPulse);
 `;
 
 export function createSkin({ kind = 0, space = false } = {}) {
@@ -230,7 +232,7 @@ export function createSkin({ kind = 0, space = false } = {}) {
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
       varying vec3 vPw; varying vec3 vNw; varying float vAO, vEdge, vSpot, vPale, vDry;
       #ifdef SPACE
-        attribute float aAO, aEdge, aDry, aScar;
+        attribute float aAO, aEdge, aDry, aScar; attribute vec3 aRest;
       #else
         attribute float aAO, aEdge, aSpot, aPale;
       #endif
@@ -238,7 +240,7 @@ export function createSkin({ kind = 0, space = false } = {}) {
       .replace('#include <begin_vertex>', `#include <begin_vertex>
       vPw = (modelMatrix * vec4(position, 1.)).xyz; vNw = normalize(mat3(modelMatrix) * objectNormal); vAO = aAO;
       #ifdef SPACE
-        vEdge = (1. - aEdge) * .75; vSpot = 0.; vPale = aScar; vDry = aDry;
+        vEdge = .075 + (1. - aEdge) * .70; vSpot = 0.; vPale = aScar; vDry = aDry; vPw = aRest;
       #else
         vEdge = aEdge; vSpot = aSpot; vPale = aPale; vDry = 0.;
       #endif

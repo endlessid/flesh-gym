@@ -40,13 +40,13 @@ export const SPOTS = [
     truth: 'It was only letting go to take a better grip. It winds up tighter, and the folds reach further.',
     build: 'One small moving piece, with folds sculpted to blend into the wall skin around it.',
     shape: s => {
-      const reach = 0.62 + 0.05 * s.level, tight = (1 + 0.16 * s.level) * (1 - 0.72 * s.give), twist = 2.3 + 0.35 * s.level - 1.1 * s.give;
+      const reach = 0.62 + 0.055 * s.level, tight = (1 + 0.10 * s.level) * (1 - 0.72 * s.give), twist = 2.3 + 0.35 * s.level - 1.1 * s.give;
       return (r, a, x, y, o) => {
         const th = a + twist * Math.exp(-r / 0.26) + 0.35 * noise(Math.cos(a) * 1.2 + 4, Math.sin(a) * 1.2, r * 2.0), u = th * 9 / (Math.PI * 2) + 0.55 * noise(Math.cos(a) * 1.7, Math.sin(a) * 1.7 + 8, 3.3), f = u - Math.floor(u);
-        const roll = Math.pow(Math.sin(Math.PI * f), 0.62), side = Math.sin(2 * Math.PI * f);
-        const env = smooth(0.03, 0.17, r) * (1 - smooth(reach * 0.55, reach * 1.55, r)), w = 0.115 * tight * env * (0.75 + 0.6 * noise(Math.cos(a) * 2 + 9, Math.sin(a) * 2, 1));
+        const roll = Math.pow(Math.sin(Math.PI * f), 0.85), side = Math.sin(2 * Math.PI * f);
+        const env = smooth(0.03, 0.17, r) * (1 - smooth(reach * 0.55, reach * 1.55, r)), w = 0.105 * tight * env * (0.75 + 0.6 * noise(Math.cos(a) * 2 + 9, Math.sin(a) * 2, 1));
         const stump = (0.215 * (1 - 0.38 * s.give) + 0.012 * s.level) * bell(r, 0.155) + 0.045 * bell(r, 0.055) - 0.075 * s.hit * bell(r, 0.12);
-        o.d = stump + w * (roll - 0.55); o.x = -Math.sin(a) * side * w * 0.35; o.y = Math.cos(a) * side * w * 0.35 - 0.10 * stump - 0.045 * s.give * env;
+        o.d = stump + w * (roll - 0.5); o.x = -Math.sin(a) * side * w * 0.12; o.y = Math.cos(a) * side * w * 0.12 - 0.10 * stump - 0.045 * s.give * env;
         o.keep = smooth(0.25, 0.85, r); o.ao = lerp(1, clamp(0.30 + 0.85 * roll), env * clamp(tight)); 
         o.spot = clamp(smooth(0.125, 0.055, r) + 0.65 * smooth(0.30, 0.10, r) * smooth(0.55, 0.95, roll)); o.pale = 0.55 * smooth(0.42, 0.16, r) * smooth(0.62, 0.98, roll);
       };
@@ -59,13 +59,13 @@ export const SPOTS = [
     truth: 'Meat wells up from behind and lifts the edges. It is healing outward: the wound is where it grows fastest.',
     build: 'One small moving piece, scar decals that the body already needs, one tool.',
     shape: s => {
-      const al = -0.62, c = Math.cos(al), n = Math.sin(al), L = 0.30 + 0.022 * s.level + 0.03 * s.give, W = 0.052 + 0.034 * s.give + 0.007 * s.level;
+      const al = -0.62, c = Math.cos(al), n = Math.sin(al), L = 0.30 + 0.030 * s.level + 0.03 * s.give, W = 0.052 + 0.034 * s.give + 0.007 * s.level;
       const scars = [[-0.17, -0.05, 0.22], [-0.27, 0.10, 0.16], [0.155, 0.04, 0.24], [0.245, -0.12, 0.17], [0.34, 0.06, 0.13], [-0.36, -0.12, 0.12]];
       return (r, a, x, y, o) => {
         const u = x * c + y * n, v = -x * n + y * c + 0.022 * Math.sin(u * 11 + 1), k = clamp(1 - (u / L) ** 2), w = W * Math.pow(k, 0.7) + 0.0015, q = Math.abs(v) / w;
-        const well = smooth(0.4, 4.5, s.level) * (1 - s.give), deep = lerp(0.135, -0.035, well);
+        const well = smooth(0.2, 3.6, s.level) * (1 - s.give), deep = lerp(0.135, -0.105, well);
         let d = 0, ao = 1, pale = 0;
-        const lips = (0.052 + 0.014 * s.level) * bell(Math.abs(v) - w - 0.045, 0.046) * Math.pow(k, 0.55) + 0.022 * bell(Math.abs(v) - w - 0.13, 0.06) * k;
+        const lips = (0.052 + 0.030 * s.level) * bell(Math.abs(v) - w - 0.045, 0.046 + 0.007 * s.level) * Math.pow(k, 0.55) + 0.022 * bell(Math.abs(v) - w - 0.13, 0.06) * k;
         d += lips * (1 + 0.35 * noise(u * 9, v * 9, 2));
         if (q < 1.25 && k > 0) { const t = clamp(1 - q * q * 0.8); d -= (deep * Math.pow(t, 0.55) - 0.012 * noise(u * 22, v * 22, 7)) * Math.pow(k, 0.45); ao = lerp(1, lerp(0.22, 0.85, well), Math.pow(t, 0.5) * k); d -= 0.03 * s.hit * t; }
         for (const [vo, uo, l] of scars) { const kk = clamp(1 - ((u - uo) / l) ** 2), g = bell(v - vo - 0.02 * Math.sin(u * 8 + vo * 20), 0.0115) * Math.pow(kk, 0.5); d += 0.019 * g; pale = Math.max(pale, g); }
