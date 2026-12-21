@@ -107,9 +107,24 @@ Read this before planning a round. Nothing listed under "Rejected directions" is
 - The three ways to open the seam differ most in cost. Rigged lips are the expensive one. A stack that is scaled is nearly free but reads as a prop shrinking. Rigid blocks swapped behind steam are cheap and keep strictly to "no dynamic morphing", but shut in one step.
 - The reviewer's ranking by value for cost: stacked pieces over big lumps; lump-lip-ridge, then five parts, then lump-strand-skin; liver, then pale, then shelves; web, then burrow, then keyhole. Props and marks cost the same.
 
-**Designer's decisions.** None yet. He is playing the five comparisons.
+**Designer's feedback.**
+- Two pages of the same round were both called 05. Pages of one round should be lettered, 05A and 05B.
+- *The look.* The attempt at a high-definition look is worth continuing.
+  - Threads, and the cords ending in small balls, make no sense to him. They do not look like part of one organism.
+  - The larger error is that everything is assembled from small pieces. He pictures the taisui as a whole, a little like being inside one huge living thing whose walls are flesh.
+  - Liver is the right direction. Pale wax does not read as anything. Meat shelves are worse: they look like sliced mushrooms.
+  - Drying by fire reads well. The wet state does not look wet, it looks glossy, like a polished pebble. He wants a substance that is half sponge, half flesh, with some fungus in it.
+  - Agitation works for now: movement, and a brighter red. The red is a little generic. He asks for more grounded signs of danger, without veins or nerves. The base is fungus that resembles flesh, not flesh.
+- *The room.*
+  - Fire makes it shrink and you pass through: the right direction. But the barrier is too thin. The squeeze needs some depth, though not more than fire could believably reach.
+  - Sizes are fine.
+  - The growth still looks assembled from round and simple shapes. He pictures something continuous, without needing many odd one-off props. One idea: let it form something like a doorway in the room. In the open granary it can close against a wall on one side only. In the cellar passages it can close from one side or both.
+  - One or two working parts are enough. Everything else can be static. The design comes from combining a few assets with the space.
+- *Missing.* A weak spot on the liver-like body: something that makes the boy, and the player, want to chop at it, so that hitting it seems to help while leaving open that it is only being provoked.
 
-**Known rough edges.** The three looks are rough sketches, and the pale one is the weakest. Walking into a burnt seam needs a fairly straight approach. One cut makes a seam impassable after the next burn, which may be too strict.
+**Decided.** Liver as the base look. No pale wax, no shelves, no threads, cords or bulbs. Prop-scale sizes stay, but not as visible stacked pieces. The way through closes against the room. One or two working parts.
+
+**Why the next round changed.** Look and space are now separate problems. The look needs one good body, and the space needs many quick layouts, so the round splits into two pages.
 
 ## Rejected directions
 
@@ -125,15 +140,22 @@ Do not propose these again.
 - **Regrowth in front of the player.** In the setting it takes far longer.
 - **The mechanical station set from 03.** Too gamey at high-end quality.
 - **Copying a typical flesh cave from another game.** Only as a last resort.
-- **Room-sized one-off lumps as the default.** Pieces are prop-sized and stacked, unless the scale comparison in 05 is decided the other way.
+- **A mass that is visibly stacked from round pieces or simple shapes.** However it is built, it must read as one body.
+- **Room-sized one-off sculpts.** The body is made from reusable assets.
+- **Threads, cords and bulbs as separate parts.** They do not look like the same organism.
+- **Pale wax** as the look: it does not read as anything. **Meat shelves**: they look like sliced mushrooms.
+- **Polished, glossy skin** as the sign of wetness.
+- **Veins and nerves** as the sign of danger or life.
 
 ## Open questions
 
-1. The five comparisons of round 05: piece size, five parts or three, the look, the boy's opening, props or marks.
-2. Whether the thing the boy hacks should be a false heart, given that the growth has no root.
-3. Which growth state stands for the room above ground: "nearly fills it" or "divides it in two".
-4. Whether a canned open-and-close on the fold is acceptable under "no dynamic morphing", and whether the beat where it closes behind the player stays.
-5. Whether the target game already has squeeze-through and crawl moves. If not, the fold costs far more.
-6. The target game's own indoor camera distance, if it differs from 2.2 m.
-7. How the seal on the cellar is broken, and where the growth comes out into the yard.
-8. Not yet built in any playable: the hidden time pressure in the boy's chamber as a full sequence, and both endings.
+1. Where the way through sits in the granary, and how deep the squeeze is.
+2. In the cellar: a gap on one side, on both, or staggered. How much of the passage the growth covers.
+3. How the growth shows that it is agitated, beyond turning redder.
+4. What the weak spot is. This replaces the older question of a "false heart".
+5. How the boy's opening is made. None of the three versions in 05 drew a reaction.
+6. Whether anything on the growth marks the places worth investigating on the first visit.
+7. Whether the target game already has squeeze-through and crawl moves. If not, the lip costs far more.
+8. The target game's own indoor camera distance, if it differs from 2.2 m.
+9. How the seal on the cellar is broken, and where the growth comes out into the yard.
+10. Not yet built in any playable: the hidden time pressure in the boy's chamber as a full sequence, and both endings.

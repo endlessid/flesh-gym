@@ -24,7 +24,8 @@ The final version belongs in a third-person, open-world RPG built in Unreal Engi
 **What that means for the growth.**
 
 - It belongs in the room the way damp or rot does. It comes up through the floor of a working building and grows around what people left there.
-- Outside it is a mix of flesh and fungus. Inside it is plain, even meat with no organs and no structure. Stay close to the real thing; do not build a "flesh cave".
+- It is one body, not a set of objects. Above ground it stands in a room and divides it. The deeper you go, the more it *is* the room: walls, ceiling and the edges of the floor are all growth, and it feels like standing inside one huge living thing.
+- Outside it is a mix of flesh and fungus. Inside it is plain, even meat with no organs and no structure. Stay close to the real thing. It is never the stock "flesh cave": no ribs, veins, nerves, teeth or beating organs.
 - It is slow. It never visibly grows in front of the player. Between visits it has simply spread.
 - People have already tried to deal with it: stakes, a chalk ring, a pitchfork, cuts. Those traces are how the player reads it.
 
@@ -39,22 +40,25 @@ The designer decides by playing, not by reading.
 
 ## What the designer is asking for now
 
-He likes the direction of the 04 concept sheet (split the growth into a few reusable parts, some plain dressing and some functional) but not the result. Specifically:
+He has played round 05. The scale is right and passing through after a burst of fire is right. What has to change:
 
-1. **Human scale.** Rooms, doors and props must follow the interior metrics of a typical third-person game. The numbers live in the current round's `metrics.js`. No giant one-off props: a mass is built by stacking prop-sized pieces.
-2. **Fewer parts.** Five part types may be too many. Find out what three would cost in readability.
-3. **Clear layers.** For every part, say which it is: dressing (look only), terrain (static, shapes movement), function (the player acts on it and the route changes) or record (shows what happened).
-4. **Budget-aware.** Each solution must balance how it will look at HD quality against what it costs to build. The low-poly sketch is only a stand-in.
-5. **Decide by A/B.** Anything not settled is shown as a playable comparison.
+1. **One continuous body.** It must not look assembled from round lumps and simple shapes, even though it will be built from reusable assets. Pieces may exist; seams between them may not show.
+2. **Liver is the base.** Imagine a substance that is half sponge, half flesh, with some fungus mixed in. Wet means soaked: water held in pores and creases and running off. It must not look polished, like a pebble.
+3. **Danger that is grounded.** Turning redder is acceptable but generic. Look for signs a fungus or a sponge could really give. No veins, no nerves.
+4. **A weak spot.** One place on the body that makes a player, and the boy, want to chop at it. Hitting it must look as if it works, and leave the doubt that it is only being provoked.
+5. **A gap against the room.** In the granary the growth divides an open space, so it closes against a wall on one side only, like a doorway it has made. In the cellar, which is all passages, it can close from one side or from both.
+6. **Some depth.** The place you squeeze through should have a little length to it, but no deeper than a short burst of fire could believably reach.
+7. **One or two working parts.** Everything else is static. Level design comes from combining a few assets with the space.
+8. Still true from before: human scale from `metrics.js`, a balance of look and budget, and decisions by playable comparison.
 
-## Working baseline (from the 04 concept sheet)
+## Working baseline
 
 Keep these unless the designer changes them or the production review shows a cheaper way to get the same read. If you want to change one, propose it; do not do it silently.
 
 1. The body never moves. Growth between visits is a swapped arrangement.
-2. One part moves: the fold, the seam where growth meets a post, a door frame or an arch.
-3. It behaves like a wet sponge. Fire shrivels the lips and the gap widens; it soaks back up and closes.
-4. Harm is recorded as scars. A cut closes into a pale ridge. A fold that has scarred over never opens again.
+2. Two parts act. The **lip** is the edge of the body where it nearly touches a wall, a post or another lip: it opens the way. The **weak spot** is the place that gets chopped at: it appears once, in the boy's chamber.
+3. It behaves like a wet sponge. Fire dries the lip, it shrivels and the gap widens; it soaks back up and closes.
+4. Harm is recorded as scars. A cut closes into a pale ridge. A lip that has scarred over never opens again.
 5. One agitation value drives breathing, colour, weeping and sound everywhere.
 
 ## Wording
@@ -64,7 +68,8 @@ Keep these unless the designer changes them or the production review shows a che
 
 ## Repo rules
 
-- Each release lives in its own numbered folder and stays playable as it was. Never edit a finished release (01 to 04).
+- Each release lives in its own numbered folder and stays playable as it was. Never edit a finished release (01 to 05).
+- Pages that come out in the same round share its number and get a letter: 06A, 06B. Folders follow: `06a-looks`, `06b-space`. What both pages need lives in `06-shared`.
 - Static files only. No build step, no package install, no network requests. Import three.js from `../vendor/three.module.js`.
 - Sizes are in metres. Every size comes from the round's `metrics.js`: no magic numbers for rooms, doors, gaps or the character.
 - Tunables go in one `CFG` object at the top of the file that uses them.
