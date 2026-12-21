@@ -37,6 +37,13 @@ A subagent starts with no memory of this conversation. Every brief has five part
 
 Never pass one agent's argument to a reviewer. A reviewer who has read the case for a design is no longer independent.
 
+## Which model does what
+
+The designer's rule: keep full strength where quality is decided, and do not spend the strongest model on simple work.
+
+- Strongest model: the orchestrator, the kit designer, the builders and the production reviewer.
+- A lighter model: the playtester, the metrics researcher, and one-off chores such as a small fix with a known cause or a batch of screenshots. Their role files already set this.
+
 ## When agents disagree
 
 The designer's stated wishes come first, then the metrics, then the production review, then the 04 concept sheet. List every conflict in the report so he can overrule it.
