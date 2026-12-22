@@ -155,7 +155,16 @@ All three weak spots follow one rule: a blow gives at once, and a moment later t
 - The reviewer's ranking by value for cost: sweats, bruises, redder, bristles. Open cut, soft spot, wrung knot. Granary A, B, C. Passage A, B, C. Cellar B, C, A.
 - First thing to cut: the lip that hangs from the vault, a second full sculpt used once.
 
-**Designer's feedback.** Not in yet.
+**Designer's feedback.**
+- The material and the overall form are fairly good. Keep them.
+- Can the growth be taken apart into the kind of models a normal game production uses, or is it one odd-shaped prop made for each place? It will not be used widely and there are only two places, so either could do: one large one-off, or a few one-offs plus a few pieces that combine. The number of assets has to be reasonable and on the lean side. One or two one-off props, three at the very most; the rest has to be general pieces that fit together.
+- The weak spots still do not work, and several more versions are needed. One of them looks like an anus. Do not go that way.
+- The place that holds the boy in the end looks like genitals. Do not go that way either.
+- If a slit tells the player "you can do something here, burn it, it shrinks and you pass", then the place that holds the boy cannot use the slit again, and certainly not an upright one. It needs a different design language. It can be a one-off: best of all, the boy's place is the unique design and everything else is put together from pieces.
+
+**Decided.** Skin and form stay. A small kit plus one or two one-offs. The boy's place is the first one-off. The upright gap means "burn and pass" and nothing else. Which danger sign and which layouts he prefers was not said.
+
+**Why the next round changed.** Look and space hold up well enough to ask what they are built from, and the boy's chamber needs a design of its own.
 
 ## Rejected directions
 
@@ -172,11 +181,13 @@ Do not propose these again.
 - **The mechanical station set from 03.** Too gamey at high-end quality.
 - **Copying a typical flesh cave from another game.** Only as a last resort.
 - **A mass that is visibly stacked from round pieces or simple shapes.** However it is built, it must read as one body.
-- **Room-sized one-off sculpts.** The body is made from reusable assets.
+- **Room-sized one-off sculpts.** The body is made from reusable assets. One or two one-off props are allowed, three at the very most.
 - **Threads, cords and bulbs as separate parts.** They do not look like the same organism.
 - **Pale wax** as the look: it does not read as anything. **Meat shelves**: they look like sliced mushrooms.
 - **Polished, glossy skin** as the sign of wetness.
 - **Veins and nerves** as the sign of danger or life.
+- **Shapes that read as genitals or an anus**: folds that run to one point, round holes with a rim, upright slits between matching swellings. The wrung knot, the open cut and the boy's keyhole all went this way.
+- **An upright slit anywhere but at a way through.** It means "burn it and pass".
 
 ## Open questions
 

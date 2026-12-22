@@ -40,23 +40,33 @@ The designer decides by playing, not by reading.
 
 ## What the designer is asking for now
 
-He has played round 05. The scale is right and passing through after a burst of fire is right. What has to change:
+He has played round 06. The skin and the overall form are accepted: keep both. What has to change:
 
-1. **One continuous body.** It must not look assembled from round lumps and simple shapes, even though it will be built from reusable assets. Pieces may exist; seams between them may not show.
-2. **Liver is the base.** Imagine a substance that is half sponge, half flesh, with some fungus mixed in. Wet means soaked: water held in pores and creases and running off. It must not look polished, like a pebble.
-3. **Danger that is grounded.** Turning redder is acceptable but generic. Look for signs a fungus or a sponge could really give. No veins, no nerves.
-4. **A weak spot.** One place on the body that makes a player, and the boy, want to chop at it. Hitting it must look as if it works, and leave the doubt that it is only being provoked.
-5. **A gap against the room.** In the granary the growth divides an open space, so it closes against a wall on one side only, like a doorway it has made. In the cellar, which is all passages, it can close from one side or from both.
-6. **Some depth.** The place you squeeze through should have a little length to it, but no deeper than a short burst of fire could believably reach.
-7. **One or two working parts.** Everything else is static. Level design comes from combining a few assets with the space.
-8. Still true from before: human scale from `metrics.js`, a balance of look and budget, and decisions by playable comparison.
+1. **Ordinary game assets.** The growth has to come apart into the kind of models a normal production builds: a small kit of pieces used again and again, plus **one or two one-off props, three at the very most**. There are only two places, the granary and the cellar, and little will be used elsewhere, so the count has to stay lean.
+2. **The place that holds the boy is the first one-off.** It gets its own design. Everything else is kit.
+3. **One shape, one meaning.** An upright gap against something hard means "burn it, it shrinks, you can pass". That shape appears nowhere else, least of all where the boy is held.
+4. **New weak spots.** None of the three in round 06 works. Try several more.
+5. **Nothing that can be taken for a part of a body.** See the list under "Shapes to stay away from". This has already gone wrong twice.
+6. Still true: one continuous body to look at, danger that is grounded, human scale from `metrics.js`, a balance of look and budget, and decisions by playable comparison.
+
+## Shapes to stay away from
+
+The growth is wet flesh, so any shape near these will be read as a body part, whatever the intent. Check every still for them, small and squinting, and from the front.
+
+- Folds or creases that run together to a point, a hole or a stump.
+- A round or oval hole with a raised, soft or paler rim.
+- An upright slit, or any slit between two matching swellings. Two lips that meet in the middle count.
+- A pair of matching bulges, a bulge with a tip, a shaft with a rounded end.
+- Left and right halves that mirror each other round a middle line.
+
+What helps: hard, man-made things that cut the shape (boards, beams, iron, rope), flat faces and corners, uneven layers, cracks, shapes that lean, and openings with a corner in them.
 
 ## Working baseline
 
 Keep these unless the designer changes them or the production review shows a cheaper way to get the same read. If you want to change one, propose it; do not do it silently.
 
 1. The body never moves. Growth between visits is a swapped arrangement.
-2. Two parts act. The **lip** is the edge of the body where it nearly touches a wall, a post or another lip: it opens the way. The **weak spot** is the place that gets chopped at: it appears once, in the boy's chamber.
+2. Two parts act. The **lip** is the edge of the body where it nearly touches a wall or a post: it opens the way, and always closes from one side only. The **weak spot** is the place that gets chopped at: it appears once, in the boy's chamber.
 3. It behaves like a wet sponge. Fire dries the lip, it shrivels and the gap widens; it soaks back up and closes.
 4. Harm is recorded as scars. A cut closes into a pale ridge. A lip that has scarred over never opens again.
 5. One agitation value drives breathing, colour, weeping and sound everywhere.
@@ -68,8 +78,8 @@ Keep these unless the designer changes them or the production review shows a che
 
 ## Repo rules
 
-- Each release lives in its own numbered folder and stays playable as it was. Never edit a finished release (01 to 05).
-- Pages that come out in the same round share its number and get a letter: 06A, 06B. Folders follow: `06a-looks`, `06b-space`. What both pages need lives in `06-shared`.
+- Each release lives in its own numbered folder and stays playable as it was. Never edit a finished release (01 to 06).
+- Pages that come out in the same round share its number and get a letter: 07A, 07B. Folders follow: `07a-pieces`, `07b-boy`. What both pages need lives in `07-shared`.
 - Static files only. No build step, no package install, no network requests. Import three.js from `../vendor/three.module.js`.
 - Sizes are in metres. Every size comes from the round's `metrics.js`: no magic numbers for rooms, doors, gaps or the character.
 - Tunables go in one `CFG` object at the top of the file that uses them.
