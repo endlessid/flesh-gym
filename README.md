@@ -9,6 +9,9 @@ to compare options before anything is built for real.
 
 Each release is kept in its own folder and stays playable as it was; `index.html` at the root lists them.
 
+- `07b-boy/` — 07B, The boy: three ways to shut him in at the end of a cheese cellar, each made of ordinary stone and timber with the growth working in it, and each with its own place he strikes. Five blows, sizes on demand. Works by touch. `ideas.js` holds the three designs, `cellar.js` the building.
+- `07a-pieces/` — 07A, Pieces: the growth as an asset request. Two general models and one or two one-offs, shown finished, by piece, or laid out with sizes. Works by touch. `07a-pieces/BUILDING.md` says how to move or add a piece.
+- `07-shared/` — what both pages need: sizes, the skin, the field tools.
 - `06a-looks/` — 06A, Looks: the growth as one unbroken body lining the end of a cellar passage. Four ways it can show danger, three weak spots to strike, sliders for wet, sponge and fungus. Works by touch.
 - `06b-space/` — 06B, Space: third person. The same few parts laid out in a granary and a cellar, with one working part: the edge of the growth, which fire opens. Depth can be changed while playing. `06b-space/BUILDING.md` says how to add a layout; notes are in `06b-space/notes/`.
 - `06-shared/` — what both pages need: sizes and the skin.

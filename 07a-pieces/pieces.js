@@ -19,9 +19,9 @@ export const CFG = {
   sunk: 0.09,                                   // how far a model goes into the floor or ceiling it stands against
   divider: { half: 1.0, thick: 0.36, thin: 0.23 },
   lip: { long: 1.9, root: 0.33, depth: L.depths[1], top: L.top, bulge: 0.05, pucker: 0.2 },    // 1.2 m deep: the review's pick, within one burst of fire
-  boy: { half: M.corridor.faceWall / 2, long: 1.9, top: 0.48 * M.child.height, at: [-0.28, 1.0] },   // waist high to the boy
+  boy: { half: M.corridor.faceWall / 2, high: 2.4, long: 3.0, at: [0.35, 1.7] },   // only the room to keep free for it: the three designs on 07B take 2.7 to 3.9 m of the passage
   breach: { half: 1.0, board: { w: 0.2, t: 0.045 } },
-  cell: { divider: 0.056, lip: 0.056, boy: 0.06, breach: 0.052 },
+  cell: { divider: 0.056, lip: 0.056, breach: 0.052 },
 };
 const S = CFG.sunk;
 
@@ -95,19 +95,6 @@ function lip(seed) {
 }
 
 // ================================================================ the one-offs
-// The boy's place: a stand-in. The end wall is at z = 0. The growth fills the end of the passage like a slab of risen
-// dough, waist high to the boy. Closed all over: no opening of any kind.
-function boysPlace(seed) {
-  const C = CFG.boy, planes = (x, y, z) => min(y, z, C.half - abs(x));
-  const shape = (x, y, z, X, Y, Z) => {
-    const side = fall(max(0, C.half - abs(x)) / 0.3), back = fall(max(0, z) / 0.35);
-    const high = C.top + 0.08 * sin(1.3 * x + 0.9 * z + 0.3) + (x < 0 ? 0.32 : 0.14) * side + 0.40 * back + 0.05 * sin(2.7 * x - 1.9 * z + 1), flat = 1 - ramp(0.25, 0.7, len2(x - C.at[0], z - C.at[1]));
-    const front = C.long - 0.28 + 0.16 * sin(1.7 * x + 0.8) + 0.13 * x;
-    return smax(Y - mix(high, C.top, flat), (Z - front + 1.1 * (y - 0.32)) * 0.68, 0.30) * 0.85;          // its front is a slope that has crept forward, not a rolled edge
-  };
-  const f = fleshed(shape, planes, seed, 0.6);
-  return { field: (x, y, z) => max(shut(f(x, y, z), y, false), abs(x) - C.half - S, -S - z), planes, box: { x0: -C.half - 0.2, x1: C.half + 0.2, y0: -0.2, y1: 1.65, z0: -0.2, z1: C.long + 0.45 }, pale: (x, y, z, n) => max(margin(y, n[1]), margin(z, n[2]), margin(C.half - abs(x), -n[0] * Math.sign(x))) };
-}
 // A board, turned: c its middle, axes A (along it), N (up out of its face), B (across).
 function frame(c, turn, pitch, roll) {
   const cy = Math.cos(turn), sy = Math.sin(turn), cp = Math.cos(pitch), sp = Math.sin(pitch), cr = Math.cos(roll), sr = Math.sin(roll);
@@ -187,13 +174,13 @@ export const MODELS = [
     where: `Free on the floor at any angle, or half sunk into a wall. Its ends run into a wall or another model. ${clear} beside it where she walks.`, states: ['One. It never moves.'] },
   { id: 'lip', name: 'Lip', kind: 'general', works: true, colour: 0xe0463c, ...lip([0.7, 2.3, 3.9]),
     short: 'The way through. Fire opens it.', does: 'The one model that works, and the only way through. Shut, she can see past its edge but not pass. A burst of fire dries it, it shrinks away from the wall, and she squeezes along the wall. It also closes the space above the gap, so nobody climbs over.',
-    where: `Its edge against something upright, hard and bare: a wall or a post. It closes from one side only, never against another lip. Its root sits inside a Divider. ${clear} before and behind it.`,
+    where: `Its edge against a bare, straight, upright wall, at least 1.2 m long and 2.2 m high. It closes from one side only, never against another lip. Its root sits inside a Divider. ${clear} before and behind it.`,
     states: [`Shut: ${m(L.rest)} gap.`, `Dried by fire: ${m(L.burnt)} gap, for a few seconds.`, 'Soaking back: it closes, slowly enough to see.', 'Scarred shut by the blade: the shut shape with a pale scar. Not shown here.'] },
   { id: 'breach', name: 'Breakthrough', kind: 'one-off', colour: 0xf06fb5, ...breach([3.7, 1.4, 6.1]),
     short: 'Shows where it came from. Blocks the way.', does: 'Shows where it came up through the floor. It blocks the way like a Divider and takes the place of one.',
     where: `Once, in the granary, in the line of Dividers. ${clear} in front, where the broken boards end.`, states: ['One. It never moves.'] },
-  { id: 'boy', name: 'Boy\u2019s place', kind: 'one-off', colour: 0x23c4c9, ...boysPlace([5.2, 0, 3.3]), standIn: true,
-    short: 'Holds the boy. Stand-in, designed on 07B.', does: 'Where the boy is found, stuck to the waist. Only a stand-in: the real one is designed on 07B, where the three ideas fill the passage from wall to wall and take 2.2 to 3.7 m of its length.',
+  { id: 'boy', name: 'Boy\u2019s place', kind: 'one-off', colour: 0x23c4c9, standIn: true, box: { x0: -CFG.boy.half, x1: CFG.boy.half, y0: 0, y1: CFG.boy.high, z0: 0, z1: CFG.boy.long },
+    short: 'Room kept free. Designed on 07B.', does: 'Where the boy is shut in. Only its space is marked here; the three designs are on 07B. All of them are stone and timber with the growth working in it, fill the passage from wall to wall, and take 2.7 to 3.9 m of its length.',
     where: `Once, at the end of the cellar, wall to wall in a passage ${m(M.corridor.faceWall)} wide.`, states: ['See 07B.'] },
 ];
 export const model = id => MODELS.find(o => o.id === id);
@@ -217,9 +204,10 @@ export function mesh(f, planes, pale, box, cell) {
 const built = new Map();
 export function build(id) {
   if (built.has(id)) return built.get(id);
+  if (model(id).standIn) { const B = CFG.boy, out = { id, hard: null, triangles: 0, lo: [-B.half, 0, 0], hi: [B.half, B.high, B.long], size: [B.half * 2, B.high, B.long] }; built.set(id, out); return out; }
   const o = model(id), out = mesh(o.field, o.planes, o.pale, o.box, CFG.cell[id]), hard = o.hard ? o.hard() : null, lo = [9, 9, 9], hi = [-9, -9, -9];
   for (const Q of [out.position, hard ? hard.position : []]) for (let i = 0; i < Q.length; i++) { lo[i % 3] = min(lo[i % 3], Q[i]); hi[i % 3] = max(hi[i % 3], Q[i]); }
-  lo[1] = 0; hi[1] = min(H, hi[1]); if (id === 'lip') hi[0] = 0; if (id === 'boy') { lo[2] = 0; lo[0] = -CFG.boy.half; hi[0] = CFG.boy.half; }
+  lo[1] = 0; hi[1] = min(H, hi[1]); if (id === 'lip') hi[0] = 0;
   Object.assign(out, { id, hard, triangles: out.index.length / 3 + (hard ? hard.triangles : 0), lo, hi, size: hi.map((v, i) => v - lo[i]) });
   built.set(id, out); return out;
 }

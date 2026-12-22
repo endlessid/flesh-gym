@@ -40,14 +40,19 @@ The designer decides by playing, not by reading.
 
 ## What the designer is asking for now
 
-He has played round 06. The skin and the overall form are accepted: keep both. What has to change:
+He has played round 06. The skin and the overall form are accepted: keep both.
+
+**What a page is for.** It has to make an asset request clear: how the thing works, its rough shape, its sizes, and a direction for the artists. Find the direction and the range. Do not polish and do not spend time on decoration.
+
+What has to change:
 
 1. **Ordinary game assets.** The growth has to come apart into the kind of models a normal production builds: a small kit of pieces used again and again, plus **one or two one-off props, three at the very most**. There are only two places, the granary and the cellar, and little will be used elsewhere, so the count has to stay lean.
-2. **The place that holds the boy is the first one-off.** It gets its own design. Everything else is kit.
+2. **The place that holds the boy is the first one-off.** It gets its own design. Everything else is kit. Build it from what a medieval cheese cellar already has, stone and some supporting timber, with the growth working in it. Two directions are closed: wooden bars or fences like a prison, and holding him with growth alone and no building in it.
 3. **One shape, one meaning.** An upright gap against something hard means "burn it, it shrinks, you can pass". That shape appears nowhere else, least of all where the boy is held.
 4. **New weak spots.** None of the three in round 06 works. Try several more.
 5. **Nothing that can be taken for a part of a body.** See the list under "Shapes to stay away from". This has already gone wrong twice.
-6. Still true: one continuous body to look at, danger that is grounded, human scale from `metrics.js`, a balance of look and budget, and decisions by playable comparison.
+6. **Only pieces that change the structure of a room or the way through it.** The project has plenty of decoration to reuse. Do not design any.
+7. Still true: one continuous body to look at, danger that is grounded, human scale from `metrics.js`, a balance of look and budget, and decisions by playable comparison.
 
 ## Shapes to stay away from
 

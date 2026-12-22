@@ -166,6 +166,44 @@ All three weak spots follow one rule: a blow gives at once, and a moment later t
 
 **Why the next round changed.** Look and space hold up well enough to ask what they are built from, and the boy's chamber needs a design of its own.
 
+## 07 · Pieces and The boy
+
+**How it was run.** Two pages. A builder made the first draft of 07A, the orchestrator the rest. A production reviewer saw only the files. A second pair of eyes looked at unlabelled pictures and scored every shape for how much it looks like a part of a body, twice for 07B.
+
+**Built: 07A, Pieces.** The growth as an asset request. Both rooms can be seen finished, by piece in flat colours, or as models laid out with their sizes.
+
+| Model | Kind | Size (w × h × d) | Placed |
+|---|---|---|---|
+| Divider: blocks or narrows the way | general | 2.3 × 3.0 × 1.7 m | granary 2, cellar 2 |
+| Lip: the one that works. 0.12 m gap shut, 0.60 m burnt, 1.2 m to squeeze through | general | 1.9 × 3.0 × 1.6 m | granary 1, cellar 2 |
+| Breakthrough: where it came up through the floor | one-off, can be left out | 2.8 × 3.0 × 3.6 m | granary 1 |
+| The boy's place: designed on 07B | one-off | 3.3 m wide, 2.7 to 3.9 m long | cellar 1 |
+
+**First version of 07B, dropped.** A pen of upright timbers, a rising floor of growth, and a sagging roof. The designer stopped it half way:
+- Timber is fine, but not like the bars of a prison, and nothing like a fence. The cellar really is held up by stone and some timber.
+- With growth alone and no building in it, it is hard to make a believable way of shutting someone in.
+- Combine what a typical medieval cheese cellar already has with the growth, and try several arrangements of the space in that direction.
+- General pieces: only what changes the structure or the way through. Decoration can be reused from the project.
+- The goal of these pages is that whoever is asked for an asset understands the mechanism, the rough shape and the size, with a direction for the artists. Save the effort on polish.
+
+**Built: 07B, The boy.** Three arrangements. Stone and timber give the shape of the opening, the growth only supplies the force that closes it. In each the boy strikes up to five times, it gives at once, and then it is worse.
+
+| Design | What closes | What he strikes | What it really was |
+|---|---|---|---|
+| The propped arch | A lintel sinks: 1.62 m to 0.41 m | Dry growth packed in the crack of a pillar | The only mortar the pillar had left |
+| The sunken bay | It fills up: 0.40 m to 1.07 m deep, and heaps up under the arch | A dead, cracked crust | It was holding the wet flesh down |
+| The cheese press | A lid comes down: 0.96 m to 0.11 m above the rim | A broad, flat sheet tying the beam down | It takes hold again, shorter and thicker |
+
+**Found: shapes.** In the first version the blind look found a stub through the fence, a red gash and a dark hole with a pale rim, scored 3 to 5 out of 5. In the new version nothing scored above 2.5 except the mass over the press, 3.5, read as a mushroom cap. It was then broken into uneven slabs with a beam across them, and the sheet and the packed crack were flattened.
+
+**Found: production** (`07a-pieces/notes/production-review.md`, `07b-boy/notes/production-review.md`)
+- The count is realistic. The cellar's far end also needs a thin lining on the walls; library shapes wearing the growth's skin are enough.
+- The lip needs a bare, straight, upright wall. A post is too thin for a squeeze.
+- Value for cost of the boy's place: the press, then the arch, which is the cheapest, then the bay.
+- Weak points. Press: a raised hatchet goes through the lid after two or three blows. Arch: after two blows the lintel hides his face from a standing camera. Bay: the mound hides him after three blows, and the growth rises in front of the player, which was rejected before.
+
+**Decided.** Waiting for the designer.
+
 ## Rejected directions
 
 Do not propose these again.
@@ -188,13 +226,16 @@ Do not propose these again.
 - **Veins and nerves** as the sign of danger or life.
 - **Shapes that read as genitals or an anus**: folds that run to one point, round holes with a rim, upright slits between matching swellings. The wrung knot, the open cut and the boy's keyhole all went this way.
 - **An upright slit anywhere but at a way through.** It means "burn it and pass".
+- **Prison bars, pens and fences of timber** round the boy.
+- **Holding the boy with growth alone**, with no stone or timber in it.
+- **Designing decoration for the kit.** The project has plenty to reuse.
 
 ## Open questions
 
-1. Waiting for the designer, both pages of round 06: which sign of danger, which weak spot, where the granary doorway sits, one side or both in a passage, how much of the cellar is lined, how deep the slit is.
+1. Waiting for the designer, round 07: which of the three places holds the boy, and one one-off or two. From round 06: which sign of danger, where the granary doorway sits, how much of the cellar is lined.
 2. Whether a tool can merge a room's kit into one skin at full quality. Worth one hand-made trial before anyone sculpts.
 3. Where the weak spot sits in the boy's chamber, and whether the player reaches it or only watches him strike it. If he is only seen from far away, the spot has to read from there.
-4. How the boy's opening is made. None of the three versions in 05 drew a reaction.
+4. What stops the player character from lifting the boy out before he starts to strike, and what her own blade and fire do to the thing that holds him.
 5. Whether anything on the growth marks the places worth investigating on the first visit.
 6. Whether the target game already has squeeze-through and crawl moves. If not, the lip costs far more.
 7. The target game's own indoor camera distance, if it differs from 2.2 m.

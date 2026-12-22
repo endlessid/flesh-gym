@@ -1,21 +1,21 @@
-// The Flesh, 07B: what holds the boy, where he strikes, and what his blows really do.
+// The Flesh, 07B: what shuts the boy in, where he strikes, and what his blows really do.
 import { METRICS as M } from '../07-shared/metrics.js';
 import { createSkin } from '../07-shared/skin.js';
-import { ROOM, createBody } from '../06a-looks/body.js';
-import { createRoom, surroundings, makePerson, makeHatchet } from '../06a-looks/room.js';
+import { surroundings, makePerson, makeHatchet } from '../06a-looks/room.js';
+import { ROOM, lights } from './cellar.js';
 import { makeBoy, clamp, lerp, smooth, THREE } from './shapes.js';
 import { IDEAS } from './ideas.js';
 
 const CFG = {
-  fov: 58, exposure: 1.08, ratio: 2, around: 1.25,
+  fov: 58, exposure: 1.08, ratio: 2, around: 2.1,
   views: {
     door: { label: 'From the door', at: [0, 1.12, 2.2], turn: 0.05, lift: 0.075, far: 4.2, wide: 3.3 },
     near: { label: 'What he strikes' },
-    side: { label: 'Cutaway', at: [0, 1.0, 2.1], turn: 0.95, lift: 0.30, far: 5.6, wide: 4.6 },
+    side: { label: 'Cutaway', at: [0, 0.85, 2.0], turn: 1.98, lift: 0.24, far: 5.2, wide: 4.2 },
     above: { label: 'Above', at: [0, 0.6, 2.2], turn: 0, lift: 1.34, far: 5.0, wide: 3.6 },
   },
   adult: [-1.18, 0, 4.25],
-  torch: { angle: 0.92, soft: 0.95 },
+  dark: { near: 6, far: 15 },
   blow: { reach: 0.34, give: [0.10, 1.45, 2.5], wave: [1.15, 2.6], swell: [1.5, 3.0], wait: 0.55, most: 5, every: 4.4 },     // seconds after the blow starts
 };
 const $ = id => document.getElementById(id), Q = new URLSearchParams(location.search), AUTO = Q.get('auto') === '1';
@@ -26,15 +26,13 @@ const canvas = $('c'), renderer = new THREE.WebGLRenderer({ canvas, antialias: t
 let ratio = AUTO ? 1 : Math.min(devicePixelRatio || 1, PHONE ? 1.6 : CFG.ratio);
 renderer.setPixelRatio(ratio); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = CFG.exposure;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
-const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0a0807); scene.fog = new THREE.Fog(0x0d0a08, 6, 15);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0a0807); scene.fog = new THREE.Fog(0x0d0a08, CFG.dark.near, CFG.dark.far);
 scene.environment = surroundings(renderer); scene.environmentIntensity = 0.42;
 const camera = new THREE.PerspectiveCamera(CFG.fov, 1, 0.03, 40);
 
-// the same skin three times: on the body, with raw meat where it is cut, and dried out
+// the same skin three times: on the body, with raw meat where it is broken open, and dried out
 const skins = { skin: createSkin(), cutSkin: createSkin({ kind: 3 }), crust: createSkin({ dry: 0.92 }) };
-const lining = createBody({ phone: true }); lining.shape((r, a, x, y, o) => { o.keep = 1; });
-const flesh = new THREE.Mesh(lining.geometry, skins.skin.material); flesh.castShadow = flesh.receiveShadow = true; flesh.frustumCulled = false; scene.add(flesh);
-const room = createRoom(scene); room.cask.visible = false; room.torch.angle = CFG.torch.angle; room.torch.penumbra = CFG.torch.soft;
+const room = lights(scene);
 const axe = makeHatchet(); axe.traverse(o => { if (o.isMesh && o.material.metalness > 0.5) o.material.color.set(0x4c5056); });
 const boy = makeBoy(M.child, axe), adult = makePerson(M.character, 0x6d7580); scene.add(boy.group, adult.group);
 adult.group.position.set(...CFG.adult); adult.group.rotation.y = Math.PI - 0.22;
@@ -107,7 +105,7 @@ const V = new THREE.Vector3();
 function placeTags() { const w = canvas.clientWidth, h = canvas.clientHeight; for (const { el, p } of tags) { V.copy(p).project(camera); const on = V.z < 1 && Math.abs(V.x) < 1.1 && Math.abs(V.y) < 1.1; el.style.display = on ? '' : 'none'; if (on) { const x = clamp((V.x * 0.5 + 0.5) * w, 46, w - 46), y = clamp((-V.y * 0.5 + 0.5) * h, 14, h - 14); el.style.transform = `translate(-50%, -50%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`; } } }
 
 // ---------------------------------------------------------------- camera
-const viewOf = name => name === 'near' ? S.idea.view : CFG.views[name];
+const viewOf = name => name === 'near' ? S.idea.view : name === 'side' && S.idea.side ? S.idea.side : CFG.views[name];
 function setView(name) { if (!CFG.views[name]) return false; const v = viewOf(name); look.name = name; look.turn = v.turn; look.lift = v.lift; look.at.set(...v.at); look.far = fitFar(v); paint(); return true; }
 function fitFar(v) { const h = Math.tan(CFG.fov * Math.PI / 360); return Math.max(v.far, v.wide / 2 / (h * camera.aspect)); }
 function aim() {
@@ -135,7 +133,7 @@ $('again').addEventListener('click', again);
 $('sizes').addEventListener('click', () => { S.sizes = !S.sizes; drawSizes(); paint(); });
 function paint() {
   for (const [k, b] of Object.entries(ui.views)) press(b, look.name === k); for (const [k, b] of Object.entries(ui.ideas)) press(b, S.idea?.id === k); press($('sizes'), S.sizes); press($('auto'), S.auto); if (!S.idea) return;
-  const I = S.idea; $('side').textContent = I.side; $('holds').textContent = I.holds; $('strikes').textContent = I.strikes; $('truth').textContent = I.truth; $('gauge').textContent = I.gauge.replace('Read it by ', 'By '); $('she').textContent = I.she;
+  const I = S.idea; $('holds').textContent = I.holds; $('strikes').textContent = I.strikes; $('truth').textContent = I.truth; $('gauge').textContent = I.gauge; $('she').textContent = I.she;
   $('answer').style.visibility = S.blows && S.answered ? '' : 'hidden'; $('strike').textContent = S.blows ? `He strikes (${S.blows} of ${CFG.blow.most})` : 'He strikes';
 }
 
@@ -148,7 +146,7 @@ function loop(now) {
   if (real < 0.5) { slow += real; if (++seen === 45) { const avg = slow / seen; if (avg > 0.036 && ratio > 0.75) { ratio = Math.max(0.75, ratio * 0.8); renderer.setPixelRatio(ratio); resize(); } slow = seen = 0; } }
   requestAnimationFrame(loop);
 }
-setIdea(Q.get('idea') || 'pen'); new ResizeObserver(resize).observe(canvas); resize(); setView(CFG.views[Q.get('view')] ? Q.get('view') : 'door'); tick(1 / 60); drawSizes(); $('wait').hidden = true;
+setIdea(Q.get('idea') || 'arch'); new ResizeObserver(resize).observe(canvas); resize(); setView(CFG.views[Q.get('view')] ? Q.get('view') : 'door'); tick(1 / 60); drawSizes(); $('wait').hidden = true;
 if (!AUTO) requestAnimationFrame(t => { last = t; loop(t); });
 
 window.__boy = {
@@ -157,5 +155,5 @@ window.__boy = {
   // straight to the state after n blows
   after(n) { again(); S.blows = n; S.since = 60; S.answered = true; paint(); tick(1 / 60); for (let i = 0; i < 40; i++) S.anger = lerp(S.anger, 0.12 + 0.17 * n, 0.3); tick(1 / 60); render(); },
   cam({ at, ...o }) { Object.assign(look, o); if (at) look.at.set(...at); look.name = ''; }, state: () => ({ idea: S.idea.id, blows: S.blows, level: +S.level.toFixed(2), give: +S.give.toFixed(2), exit: S.idea.exit(S.level), triangles: renderer.info.render.triangles, ratio }),
-  THREE, scene, camera, boy, renderer, room, skins, flesh, built,
+  THREE, scene, camera, boy, renderer, room, skins, built,
 };

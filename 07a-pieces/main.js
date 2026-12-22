@@ -20,13 +20,13 @@ const CFG = {
     },
     cellar: {
       door: { label: 'From the entrance', at: [0.05, 1.42, 2.8], turn: 0.04, lift: (eye - 1.42) / 4.6, far: 4.6, wide: 2.7 },
-      second: { label: 'Second gap', at: [-0.30, 1.38, -0.9], turn: 0.16, lift: 0.05, far: 2.75, wide: 2.2 },
-      boy: { label: 'The boy', at: [-0.1, 0.95, -4.9], turn: -0.2, lift: 0.17, far: 2.95, wide: 2.4 },
+      second: { label: 'Second gap', at: [-0.30, 1.38, -0.2], turn: 0.16, lift: 0.05, far: 2.75, wide: 2.2 },
+      boy: { label: 'The boy', at: [0.1, 1.0, -4.6], turn: -0.10, lift: 0.12, far: 2.6, wide: 2.6 },
       above: { label: 'From above', at: [0, 0.4, -0.2], turn: 0.86, lift: 0.95, far: 10.8, wide: 10.6 },
     },
   },
   stand: { granary: [[1.75, 0.75, -0.5]], cellar: [[-0.72, 4.15, -0.5]] },          // where the player character stands for scale: x, z, turn
-  boyIn: { turn: 0.35, sink: 0.13 },
+  boyIn: { turn: 0.35 },
   laid: { fov: 26, gapX: 5.6, gapZ: 6.8, beside: 0.55, wall: { t: M.wall.thickness, z: 1.5 }, dimsFrom: 62 },     // dimension lines appear from this many pixels per metre
 };
 const $ = id => document.getElementById(id), Q = new URLSearchParams(location.search), AUTO = Q.get('auto') === '1', T0 = performance.now();
@@ -98,26 +98,32 @@ const TEXT = {
 const pause = () => new Promise(r => AUTO ? setTimeout(r, 0) : requestAnimationFrame(() => setTimeout(r, 0)));
 async function wait(text) { $('wait').textContent = text; $('wait').hidden = false; await pause(); }
 
-const boyFigure = () => { const g = person(M.child, 0xa98b58), [x, z] = P.boy.at; g.rotation.y = CFG.boyIn.turn; g.position.set(x, P.boy.top - 0.48 * M.child.height - CFG.boyIn.sink, z); return g; };
+// The boy's place is designed on 07B, so here it is only the room to keep free: an outlined box with the boy in it
+function reserve() {
+  const g = new THREE.Group(), B = P.boy, box = new THREE.BoxGeometry(B.half * 2 - 0.06, B.high, B.long), col = model('boy').colour, boy = person(M.child, 0xa98b58);
+  const edge = new THREE.LineSegments(new THREE.EdgesGeometry(box), new THREE.LineBasicMaterial({ color: col })), glass = new THREE.Mesh(box, new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.07, depthWrite: false, side: THREE.DoubleSide }));
+  for (const o of [edge, glass]) { o.position.set(0, B.high / 2 + 0.01, B.long / 2 + 0.02); g.add(o); } boy.position.set(B.at[0], 0, B.at[1]); boy.rotation.y = CFG.boyIn.turn; g.add(boy); return g;
+}
 const adult = () => person(M.character, 0x6d7f92);
 // One stage: a room with everything in it, built when it is first asked for
 async function room(name, oneoffs) {
   const key = `${name} ${name === 'cellar' ? 0 : oneoffs}`; let s = stages.get(key); if (s) return s;                     // the cellar is the same with one or two
-  await wait('Building the models…'); s = { key, room: name, group: new THREE.Group(), placed: place(name, oneoffs), lips: [], tags: [] };
-  for (const id of new Set(s.placed.map(p => p.id))) { build(id); await pause(); }
-  const shell = createRoom(name); s.group.add(shell); s.shell = shell; stain(shell, bodyField(name, s.placed));
+  await wait('Building the models…'); s = { key, room: name, group: new THREE.Group(), placed: place(name, oneoffs), lips: [], tags: [] }; s.body = s.placed.filter(p => !p.model.standIn);
+  for (const id of new Set(s.body.map(p => p.id))) { build(id); await pause(); }
+  const shell = createRoom(name); s.group.add(shell); s.shell = shell; stain(shell, bodyField(name, s.body));
   for (const [x, z, t] of CFG.stand[name]) { const g = adult(); g.position.set(x, 0, z); g.rotation.y = Math.PI + t; s.group.add(g); }
-  s.hard = []; for (const p of s.placed) { const h = hardOf(p); if (h) { s.group.add(h); s.hard.push(h); } if (p.id === 'boy') { const b = boyFigure(); b.position.x += p.x; b.position.z += p.z; s.group.add(b); } }
+  s.hard = []; for (const p of s.body) { const h = hardOf(p); if (h) { s.group.add(h); s.hard.push(h); } }
+  for (const p of s.placed) if (p.model.standIn) { const b = reserve(); b.position.set(p.x, 0, p.z); s.group.add(b); s.tags.push(tag('note', 'Room kept for the boy: see 07B', [p.x, 1.95, p.z + P.boy.long])); }
   s.lipsAt = s.placed.filter(p => p.model.move); s.lips = s.lipsAt.map(p => ({ p, name: `lip ${p.key}`, open: 0, t: -1, shown: 0, at: new THREE.Vector3(...p.toRoom([-0.4, 1.2, 0], [0, 0, 0])) }));
   s.looks = {}; stages.set(key, s); return s;
 }
 async function lookOf(s, kind) {
   if (s.looks[kind]) return s.looks[kind]; const g = new THREE.Group(), list = [];
-  if (kind === 'finished') { await wait('Melting the models into one body…'); const d = melt(s.room, s.placed), m = fleshMesh(d); g.add(m); list.push(movers(m, s.lipsAt)); s.triangles = d.index.length / 3; }
+  if (kind === 'finished') { await wait('Melting the models into one body…'); const d = melt(s.room, s.body), m = fleshMesh(d); g.add(m); list.push(movers(m, s.lipsAt)); s.triangles = d.index.length / 3; }
   else {
     await wait('Placing the models…');
-    const seen = {}; for (const p of s.placed) { const i = seen[p.id] = (seen[p.id] ?? -1) + 1, col = colourOf(p.model, i), m = fleshMesh(copyOf(p, s.room), col); g.add(m); if (p.model.move) { const k = s.lipsAt.indexOf(p), v = movers(m, [p]); list.push({ set: (j, o) => { if (j === k) v.set(0, o); } }); }
-      const h = hardOf(p, col); if (h) g.add(h); const a = p.toRoom(p.id === 'lip' ? [-0.75, 1.55, 0.7] : p.id === 'boy' ? [0.75, 0.75, 1.4] : p.id === 'breach' ? [0.1, 1.5, 0.5] : [0, 1.5, 0], [0, 0, 0]); s.tags.push(tag('piece', p.model.name, a, { colour: p.model.colour })); }
+    const seen = {}; for (const p of s.body) { const i = seen[p.id] = (seen[p.id] ?? -1) + 1, col = colourOf(p.model, i), m = fleshMesh(copyOf(p, s.room), col); g.add(m); if (p.model.move) { const k = s.lipsAt.indexOf(p), v = movers(m, [p]); list.push({ set: (j, o) => { if (j === k) v.set(0, o); } }); }
+      const h = hardOf(p, col); if (h) g.add(h); const a = p.toRoom(p.id === 'lip' ? [-0.75, 1.55, 0.7] : p.id === 'breach' ? [0.1, 1.5, 0.5] : [0, 1.5, 0], [0, 0, 0]); s.tags.push(tag('piece', p.model.name, a, { colour: p.model.colour })); }
     const l = liningMesh(s.room); if (l) g.add(fleshMesh(l, new THREE.Color(0x77706a)));
   }
   s.group.add(g); s.looks[kind] = { group: g, movers: list }; return s.looks[kind];
@@ -137,7 +143,7 @@ async function laidOut(oneoffs) {
     const i = MODELS.indexOf(m), G1 = new THREE.Group(); s.group.add(G1); s.each[m.id] = G1;
     const b = build(m.id); await pause(); const [cx, cz] = slot(i), ox = cx - (b.lo[0] + b.hi[0]) / 2 + 0.35, oz = cz - (b.lo[2] + b.hi[2]) / 2;
     const p = { id: m.id, model: m, turn: 0, mirror: false, toRoom: (v, o) => { o[0] = v[0] + ox; o[1] = v[1]; o[2] = v[2] + oz; return o; }, turned: (v, o) => { o[0] = v[0]; o[1] = v[1]; o[2] = v[2]; return o; }, toModel: (x, y, z, o) => { o[0] = x - ox; o[1] = y; o[2] = z - oz; return o; } };
-    const mesh = fleshMesh(copyOf(p)); G1.add(mesh); const h = hardOf(p); if (h) G1.add(h);
+    let mesh = null; if (m.standIn) { const g = reserve(); g.position.copy(new THREE.Vector3(ox, 0, oz)); G1.add(g); } else { mesh = fleshMesh(copyOf(p)); G1.add(mesh); const h = hardOf(p); if (h) G1.add(h); }
     const at = (x, y, z) => new THREE.Vector3(x + ox, y, z + oz), L = b.lo, U = b.hi, f = U[2] + 0.22, dims = [];
     const line = (a, e, text, o = {}) => {              // a dimension line: two ends with a tick at each
       const dir = e.clone().sub(a).normalize(), t = (Math.abs(dir.y) > 0.5 ? new THREE.Vector3(1, 0, 0) : Math.abs(dir.x) > 0.5 && !o.up ? new THREE.Vector3(0, 0, 1) : o.up ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0)).multiplyScalar(0.09), q = [];
@@ -156,7 +162,6 @@ async function laidOut(oneoffs) {
       line(at(t + 0.12, 0.02, -e), at(t + 0.12, 0.02, e), `${dm(P.lip.depth)} to squeeze through`, { off: [0.75, 0, 0], close: true });
       s.lips.push({ p, name: 'lip', open: 0, t: -1, shown: 0, at: at(-0.4, 1.2, 0) }); s.mover = movers(mesh, [p]);
     } else line(at(U[0] + 0.18, 0.02, L[2]), at(U[0] + 0.18, 0.02, U[2]), dm(b.size[2]));
-    if (m.id === 'boy') { const g = boyFigure(); g.position.add(at(0, 0, 0)); G1.add(g); line(at(P.boy.at[0] + 0.42, 0, U[2] + 0.02), at(P.boy.at[0] + 0.42, P.boy.top, U[2] + 0.02), `${cm(P.boy.top)} at the boy`, { off: [0.62, -0.05, 0], close: true }); }
     const a = adult(); a.position.copy(at(L[0] - CFG.laid.beside, 0, U[2] - 0.35)); a.rotation.y = 0.35; G1.add(a);
     s.tags.push(tag('name', m.name, at((L[0] + U[0]) / 2, 0, f + 0.42).toArray(), { of: m.id, colour: m.colour, size: `${b.size.map(v => v.toFixed(1)).join(' × ')} m`, short: m.short }));
     s.spots[m.id] = { at: at((L[0] + U[0]) / 2 - 0.15, U[1] * 0.5 - 0.22, U[2] * 0.6), wide: b.size[0] + 2.2, tall: U[1] + 1.9 };
@@ -177,6 +182,7 @@ function layTags() {
   for (const s of stages.values()) for (const t of s.tags) {
     let on = s === now && !(t.kind === 'piece' && S.show !== 'pieces');
     if (on && t.kind === 'dim') { on = t.line.visible; }
+    if (on && t.kind === 'note') on = look.name === 'boy' || look.lift > 0.5;
     if (on && t.kind === 'name' && S.focus) on = t.of === S.focus;
     if (on) { v3.copy(t.at).project(camera); const d = t.at.distanceTo(camera.position); if (v3.z > 1 || Math.abs(v3.x) > 1.05 || Math.abs(v3.y) > 1.05 || (t.kind === 'piece' && look.lift < 0.5 && d > look.far + 1.3)) on = false; }
     t.el.hidden = !on; if (!on) continue;
@@ -239,7 +245,7 @@ function aim() {
 function render() {
   if (!now) return; aim();
   // the door she came in by is out of the way while you stand in it or behind it
-  { const on = camera.position.z < ROOMS[S.place].z1 - 0.5; now.shell.traverse(o => { if (o.name === 'way in') o.visible = on; }); }
+  if (now.shell) { const on = camera.position.z < ROOMS[S.place].z1 - 0.5; now.shell.traverse(o => { if (o.name === 'way in') o.visible = on; }); }
   if (S.show === 'laid') { const perMetre = canvas.clientHeight / (2 * look.far * Math.tan(fov() * Math.PI / 360)); for (const [k, g] of Object.entries(now.each)) if (g.visible !== (!S.focus || S.focus === k)) { g.visible = !g.visible; renderer.shadowMap.needsUpdate = true; } for (const t of now.tags) if (t.line) t.line.visible = S.focus ? t.of === S.focus : !t.close && perMetre > CFG.laid.dimsFrom; } camera.updateMatrixWorld();
   if (torch.visible && camera.position.distanceTo(from) > 0.12) {
     from.copy(camera.position); const r = v3.setFromMatrixColumn(camera.matrixWorld, 0).clone(), hi = ROOMS[S.place].height; torch.position.copy(camera.position).addScaledVector(r, S.place === 'cellar' ? 0.45 : -0.5); torch.position.y += camera.position.y > hi ? 1 : 0.35; torch.target.position.copy(look.at); torch.target.updateMatrixWorld();

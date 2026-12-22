@@ -8,9 +8,9 @@ works, and how a room is put together from them. Shapes are a direction, not a f
 | Model | Kind | What it is for |
 |---|---|---|
 | Divider | general | blocks the way, floor to ceiling. Half inside a wall it narrows a passage |
-| Lip | general, works | closes a gap against something hard, from one side. Fire dries it and it shrinks. It reaches the wall above the gap |
+| Lip | general, works | closes a gap against a bare, straight wall, from one side. Fire dries it and it shrinks. It reaches the wall above the gap |
 | Breakthrough | one-off | where the growth came up through the granary floor. Takes the place of one Divider |
-| Boy's place | one-off | stand-in for its size only. Designed on 07B |
+| Boy's place | one-off | only an outlined space here. Designed on 07B |
 
 Thin growth on the walls of the cellar's far end is dressing. It is grey in "By piece" and is not counted.
 
@@ -20,7 +20,7 @@ Open `layout.js`. One line is one placed model: `[model, x, z, turn, options]`.
 
 ```js
 ['divider', 0.9, -0.5, 27],                          // metres from the middle of the room, degrees about the upright axis
-['lip', -C, -1.0, 180, { mirror: true }],            // a lip's own origin is the wall it closes against, at the middle of the gap
+['lip', -C, -0.3, 180, { mirror: true }],            // a lip's own origin is the wall it closes against, at the middle of the gap
 ```
 
 - With turn 0 a Divider runs west to east, heavy end west, and a Lip closes against a wall on its east side.
@@ -28,8 +28,9 @@ Open `layout.js`. One line is one placed model: `[model, x, z, turn, options]`.
   to stay inside `METRICS.pieces.scale`.
 - Let ends overlap: about 0.4 m between two Dividers, and the root of a Lip inside a Divider.
 - Never close a gap from both sides, and keep `METRICS.corridor.min` of clear floor before and behind a Lip.
-- Look at the result from the front in "Finished". Two pieces on either side of the boy melt into a ring round
-  him, which is why only one Divider stands near the end of the cellar.
+- Look at the result from the front in "Finished". A long upright crease where two pieces meet competes with the
+  real gap: overlap them more, or put a post in front of the join.
+- Keep the last 3 m of the cellar free, 4 m for the sunken bay. That is the boy's place.
 
 Counts, sizes and totals on the page are read from the layouts and the meshes. Nothing has to be typed again.
 

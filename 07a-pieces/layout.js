@@ -30,9 +30,8 @@ const LAYOUT = {
   cellar: () => [
     ['divider', -0.8, 2.8, 20],
     ['lip', C, 2.5, 0],
-    ['divider', 0.8, -0.6, 197, { mirror: true }],
-    ['lip', -C, -1.0, 180, { mirror: true }],
-    ['divider', F - 0.28, -2.9, 80],
+    ['divider', 0.62, -0.22, 184, { mirror: true }],
+    ['lip', -C, -0.3, 180, { mirror: true }],
     ['boy', 0, -Z, 0, { scale: 1 }],
   ],
 };
