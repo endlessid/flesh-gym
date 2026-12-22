@@ -28,6 +28,7 @@ export const CFG = {
     bulge: 0.1,                        // how far folds and soft joins make it swell past its plain shape
     side: 0.32,                        // a hanging lip leaves this much beside each wall as it was
     fade: 0.3,                         // how gradually the bite of a burst runs out
+    beside: 0.8,                       // a burst this close to the mouth of a slit still counts
     behind: 0.5,                       // a burst from inside also refreshes this much behind her
     cuts: 3,                           // the cut that shuts it for good
     spare: 0.02,                       // after the last cut but one, the gap is this much over the least she needs
@@ -43,6 +44,11 @@ export const CFG = {
   stain: { cell: 0.09, reach: 0.75, dark: 0.62 },     // the damp dark round the body on floor, walls and ceiling
   apart: 0.55,                         // how far the parts are drawn apart
 };
+
+// The light that leaks through a slit at rest: a wedge on the floor and a strip on the wall beside it,
+// both on the side she comes from. Without it a slit against a wall looks sealed.
+const LEAK = { colour: 0xffb76a, reach: 1.5, wide: 0.62, wall: 0.8, rest: 0.34, open: 0.75 };
+const leakLight = new THREE.MeshBasicMaterial({ color: LEAK.colour, vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
 
 export const PARTS = {
   panel: { name: 'Panel', colour: 0xc98a4b, working: false, says: 'lines a stretch of wall' },
@@ -184,7 +190,8 @@ export function createGrowth({ group, world, room, fx, skinned, depth }) {
       add('bulkhead', f, C, boxOf(f, [-0.3, C.length + 0.3], [-0.2, (down ? W : H) + 0.2], [-0.75, 0.75]), down ? W : H);
     },
     // a lip that closes against the hard thing at `closes`. shared: it meets another lip there, so each takes half the gap
-    lip({ run, closes, shared = null }) {
+    // front: 1 or -1, the end of the slit she comes to first, where that is not simply the end nearer the start
+    lip({ run, closes, shared = null, front = 0 }) {
       const C = CFG.lip, down = run === 'down', half = shared ? 0.5 : 1;
       const [A] = RUNS[run], o = down ? [B.x0, 0, closes[1]] : [closes[0], 0, closes[1]];
       const f = frameOf(run, o.map((c, i) => c - A[i] * C.length)), top = down ? 0 : L.top;
@@ -192,7 +199,7 @@ export function createGrowth({ group, world, room, fx, skinned, depth }) {
       const size = down ? { rest: M.gap.childCrawl, burnt: M.gap.crouchUnder, least: M.character.crouch + C.spare }
         : { rest: L.rest * half, burnt: L.burnt * half, least: (M.gap.squeeze + C.spare) * half };
       const lip = makeLip({ frame: f, down, depth, length: C.length, top, H: down ? W : H, name: `lip ${lips.length + 1}`, pair: shared, ...size });
-      lip.down = down; lip.closes = closes;
+      lip.down = down; lip.closes = closes; lip.front = front || Math.sign((room.start.at[0] - closes[0]) * f.B[0] + (room.start.at[1] - closes[1]) * f.B[2]) || 1;
       lips.push(lip);
       lip.part = add('lip', f, { length: C.length, depth, rest: size.rest, top }, boxOf(f, [-0.35, C.length + (shared ? 0.55 : 0)], [-0.2, down ? W + 0.2 : top + 0.4], [-depth / 2 - 0.1, depth / 2 + 0.1]), down ? W : H);
       return lip;
@@ -377,6 +384,19 @@ function assemble({ group, world, room, parts, lips, fills, skinned, fx }) {
     const x = P[a * 3], y = P[a * 3 + 1], z = P[a * 3 + 2], cast = y < high && (!inner || (Math.min(x - B.x0, B.x1 - x) > inner && y > 0.2));
     put(ride[a] >= 0 || ride[b] >= 0 || ride[c] >= 0 ? 'lip' : `slice ${Math.floor((z - B.z0) / CFG.slice)}`, a, b, c, cast);
   }
+  const leaks = lips.filter(l => !l.down && !l.pair).map(lip => {
+    const N1 = 10, N2 = 6, floor = new THREE.BufferGeometry(), at = [], col = [], idx = [];
+    const grid = (fn, base) => { for (let i = 0; i <= N1; i++) for (let j = 0; j <= N2; j++) { const [p, k] = fn(i / N1, j / N2); at.push(...p); col.push(k, k, k); if (i < N1 && j < N2) { const a = base + i * (N2 + 1) + j, b = a + N2 + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); } } };
+    const draw = (width, power) => {
+      at.length = col.length = idx.length = 0;
+      grid((s, t) => { const u = t * mix(width, width + LEAK.wide, s); return [from(lip.frame, C.length - u, 0.012, lip.front * (lip.half - 0.25 + s * (LEAK.reach + 0.25))), power * (1 - s) ** 1.6 * (1 - t ** 3)]; }, 0);
+      grid((s, t) => [from(lip.frame, C.length - 0.012, t * (lip.top - 0.1), lip.front * (s * (2 * lip.half + LEAK.wall) - lip.half)), power * (1 - ramp(2 * lip.half, 2 * lip.half + LEAK.wall, s * (2 * lip.half + LEAK.wall))) * 0.7 * Math.sin(Math.PI * Math.min(1, t * 0.86 + 0.14)) ** 0.7], (N1 + 1) * (N2 + 1));
+      floor.setAttribute('position', new THREE.Float32BufferAttribute(at, 3)); floor.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); floor.setIndex(idx);
+    };
+    draw(lip.rest, LEAK.rest);
+    const mesh = new THREE.Mesh(floor, leakLight); mesh.frustumCulled = false; mesh.renderOrder = 2; mesh.name = 'light through the slit'; group.add(mesh);
+    return { lip, draw };
+  });
   const meshes = [], cuts = [], moving = { map: null, mesh: null };
   for (const [key, s] of sets) {
     const order = [...s.cast, ...s.rest], map = new Map(), ids = [], index = new Uint32Array(order.length);
@@ -451,6 +471,8 @@ function assemble({ group, world, room, parts, lips, fills, skinned, fx }) {
         if (t && abs(t.q.w) < t.lip.half + 0.1 && t.q.u < way(t.lip, within(t.lip, t.q.w)).width + 0.1) hit = t;
       }
       hit = hit || lipAt(p);
+      // near enough counts: a burst against the wall or the body right beside a slit reaches it too
+      if (!hit && met) for (const l of lips) { if (l.down) continue; const q = local(l, p); if (abs(q.w) < l.half + C.beside && q.u > -0.3 && q.u < C.length) { hit = { lip: l, q }; break; } }
       if (!hit) { if (met) fx.steam(p, 5, 0.12); return null; }
       const { lip } = hit;
       if (lip.sealed) { fx.steam(p, 6, 0.12); fx.say('Scar all the way through. It will not open again.'); return { lip: lip.name, sealed: true }; }
@@ -539,6 +561,7 @@ function assemble({ group, world, room, parts, lips, fills, skinned, fx }) {
         aAO.setX(k, mix(r.ao, r.aoOpen, o)); aDry.setX(k, o * ramp(1.05, 0.55, r.u) * ramp(r.lip.half + 0.4, r.lip.half, abs(r.w)) * (r.lip.top ? ramp(r.lip.top + 0.1, r.lip.top - 0.3, r.v) : 1)); aScar.setX(k, s);
       });
       for (const a of [position, nor, aAO, aDry, aScar]) a.needsUpdate = true;
+      for (const { lip, draw } of leaks) if (lip.moved) { const o = lip.opened(0), w = Math.max(0, slitWidth(lip)); draw(Math.max(w, 0.02), w < 0.02 ? 0 : mix(LEAK.rest, LEAK.open, o)); }
       for (const l of lips) l.moved = false;
     },
     gaps: () => { const seen = new Set(); return lips.filter(l => { if (!l.pair) return true; if (seen.has(l.pair)) return false; seen.add(l.pair); return true; }).map(l => ({ name: l.name, kind: l.down ? 'hanging' : l.pair ? 'both sides' : 'one side', width: Math.round((l.down ? Math.min(...[...l.edge].map((_, j) => { const w = (j / (l.edge.length - 1) * 2 - 1) * l.reach; return abs(w) <= l.half ? l.gapAt(w) : 9; })) : slitWidth(l)) * 1000) / 1000, open: Math.round(Math.max(...l.open) * 100) / 100, left: Math.round(Math.max(...l.left) * 10) / 10, cuts: l.cuts, sealed: l.sealed, depth: l.depth, pinch: l.pinch })); },

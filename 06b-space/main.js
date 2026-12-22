@@ -123,7 +123,7 @@ function build(v) {
 function deepen(to) {
   ui.depth = to ?? DEPTHS[(DEPTHS.indexOf(ui.depth) + 1) % DEPTHS.length];
   build(variant);
-  toast(`The slit is now ${ui.depth} m deep. ${ui.depth > M.lip.fireBite + 0.05 ? 'One burst does not reach the far end: burn again from inside.' : 'One burst reaches all the way through.'}`);
+  toast(`The slit is now ${ui.depth} m deep. ${ui.depth > M.lip.fireBite + 0.3 ? 'One burst does not reach the far end: burn again from inside.' : ui.depth > M.lip.fireBite + 0.05 ? 'One burst may not reach the far end.' : 'One burst reaches all the way through.'}`);
   return ui.depth;
 }
 // Keys every test has, and a test's own: actions: [{ key, label, run(ctx) }]
@@ -395,11 +395,12 @@ function panel() {
   $('title').textContent = test.title; $('question').textContent = test.question;
   $('variants').innerHTML = test.variants.map((v, n) => `<button data-do="variant ${n}" class="${v === variant ? 'on' : ''}">${n + 1} · ${v.key} · ${v.name}${pick === v.key ? ' ★' : ''}</button>`).join('');
   $('differs').textContent = variant.differs;
-  $('depth').innerHTML = `Depth of the slit: <b>${ui.depth} m</b>${ui.depth > M.lip.fireBite + 0.05 ? ' · needs a second burst from inside' : ' · one burst reaches through'}`;
+  $('depth').innerHTML = `Depth of the slit: <b>${ui.depth} m</b>${ui.depth > M.lip.fireBite + 0.3 ? ' · needs a second burst from inside' : ui.depth > M.lip.fireBite + 0.05 ? ' · may need a second burst from inside' : ' · one burst reaches through'}`;
   const own = actions();
   for (const a of own) if (KEYS[codeOf(a.key)]) console.warn(`Action "${a.label}" asks for key ${a.key}, which the harness already uses. It still runs from its button and from __flesh.act("${a.key}").`);
-  $('actions').innerHTML = own.map(a => `<button data-do="act ${a.key}">${a.key.toUpperCase()} · ${a.label}</button>`).join('') + `<button data-do="skin">L · ${skin === skins.plain ? 'put the 06A skin on it' : 'back to plain'}</button><button data-do="parts">X · see the parts</button>`;
+  $('actions').innerHTML = own.map(a => `<button data-do="act ${a.key}">${a.key.toUpperCase()} · ${a.label}</button>`).join('') + `<button data-do="skin">L · ${skin === skins.plain ? 'put the 06A skin on it' : 'back to plain'}</button><button data-do="parts">X · see the parts</button><button data-do="cost">K · ${ui.cost ? 'hide the cost' : 'what it would cost'}</button>`;
   $('card').innerHTML = ['build', 'size', 'risk', 'verdict'].map(f => `<dt>${f}</dt><dd>${card[f] || 'not reviewed yet'}</dd>`).join('');
+  $('cost').hidden = !ui.cost;                               // kept out of sight until asked for, so that it does not sway the choice
   $('hud').hidden = !ui.hud;
 }
 function toast(text) { $('toast').textContent = text; $('toast').style.opacity = 1; toastLeft = 3.2; }
@@ -421,6 +422,7 @@ function command(name, arg) {
   else if (name === 'cycle') build(test.variants[(test.variants.indexOf(variant) + 1) % test.variants.length]);
   else if (name === 'next') { const t = TESTS[(TESTS.indexOf(test) + 1) % TESTS.length]; if (t !== test) select(t.id); else toast('This is the only test so far.'); }
   else if (name === 'parts') { ui.parts = (ui.parts + 1) % 3; explain(); }
+  else if (name === 'cost') { ui.cost = !ui.cost; panel(); }
   else if (name === 'skin') { dress(skin === skins.plain); panel(); toast(skin === skins.plain ? 'Plain, to judge the space.' : 'The skin from 06A on the same body.'); }
   else if (name === 'grid') { ui.grid = !ui.grid; explain(); }
   else if (name === 'hud') { ui.hud = !ui.hud; $('hud').hidden = !ui.hud; }
@@ -430,7 +432,7 @@ function command(name, arg) {
   else if (name === 'reset') { build(variant); setView('start'); toast('Reset.'); }
 }
 const press = text => { const [name, arg] = text.split(' '); command(name, arg === undefined || Number.isNaN(+arg) ? arg : +arg); };
-const KEYS = { KeyF: 'fire', Space: 'blade', KeyE: 'interact', KeyC: 'crouch', KeyV: 'person', KeyO: 'wide', Tab: 'next', KeyX: 'parts', KeyL: 'skin', KeyG: 'grid', KeyH: 'hud',
+const KEYS = { KeyF: 'fire', Space: 'blade', KeyE: 'interact', KeyC: 'crouch', KeyV: 'person', KeyO: 'wide', Tab: 'next', KeyX: 'parts', KeyL: 'skin', KeyK: 'cost', KeyG: 'grid', KeyH: 'hud',
                Enter: 'pick', KeyP: 'picks', KeyR: 'reset', Digit1: 'variant 0', Digit2: 'variant 1', Digit3: 'variant 2' };
 function controls() {
   const lock = () => { if (!TOUCH) try { canvas.requestPointerLock()?.catch?.(() => {}); } catch { /* the page still works unlocked */ } };

@@ -35,6 +35,8 @@ Open a file in `tests/` and add a variant:
 
 - `run` is the way a part grows, away from its root: `east`, `west`, `north`, `south`, and `down` for a lip or
   bulkhead that hangs from the vault.
+- A lip beside a wall lets a little light through on the side she comes from, so that the slit reads as a way on. If that
+  is not the side nearer the start, say so: `front: 1` or `front: -1`.
 - Two lips that meet in the middle share a name: `shared: 'middle'`.
 - Leave at least `METRICS.corridor.min` of clear floor wherever she turns or the camera has to follow.
 - A new test is a new file listed in `tests/index.js`. It exports `id`, `title`, `question`, `room`, `start` and

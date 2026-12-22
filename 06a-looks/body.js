@@ -12,10 +12,10 @@ import * as THREE from '../vendor/three.module.js';
 import { METRICS as M } from '../06-shared/metrics.js';
 
 export const ROOM = {
-  w: M.corridor.faceWall, h: M.ceiling.cellar, l: 7.0,      // a passage wide enough to stand back and face a wall
-  spring: 1.95,                                              // where the walls end and the vault begins
-  rib: { z: 2.25, d: 0.36, t: 0.13 },                        // a stone rib round walls and vault
-  axis: 1.05,                                                // height of the weak spot: the chest of a boy of METRICS.child.height, raised arm's reach
+  w: M.corridor.faceWall, h: M.ceiling.cellar, l: M.passageEnd.length,
+  spring: M.passageEnd.spring,
+  rib: M.passageEnd.rib,                                     // a stone rib round walls and vault
+  axis: M.passageEnd.weakSpot,
 };
 
 export const CFG = {

@@ -73,6 +73,14 @@ export const METRICS = {
   },
 
   // the lip: the one part that opens the way (new in 06)
+  // the end of the cellar passage in 06A, wide enough to stand back and face a wall
+  passageEnd: {
+    length: 7.0,
+    spring: 1.95,        // where the walls end and the vault begins
+    rib: { z: 2.25, d: 0.36, t: 0.13 },
+    weakSpot: 1.05,      // height of the weak spot: the chest of a boy of child.height, easy to swing at
+  },
+
   lip: {
     rest: 0.12,          // [D] gap.see: at rest you can see past it and not pass
     burnt: 0.60,         // [R] above gap.squeeze, under the 0.70 a body needs to walk: still a squeeze, no longer a pinch

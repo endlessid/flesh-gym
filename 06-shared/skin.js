@@ -143,8 +143,8 @@ const GLSL_SURFACE = /* glsl */`
   vec3 tanC = vec3(.27, .110, .064), creamC = vec3(.40, .250, .160);
   col = mix(col, tanC * (.85 + .3 * hideT.b) * (1. + .13 * sin(vEdge * 46. + mott * 9.)), tanz * .88);
   col = mix(col, creamC * (.82 + .3 * hideT.b), rim);
-  float dust = uFungus * smoothstep(.60, .86, .52 * mott + .22 * hideT.b + .30 * vAO + .16 * upw) * (1. - .7 * clamp(soak, 0., 1.)) * (1. - pit);
-  col = mix(col, vec3(.42, .29, .21), dust * .42);
+  float dust = (.35 + .65 * uFungus) * smoothstep(0., .1, uFungus) * smoothstep(.86 - .46 * uFungus, 1.08 - .46 * uFungus, .52 * mott + .22 * hideT.b + .30 * vAO + .16 * upw) * (1. - .7 * clamp(soak, 0., 1.)) * (1. - pit);
+  col = mix(col, vec3(.42, .29, .21), dust * .72);
   col = mix(col, vec3(.50, .30, .225) * (.85 + .3 * hideT.b), vPale * .9);
   col = mix(col, vec3(.215, .112, .074) * (.45 + 1.1 * hideT.b) * mix(1., .4, pit), vDry * .85);        // dried by fire: pale, matt, shrivelled
 

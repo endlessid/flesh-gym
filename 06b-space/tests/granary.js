@@ -14,8 +14,8 @@ export const room = { kind: 'granary', props: ['sacks', 'barrel', 'pitchfork'] }
 const E = M.granary.width / 2, N = -M.granary.depth / 2;      // the east wall and the north wall
 const CFG = {
   slit: -1.25,             // where along the east wall the lip closes in A and C: between two wall posts
-  lane: 1.2,               // where the long side of the body in C stands: it leaves a lane of at least METRICS.corridor.min
-  porch: 1.75,             // where along the north wall it closes in B
+  lane: 1.1,               // where the long side of the body in C stands: it leaves a lane of at least METRICS.corridor.min
+  porch: 1.5,              // where along the north wall it closes in B
 };
 const eye = M.character.eye;
 
@@ -44,7 +44,7 @@ export const variants = [
   {
     key: 'B', name: 'Around the back door',
     differs: 'It stands round the back door like a porch and leaves most of the room free. Its gap is at the north wall.',
-    views: { gap: (room, depth) => ({ eye: [3.3, eye, -3.05], look: [2.1, 1.35, -4.42], fov: 72, alone: true }) },
+    views: { gap: (room, depth) => ({ eye: [3.2, eye, -2.95], look: [1.9, 1.35, -4.42], fov: 72, alone: true }) },
     build(ctx) {
       const g = ctx.growth, x = CFG.porch;
       g.panel({ run: 'south', at: -2.25 });
@@ -54,7 +54,7 @@ export const variants = [
       g.bulkhead({ run: 'north', at: [x, -2] });
       g.skirt({ run: 'west', at: [-2, -3] });
       g.skirt({ run: 'south', at: [0.5, -1.75] });
-      g.lip({ run: 'north', closes: [x, N] });
+      g.lip({ run: 'north', closes: [x, N], front: 1 });
       g.hood({ run: 'north', closes: [x, N] });
       goal(ctx);
     },

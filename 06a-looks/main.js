@@ -7,7 +7,7 @@ import { createRoom, surroundings, makePerson, makeHatchet } from './room.js';
 import { SPOTS } from './spots.js';
 
 const CFG = {
-  fov: 58, exposure: 1.05, ratio: 2,
+  fov: 58, exposure: 1.05, ratio: 2, around: 1.25,        // how far round you can turn before you would be behind the wall
   // named views: what is looked at, from where (turn and lift in radians, distance in metres), how wide a strip must fit
   views: {
     room: { label: 'Whole', at: [0, 1.22, 0.6], turn: 0.09, lift: 0.045, far: 4.9, wide: 3.3 },
@@ -15,6 +15,7 @@ const CFG = {
     skin: { label: 'Skin', at: [1.32, 1.42, 1.55], turn: -1.02, lift: 0.02, far: 0.92, wide: 0.7 },
     cut: { label: 'Cutaway', at: [0, 1.15, 1.55], turn: 0.80, lift: 0.36, far: 6.3, wide: 5 },
   },
+  boy: { at: [-0.80, 0.03, 1.12], step: [0.46, 0, 0.12] },          // where he stands, and how far he steps in to strike
   danger: { grow: 0.20, ease: 1.6, cool: 0.035 },            // a blow adds this much; how fast it rises; how fast it fades, per second
   blow: { reach: 0.34, give: [0.10, 1.45, 2.5], wave: [1.15, 2.6], swell: [1.5, 3.0], wait: 0.55, most: 5 },   // seconds after the blow starts
 };
@@ -36,8 +37,8 @@ const skin = createSkin(), body = createBody({ phone: PHONE });
 const flesh = new THREE.Mesh(body.geometry, CLAY ? new THREE.MeshStandardMaterial({ color: 0x8a5048, roughness: 0.75, shadowSide: THREE.FrontSide }) : skin.material); flesh.castShadow = flesh.receiveShadow = true; flesh.frustumCulled = false; scene.add(flesh);
 const room = createRoom(scene);
 const boy = makePerson(M.child, 0x9a8a72), adult = makePerson(M.character, 0x6d7580), axe = makeHatchet(), hook = makeHatchet(0.78);
-boy.group.position.set(-0.80, 0.03, 1.12); boy.group.rotation.y = Math.PI - 0.72; boy.right.lo.add(axe); axe.position.y = -0.175 * boy.H; axe.rotation.set(Math.PI / 2 + 0.2, Math.PI / 2, 0);
-adult.group.position.set(-0.98, 0, 2.95); adult.group.rotation.y = Math.PI - 0.30;
+boy.group.position.set(...CFG.boy.at); boy.group.rotation.y = Math.PI - 0.72; boy.right.lo.add(axe); axe.position.y = -0.175 * boy.H; axe.rotation.set(Math.PI / 2 + 0.2, Math.PI / 2, 0);
+adult.group.position.set(-0.98, 0, 2.62); adult.group.rotation.y = Math.PI - 0.30;
 { // the farmer's billhook: edge along the cut, head sunk in it, handle standing out of the wall
   const al = -0.62, tilt = 0.80, u = new THREE.Vector3(Math.cos(al), Math.sin(al), 0), z = new THREE.Vector3(0, 0, 1);
   const grip = u.clone().multiplyScalar(Math.cos(tilt)).addScaledVector(z, Math.sin(tilt)), X = u.clone().multiplyScalar(Math.sin(tilt)).addScaledVector(z, -Math.cos(tilt)), Y = grip.clone().negate();
@@ -84,7 +85,7 @@ function tick(dt) {
   S.time += dt; S.since += dt;
   const b = CFG.blow, t = S.since - b.reach;                                   // seconds since the blade landed
   if (!S.landed && t >= 0 && S.blows) { S.landed = true; S.hit = 1; look.shake = 1; bits.throw(new THREE.Vector3(0, ROOM.axis, 0.62), S.spot.id === 'knot' ? 12 : 26); sound.blow(S.spot.id); note(`Blow ${S.blows}. ${S.spot.works}`); }
-  if (!S.answered && t >= b.wave[0]) { S.answered = true; S.heat = Math.min(1, S.heat + CFG.danger.grow); sound.answer(S.blows); note(`Then it answers. ${S.spot.truth}`); }
+  if (!S.answered && t >= b.wave[0]) { S.answered = true; S.heat = Math.min(1, S.heat + CFG.danger.grow); sound.answer(S.blows); paint(); note(`Then it answers. ${S.spot.truth}`); }
   S.hit = Math.max(0, S.hit - dt / 0.30);
   S.give = S.blows && t >= 0 ? smooth(0, b.give[0], t) * (1 - smooth(b.give[1], b.give[2], t)) : 0;
   const before = Math.max(0, S.blows - 1); S.level = S.blows ? lerp(before, S.blows, smooth(b.swell[0], b.swell[1], t)) : 0;
@@ -101,7 +102,8 @@ function tick(dt) {
   if (key !== S.shape) { S.shape = key; body.shape(S.spot ? S.spot.shape({ level: S.level, hit: S.hit, give: S.give, pulse }) : () => {}); }
   // the boy: raise, swing, recover
   const c = S.since, up = S.blows ? smooth(0, b.reach * 0.62, c) * (1 - smooth(b.reach * 0.62, b.reach, c)) : 0, down = S.blows ? smooth(b.reach * 0.62, b.reach, c) * (1 - smooth(b.reach + 0.12, b.reach + 0.7, c)) : 0;
-  boy.right.up.rotation.set(-(0.55 + 1.9 * up + 0.95 * down), 0, 0.12 - 0.1 * down); boy.right.lo.rotation.x = -(0.7 + 0.7 * up - 0.55 * down); boy.left.up.rotation.set(-(0.35 + 0.4 * down), 0, -0.2); boy.left.lo.rotation.x = -0.8; boy.top.rotation.x = 0.10 - 0.16 * up + 0.24 * down;
+  const step = S.blows ? smooth(0.05, b.reach, c) * (1 - smooth(b.reach + 0.35, b.reach + 1.1, c)) : 0; boy.group.position.set(CFG.boy.at[0] + CFG.boy.step[0] * step, CFG.boy.at[1] + CFG.boy.step[1] * step, CFG.boy.at[2] + CFG.boy.step[2] * step);
+  boy.right.up.rotation.set(-(0.55 + 1.9 * up + 0.72 * down), 0, 0.12 - 0.1 * down); boy.right.lo.rotation.x = -(0.7 + 0.7 * up - 0.55 * down); boy.left.up.rotation.set(-(0.35 + 0.4 * down), 0, -0.2); boy.left.lo.rotation.x = -0.8; boy.top.rotation.x = 0.10 - 0.16 * up + 0.24 * down;
   adult.left.up.rotation.set(-0.12, 0, -0.10); adult.right.up.rotation.set(-0.25, 0, 0.1); adult.right.lo.rotation.x = adult.left.lo.rotation.x = -0.25;
   boy.group.visible = S.boy; bits.step(dt); look.shake = Math.max(0, look.shake - dt / 0.28);
   room.lamp.intensity = 3.6 * (1 + 0.05 * Math.sin(S.time * 9.1) + 0.04 * Math.sin(S.time * 14.7));
@@ -111,7 +113,7 @@ function tick(dt) {
 function setView(name) { const v = CFG.views[name]; if (!v) return false; look.name = name; look.turn = v.turn; look.lift = v.lift; look.at.set(...v.at); look.far = fitFar(v); paint(); return true; }
 function fitFar(v) { const h = Math.tan(CFG.fov * Math.PI / 360); return Math.max(v.far, v.wide / 2 / (h * camera.aspect)); }
 function aim() {
-  look.lift = clamp(look.lift, -0.45, 1.35); look.far = clamp(look.far, 0.32, 11);
+  look.turn = clamp(look.turn, -CFG.around, CFG.around); look.lift = clamp(look.lift, -0.45, 1.35); look.far = clamp(look.far, 0.32, 11);
   const c = Math.cos(look.lift), k = look.shake * look.shake * 0.010; camera.position.set(look.at.x + look.far * Math.sin(look.turn) * c, look.at.y + look.far * Math.sin(look.lift), look.at.z + look.far * Math.cos(look.turn) * c);
   camera.position.x += k * Math.sin(S.time * 90); camera.position.y += k * Math.cos(S.time * 71); camera.lookAt(look.at);
 }
@@ -148,7 +150,8 @@ function paint() {
   for (const [k, b] of Object.entries(ui.spots)) press(b, S.spot?.id === k);
   press($('boy'), S.boy);
   const w = WAYS[S.last] && S.show[S.last] ? WAYS[S.last] : WAYS[Object.keys(WAYS).filter(k => S.show[k]).pop()]; $('waysays').textContent = w ? w.says : 'Nothing is switched on: it only breathes faster.';
-  if (S.spot) { $('why').textContent = S.spot.why; $('truth').textContent = S.spot.truth; $('strike').textContent = S.blows ? `Strike it (${S.blows} of ${CFG.blow.most})` : 'Strike it'; }
+  // what the spot was really doing is told only after it has answered a blow
+  if (S.spot) { $('why').textContent = S.spot.why; $('truth').textContent = S.spot.truth; $('answer').style.visibility = S.blows && S.answered ? '' : 'hidden'; $('strike').textContent = S.blows ? `Strike it (${S.blows} of ${CFG.blow.most})` : 'Strike it'; }
 }
 
 // ---------------------------------------------------------------- frames
@@ -173,5 +176,5 @@ window.__look = {
   mix(o) { for (const [k, v] of Object.entries(o)) skin.uniforms[{ wet: 'uWet', sponge: 'uSponge', fungus: 'uFungus' }[k]].value = v; },
   cam({ at, ...o }) { Object.assign(look, o); if (at) look.at.set(...at); look.name = ''; }, boy(on) { S.boy = on; paint(); },
   state: () => ({ blows: S.blows, level: +S.level.toFixed(2), give: +S.give.toFixed(2), anger: +(S.anger || 0).toFixed(2), triangles: Math.round(body.triangles), vertices: body.count, moving: body.live, ratio, drawn: renderer.info.render.triangles }),
-  THREE, scene, skin, room, renderer, camera, flesh, aim,
+  THREE, scene, skin, room, renderer, camera, flesh, axe, body: boy,
 };
