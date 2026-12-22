@@ -43,7 +43,7 @@ const arch = {
   truth: 'It was the only mortar the pillar had left. The stones slip, the props buckle, and the growth pushes the lintel down into the space.',
   gauge: 'By the height of the doorway, and by the props: they were cut to one length.',
   she: 'At first she still could, stooping. After the second blow it is too low for her, and anyone who goes in is under it when it drops.',
-  view: { at: [0.10, 0.80, 2.40], turn: 0.50, lift: -0.02, far: 1.90, wide: 1.3 }, lamp: [1.12, 0.34, 1.55], boy: { yaw: -1.20, step: [-0.08, 0, 0.03] },
+  view: { at: [0.12, 0.74, 2.40], turn: 0.46, lift: -0.03, far: 1.95, wide: 1.35 }, lamp: [1.12, 0.34, 1.55], boy: { yaw: -1.20, step: [-0.08, 0, 0.03] },
   exit(L) { const y = at(ARCH.low, L); return y > 1.1 ? `He can still walk out, stooping: the doorway is ${m(y)} high.` : y >= CRAWL ? `He can still crawl out: the doorway is ${m(y)} high.` : `He cannot get out any more: the doorway is ${m(y)} high.`; },
   open: L => at(ARCH.low, L) >= CRAWL,
   sizes: L => [[[-W, 0.03, 3.3], [W, 0.03, 3.3], `passage ${m(ROOM.w)}`], [[ARCH.main.x0, 0.12, 3.0], [ARCH.main.x1, 0.12, 3.0], `doorway ${m(ARCH.main.x1 - ARCH.main.x0)} wide`], [[0.98, 0, 3.05], [0.98, at(ARCH.low, L), 3.05], `${m(at(ARCH.low, L))} high now`], [[1.55, 0, 2.95], [1.55, ARCH.main.spring + ARCH.main.rise, 2.95], `arch ${m(ARCH.main.spring + ARCH.main.rise)}`], [[-0.50, 0.5, 2.95], [-0.02, 0.5, 2.95], 'pillar 0.48 m'], [[-1.6, 1.0, ARCH.z0], [-1.6, 1.0, ARCH.z1], `wall ${m(ARCH.z1 - ARCH.z0)}`]],
@@ -116,7 +116,7 @@ const bay = {
     add(ctx, shell(BAY.floor - 0.1), floorAt(0, z1 + steps.going * steps.n, ROOM.l), floorAt(BAY.floor, 0, z1 + 0.02), crossWall(z0, z1, [open], BAY.floor - 0.1), ...archStones(open, z0 - 0.02, z1 + 0.04, 11, 0.24), rack(W - 0.22, 4.55, 6.4));
     for (let i = 1; i <= steps.n; i++) add(ctx, slab(-W, W, BAY.floor - 0.1, BAY.floor + steps.rise * i, z1 + steps.going * (i - 1), z1 + steps.going * i + 0.02));
     const boy = BAY.boy, [lx, ly, lz] = bay.lamp, hook = add(ctx, new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 1, 5), new THREE.MeshStandardMaterial({ color: 0x2c2d2f, roughness: 0.6, metalness: 0.7 }))), hy = vaultAt(lx) + 0.05; hook.scale.y = hy - ly - 0.10; hook.position.set(lx, (hy + ly + 0.10) / 2, lz);      // what the lantern hangs from
-    const mass = sheet(130, 150, (u, v, s, o) => { const x = lerp(-W + 0.01, W - 0.01, u), z = lerp(4.75, 0.3, v), q = bayY(x, z, s), d = Math.hypot(x - boy[0], z - boy[1]);
+    const mass = sheet(104, 124, (u, v, s, o) => { const x = lerp(-W + 0.01, W - 0.01, u), z = lerp(4.75, 0.3, v), q = bayY(x, z, s), d = Math.hypot(x - boy[0], z - boy[1]);
       o.p[0] = x; o.p[1] = q.y + 0.04 * bell(d - 0.17, 0.07) + 0.03 * s.hit * bell(d - 0.5, 0.2); o.p[2] = z; o.edge = clamp(q.e / 0.9); o.ao = 0.45 + 0.55 * smooth(0, 0.4, W - Math.abs(x)) * (1 - 0.5 * bell(z - 2.73, 0.25));
       let raw = 0.30 * smooth(0.5, 0.8, z); for (const b of near) raw = Math.max(raw, clamp(s.broken - b.broke) * smooth(BAY.plate * 0.75, BAY.plate * 0.45, Math.hypot(x - b.a[0], z - b.a[1]))); o.spot = Math.max(raw, smooth(0.34, 0.24, d)); });
     mesh(ctx, mass.geometry, ctx.cutSkin);
@@ -153,7 +153,7 @@ const bay = {
 };
 
 // ================================================================ the cheese press
-export const PRESS = { tank: { x0: -0.62, x1: 1.02, z0: 1.18, z1: 2.48, h: 0.74, t: 0.15 }, lid: [1.70, 1.56, 1.40, 1.23, 1.05, 0.85], pivot: [-1.72, 1.80], z: 1.84, lidX: 0.20, stem: 0.34, end: 1.50, web: { x0: 0.40, x1: 1.12 } };
+export const PRESS = { tank: { x0: -0.62, x1: 1.02, z0: 1.18, z1: 2.48, h: 0.74, t: 0.15 }, lid: [1.70, 1.56, 1.40, 1.23, 1.05, 0.85], pivot: [-1.72, 1.80], z: 1.84, lidX: 0.20, stem: 0.34, end: 1.50, web: { x0: 0.34, x1: 1.14 } };
 const lidY = s => at(PRESS.lid, s.level) + 0.09 * s.give - 0.02 * s.hit, beamY = (x, s) => PRESS.pivot[1] + (x - PRESS.pivot[0]) * (lidY(s) + 0.10 + PRESS.stem + 0.12 - PRESS.pivot[1]) / (PRESS.lidX - PRESS.pivot[0]);
 const press = {
   id: 'press', name: 'The cheese press',
@@ -177,17 +177,17 @@ const press = {
     behind(ctx, 0, 3.0);
     // what hauls the beam down: the growth fills the space between vault and beam and leans on it with its whole width
     // It has split along its own weight into three uneven slabs, flat in front, with corners.
-    const cutsAt = [-0.62, 0.42], face = [0.74, 1.02, 0.60], deep = [0.10, 0.26, 0.02], slabOf = x => x < cutsAt[0] ? 0 : x < cutsAt[1] ? 1 : 2, tri = t => Math.abs(((t % 1) + 1) % 1 - 0.5) * 4 - 1;
-    const load = sheet(170, 110, (u, v, s, o) => {
-      const x = lerp(-W + 0.005, W - 0.005, u), z = lerp(Z - 1.30, Z + 1.30, v), dz = z - Z, top = vaultAt(x) + 0.03, bed = beamY(clamp(x, -W, PRESS.end - 0.35), s) + 0.10, q = slabOf(x + 0.07 * tri(z * 0.9)), crack = Math.min(...cutsAt.map(c => Math.abs(x + 0.07 * tri(z * 0.9) - c)));
-      const e = face[q] + 0.05 * tri(x * 1.3 + q * 0.4) + 0.02 * noise(x * 7, 2, 9) - Math.abs(dz), near = smooth(0.62, 0.16, Math.abs(dz)) * smooth(PRESS.end - 0.1, PRESS.end - 0.5, x), k = smooth(0, 0.10, e) * (0.35 + 0.65 * smooth(0, 0.07, crack)), n = noise(x * 1.5 + 1, z * 1.5, 8);
+    const cutsAt = [-0.92, 0.20], face = [0.52, 1.02, 0.74], deep = [0.02, 0.24, 0.10], slabOf = x => x < cutsAt[0] ? 0 : x < cutsAt[1] ? 1 : 2, tri = t => Math.abs(((t % 1) + 1) % 1 - 0.5) * 4 - 1;
+    const load = sheet(124, 74, (u, v, s, o) => {
+      const x = lerp(-W + 0.16, W - 0.16, u), z = lerp(Z - 1.30, Z + 1.30, v), dz = z - Z, top = vaultAt(x) + 0.03, bed = beamY(clamp(x, -W, PRESS.end - 0.35), s) + 0.10, q = slabOf(x + 0.07 * tri(z * 0.9)), crack = Math.min(...cutsAt.map(c => Math.abs(x + 0.07 * tri(z * 0.9) - c)));
+      const e = face[q] + 0.05 * tri(x * 1.3 + q * 0.4) + 0.02 * noise(x * 7, 2, 9) - Math.abs(dz), near = smooth(0.62, 0.16, Math.abs(dz)) * smooth(PRESS.end - 0.1, PRESS.end - 0.5, x), k = smooth(0, 0.10, e) * smooth(0, 0.10, W - 0.16 - Math.abs(x)) * (0.35 + 0.65 * smooth(0, 0.07, crack)), n = noise(x * 1.5 + 1, z * 1.5, 8);
       const low = lerp(Math.max(bed + 0.12, top - 0.22 - deep[q] - 0.10 * dz * (q - 1) - 0.05 * n), bed - 0.03, near); o.p[0] = x; o.p[1] = Math.min(top, lerp(top, low, k)) - 0.010 * noise(x * 6, z * 6, 2) * k; o.p[2] = z; o.edge = 0.8; o.ao = lerp(1, 0.4, near * k * 0.5) * (0.35 + 0.65 * smooth(0, 0.09, crack));
     }); mesh(ctx, load.geometry, ctx.skin);
     add(ctx, beam(0.17, 0.17, 3.3, 0.010, 41)).span([-W - 0.02, 2.30, Z + 0.80], [W + 0.02, 2.34, Z + 0.72]);
     // the web: one broad, flat sheet, nailed as it were along the beam above and along the rim below, hacked half across
-    const web = [1, -1].map(side => { const q = sheet(150, 120, (u, v, s, o) => {
-      const G = PRESS.web, L = s.level, k = v * 2 - 1, x0 = lerp(G.x0 + 0.05, G.x0 - 0.05, v) + 0.05 * (1 - k * k) + 0.025 * noise(v * 4, 1, 6), x1 = lerp(G.x1, G.x1 + 0.10, v) - 0.07 * (1 - k * k) + 0.025 * noise(v * 4, 8, 3), x = lerp(x0, x1, u), yb = beamY(x, s) + 0.12, foot = T.h - 0.10 - 0.05 * tri(x * 2.1) - 0.02 * noise(x * 9, 3, 3), y = lerp(foot, yb, v);
-      const cut = lerp(T.h, yb, 0.44) + 0.34 * (u - 0.3) * lerp(1, 0.5, L / 5) + 0.035 * tri(u * 4.3) + 0.012 * tri(u * 11), reach = 0.46 + 0.32 * s.give, gap = (0.035 + 0.12 * s.give) * smooth(reach, reach - 0.22, u), d = y - cut, open = Math.max(0, gap - Math.abs(d));
+    const web = [1, -1].map(side => { const q = sheet(104, 96, (u, v, s, o) => {
+      const G = PRESS.web, L = s.level, k = v * 2 - 1, x0 = lerp(G.x0 + 0.05, G.x0 - 0.05, v) + 0.05 * (1 - k * k) + 0.025 * noise(v * 4, 1, 6), x1 = lerp(G.x1, G.x1 + 0.10, v) - 0.07 * (1 - k * k) + 0.025 * noise(v * 4, 8, 3), x = lerp(x0, x1, u), yb = beamY(x, s) + 0.12, foot = T.h - 0.10 - 0.012 * tri(x * 6), hem = Math.pow(1 - v, 14) * (0.06 - 0.13 * smooth(0.40, 0.44, u) + 0.08 * smooth(0.76, 0.80, u)), y = lerp(foot, yb, v) + hem;
+      const cut = lerp(T.h, yb, 0.44) + 0.40 * (u - 0.3) * lerp(1, 0.5, L / 5) + 0.030 * tri(u * 4.3) + 0.012 * tri(u * 11), reach = 0.50 + 0.34 * s.give, gap = (0.020 + 0.030 * s.give) * smooth(reach, reach - 0.22, u), d = y - cut, open = Math.max(0, gap - Math.abs(d));
       const edge = Math.pow(clamp(Math.min(u, 1 - u) / 0.05), 0.5), thick = (0.016 + 0.005 * L + 0.035 * Math.pow(Math.abs(k), 5)) * edge, z = lerp(T.z1 + 0.012, Z + 0.15, smooth(0.10, 1, v)) + 0.012 * noise(x * 3, y * 3, 9);
       o.p[0] = x; o.p[1] = y + (d >= 0 ? 1 : -1) * open; o.p[2] = z + side * (thick * (open > 0 ? 0.3 : 1) + 0.006 * noise(x * 5, y * 3, 1) * edge); o.edge = 0.75; o.ao = open > 0 ? 0.04 : 0.85 + 0.15 * noise(x * 16, y * 2.5, 1); }, { flip: side < 0 }); mesh(ctx, q.geometry, ctx.skin); return q; });
     // what he stands in

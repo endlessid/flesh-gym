@@ -194,7 +194,7 @@ All three weak spots follow one rule: a blow gives at once, and a moment later t
 | The sunken bay | It fills up: 0.40 m to 1.07 m deep, and heaps up under the arch | A dead, cracked crust | It was holding the wet flesh down |
 | The cheese press | A lid comes down: 0.96 m to 0.11 m above the rim | A broad, flat sheet tying the beam down | It takes hold again, shorter and thicker |
 
-**Found: shapes.** In the first version the blind look found a stub through the fence, a red gash and a dark hole with a pale rim, scored 3 to 5 out of 5. In the new version nothing scored above 2.5 except the mass over the press, 3.5, read as a mushroom cap. It was then broken into uneven slabs with a beam across them, and the sheet and the packed crack were flattened.
+**Found: shapes.** In the first version the blind look found a stub through the fence, a red gash and a dark hole with a pale rim, scored 3 to 5 out of 5. In the new version nothing scored above 2.5 except the mass over the press, 3.5, read as a mushroom cap. It was then broken into uneven slabs with a beam across them, and the sheet and the packed crack were flattened. A second look found nothing above 3: the tear in the sheet, since made a slanted hard-edged cut. The packed crack scored 0. No one saw bars.
 
 **Found: production** (`07a-pieces/notes/production-review.md`, `07b-boy/notes/production-review.md`)
 - The count is realistic. The cellar's far end also needs a thin lining on the walls; library shapes wearing the growth's skin are enough.
