@@ -8,6 +8,8 @@
 // Each vertex may carry   aAO    1 open .. 0 deep in a crease      aEdge  0 at the growing margin .. 1 a metre inside it
 //                         aSpot  0 .. 1 surface of the weak spot   aPale  0 .. 1 scar tissue
 //
+// createSkin({ dry: 0 .. 1 }) makes a dried-out version of the same skin, for dead crust.
+//
 // createSkin({ space: true }) reads the attributes of 06b-space instead: aAO, aEdge the other way round
 // (1 on the rim, 0 on the body), aDry 0 soaked .. 1 dried out by fire, aScar 0 .. 1, and aRest, the place
 // a point has at rest, so that the pattern does not slide when a lip moves.
@@ -200,7 +202,7 @@ const GLSL_SURFACE = /* glsl */`
     col = mix(col, mix(vec3(.30, .135, .080), vec3(.66, .455, .30), .35 + .65 * fib) * (.8 + .35 * hideT.b), vSpot * .92); rough = mix(rough, .58, vSpot); film *= 1. - .8 * vSpot;
     bump += vec3(-so.y, so.x, 0.) / max(sr, .02) * cos(an * 34. + 5. * hideT.b) * .35 * vSpot;
   } else if (uKind == 3 && vSpot > .001) {     // raw, plain meat inside a cut: even, no fibre
-    col = mix(col, vec3(.46, .070, .046) * (.72 + .55 * hideT.b) * mix(1., .55, smoothstep(.55, .75, blot)), vSpot); rough = mix(rough, mix(.55, .26, smoothstep(.45, .7, hideT.a)), vSpot);
+    col = mix(col, vec3(.250, .036, .027) * (.70 + .60 * hideT.b) * mix(1., .55, smoothstep(.55, .75, blot)), vSpot); rough = mix(rough, mix(.55, .26, smoothstep(.45, .7, hideT.a)), vSpot);
     bump = mix(bump, -gH * .55 + gQ * .25 * sB, vSpot);
   }
   // what runs out of it when it is struck
@@ -218,9 +220,11 @@ const GLSL_SURFACE = /* glsl */`
   gGlow += uRed * vec3(.012, .0006, .0004) * (.5 + .5 * uPulse);
 `;
 
-export function createSkin({ kind = 0, space = false } = {}) {
+let drawn = null;                          // the two textures are drawn once and shared by every material
+export function createSkin({ kind = 0, space = false, dry = 0 } = {}) {
+  drawn = drawn || { pore: pores(), hide: hide() };
   const U = {
-    tPore: { value: pores() }, tHide: { value: hide() }, uTime: { value: 0 }, uWet: { value: 0.7 }, uSponge: { value: 0.6 }, uFungus: { value: 0.5 },
+    tPore: { value: drawn.pore }, tHide: { value: drawn.hide }, uDry: { value: dry }, uTime: { value: 0 }, uWet: { value: 0.7 }, uSponge: { value: 0.6 }, uFungus: { value: 0.5 },
     uRed: { value: 0 }, uSweat: { value: 0 }, uBruise: { value: 0 }, uBristle: { value: 0 }, uWave: { value: 0 }, uWaveAmt: { value: 0 }, uPulse: { value: 0 }, uSpill: { value: 0 }, uGlow: { value: 1 }, uFill: { value: 0.85 }, uSize: { value: 0.225 },
     uWound: { value: new THREE.Vector3(0, 1.05, 0.5) }, uKind: { value: kind }, uBreath: { value: 0.006 }, uRate: { value: 1.1 },
   };
@@ -236,13 +240,13 @@ export function createSkin({ kind = 0, space = false } = {}) {
       #else
         attribute float aAO, aEdge, aSpot, aPale;
       #endif
-      uniform float uTime, uBreath, uRate, uWave, uWaveAmt, uBristle; uniform vec3 uWound;`)
+      uniform float uTime, uBreath, uRate, uWave, uWaveAmt, uBristle, uDry; uniform vec3 uWound;`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>
       vPw = (modelMatrix * vec4(position, 1.)).xyz; vNw = normalize(mat3(modelMatrix) * objectNormal); vAO = aAO;
       #ifdef SPACE
         vEdge = .075 + (1. - aEdge) * .70; vSpot = 0.; vPale = aScar; vDry = aDry; vPw = aRest;
       #else
-        vEdge = aEdge; vSpot = aSpot; vPale = aPale; vDry = 0.;
+        vEdge = aEdge; vSpot = aSpot; vPale = aPale; vDry = uDry;
       #endif
       { float in1 = smoothstep(.05, .6, vEdge), b = .5 + .5 * sin(uTime * uRate + vPw.z * 1.5 + vPw.x * .8 + sin(vPw.y * 1.7));
         float wq = (distance(vPw, uWound) - uWave) / .38, w = uWaveAmt * exp(-wq * wq);
