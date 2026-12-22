@@ -35,7 +35,7 @@
     #hint { top: auto; bottom: 12px; left: 0; right: 0; text-align: center; } #note:not(:empty) ~ #hint, #hint:has(~ #note:not(:empty)) { opacity: 0; } #ideas button { padding: 0 4px; font-size: 14px; line-height: 1.15; } .acts button { padding: 0 4px; font-size: 14px; } }
   @media (min-width: 900px) and (min-aspect-ratio: 5/4) {
     body { grid-template: "stage panel" minmax(0, 1fr) / minmax(0, 1fr) 348px; } #panel { border-top: 0; border-left: 1px solid var(--line); padding: 16px 18px; max-height: none; }
-    #ideas { flex-wrap: wrap; } #ideas button { flex: 1 1 100%; } #views { max-width: 78%; }
+    #ideas { flex-wrap: wrap; } #ideas button { flex: 1 1 100%; } .acts { flex-wrap: wrap; } .acts #strike { flex: 1 1 100%; } .acts button { padding: 0 8px; font-size: 14px; } #views { max-width: 78%; }
   }
 </style>
 </head>

@@ -44,7 +44,6 @@ const pen = {
     const G = new THREE.Group(); G.position.set(gate[0], 0, z + 0.05); ctx.group.add(G); const w = gate[1] - gate[0];
     rows.forEach((y, i) => { const o = beam(board.h, board.d, 0.95, 0.006, i + 21); o.span([0.02, y, 0], [w - 0.02, y + 0.01 * (i % 2 ? -1 : 1), 0]); G.add(o); });
     for (const x of [0.045, w - 0.045]) { const o = beam(0.09, 0.04, 1.4, 0.005, 31 + x); o.span([x, 0.43, -0.045], [x, 1.80, -0.045]); G.add(o); }
-    { const o = beam(0.10, 0.03, 1.6, 0.005, 41); o.span([0.06, 0.50, 0.038], [w - 0.08, 1.70, 0.038]); G.add(o); }
     // the mass behind and between the boards: how far it stands forward, at every place on the plane of the pen
     const nx = 170, ny = 128, y1 = 2.72, jag = (y) => 0.16 * noise(3, y * 2.6, 8) + 0.07 * noise(9, y * 7, 2);
     const mass = sheet(nx, ny, (u, v, s, o) => {
@@ -77,7 +76,7 @@ const pen = {
       G.rotation.y = -0.10 * s.give + 0.02 * s.hit - 0.012 * front;
     } };
   },
-  pose: s => ({ hips: 1 - 0.06 * s.down, lean: 0.14, up: s.up, down: s.down }),
+  pose: s => ({ hips: 0.86 - 0.04 * s.down, lean: 0.34, up: s.up * 0.8, down: s.down, look: -0.05 }),        // stooped, to look and reach through the gap
   stand: s => [lerp(0.86, 1.10, smooth(2.4, 5, s.level)), 0, lerp(2.02, 2.16, smooth(3, 5, s.level))],
 };
 
