@@ -2,7 +2,7 @@
 
 The round 05 review stands, with one correction in section c. Cheaper routes are options for the designer, not decisions.
 
-**Assumptions.** Current consoles and PC, 60 fps indoors, Unreal Engine 5.9 (documentation read in December 2026): dense sculpted meshes (Nanite), real-time bounce light (Lumen), cached shadows (Virtual Shadow Maps). Sizes are estimates: **S** one prop, **M** a small kit, **L** weeks across disciplines, **XL** a new system. Judged from stills; *motion* marks what only playing can settle.
+**Assumptions.** Current consoles and PC, 60 fps indoors, Unreal Engine 5.9 (as its documentation describes it): dense sculpted meshes (Nanite), real-time bounce light (Lumen), cached shadows (Virtual Shadow Maps). Sizes are estimates: **S** one prop, **M** a small kit, **L** weeks across disciplines, **XL** a new system. Judged from stills; *motion* marks what only playing can settle.
 
 **In short.** One kit builds all nine layouts. **Biggest cost driver:** the lip together with the character's squeeze, about two fifths of the bill. **First cut:** the hanging lip.
 
