@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Flesh · 08 The boy: seen, not reached</title>
+<meta name="claude:search" content="Design study for The Flesh: the player character sees a boy chopping at a living growth at the end of a cheese cellar and cannot get to him. Three pieces of stone building to see him through: stone shelves, a wall with vents, a fallen stair. Two ways out for him: back up through the gap he came down, or through an opening toward her. In twenty blows the opening shrinks from 0.30 to 0.20 metres. Small signs that can be switched on and off: a groan, light, a shiver, falling grit, chalk marks, damp. With sizes and what each would cost to build. Works by touch.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  :root { --bg:#0b0908; --panel:#171311; --line:#3a312b; --ink:#eadfce; --dim:#a8998a; --on:#d98a4c; --on-ink:#1a120c; }
+  * { box-sizing: border-box; } [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); overflow: hidden; font: 15px/1.42 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
+  body { display: grid; height: 100vh; height: 100dvh; grid-template: "stage" minmax(0, 1fr) "panel" auto / minmax(0, 1fr); }
+  #stage { grid-area: stage; position: relative; min-width: 0; min-height: 0; }
+  #c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; } #c:active { cursor: grabbing; }
+  #name { position: absolute; left: 14px; top: max(10px, env(safe-area-inset-top)); margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--dim); pointer-events: none; text-shadow: 0 1px 3px #000; }
+  #hint { position: absolute; left: 14px; top: calc(max(10px, env(safe-area-inset-top)) + 22px); margin: 0; font-size: 12.5px; color: var(--dim); pointer-events: none; transition: opacity .6s; text-shadow: 0 1px 3px #000; } #hint.gone { opacity: 0; }
+  #views { position: absolute; right: 10px; top: max(8px, env(safe-area-inset-top)); display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; max-width: 74%; }
+  #note { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); width: max-content; max-width: min(620px, 92%); margin: 0; padding: 8px 14px; background: rgba(11, 9, 8, .78); border-radius: 9px; text-align: center; font-size: 14.5px; } #note:empty { display: none; }
+  #wait { position: absolute; inset: 0; display: grid; place-items: center; color: var(--dim); }
+  #panel { grid-area: panel; min-width: 0; background: var(--panel); border-top: 1px solid var(--line); padding: 8px 12px max(10px, env(safe-area-inset-bottom)); max-height: 48dvh; overflow-y: auto; }
+  h2 { margin: 0 0 6px; font-size: 16px; font-weight: 650; } p { margin: 0; } .says { color: var(--dim); font-size: 13.5px; margin-top: 8px; } .says b { color: var(--ink); font-weight: 600; }
+  .row { display: flex; gap: 7px; } .row + .row { margin-top: 7px; }
+  button { font: inherit; color: var(--ink); background: #241d19; border: 1px solid var(--line); border-radius: 9px; padding: 0 10px; min-height: 42px; flex: 1 1 0; min-width: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  button:active { background: #30261f; } button[aria-pressed="true"] { background: var(--on); border-color: var(--on); color: var(--on-ink); font-weight: 650; }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--on); outline-offset: 2px; }
+  #views button { flex: 0 0 auto; min-height: 36px; padding: 0 11px; font-size: 13px; background: rgba(23, 19, 17, .8); } #views button[aria-pressed="true"] { background: var(--on); }
+  #play { background: #6b2a22; border-color: #8f3f2e; font-weight: 650; } #play:active { background: #8f3f2e; } #play[aria-pressed="true"] { background: #6b2a22; border-color: #d98a4c; color: var(--ink); }
+  .lab { margin: 12px 0 5px; font-size: 13px; color: var(--dim); } .lab:first-child { margin-top: 0; }
+  #signs { flex-wrap: wrap; } #signs button { flex: 1 1 28%; min-height: 38px; font-size: 13.5px; padding: 0 6px; } #sign { font-size: 13px; color: var(--dim); margin-top: 6px; min-height: 1.4em; }
+  .slide { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; font-size: 13px; color: var(--dim); margin-top: 7px; }
+  input[type=range] { width: 100%; height: 30px; margin: 0; accent-color: var(--on); touch-action: pan-y; }
+  #tags span { position: absolute; left: 0; top: 0; padding: 2px 7px; border-radius: 6px; background: rgba(11, 9, 8, .82); color: #ffd9a0; font-size: 12.5px; white-space: nowrap; pointer-events: none; } #tags .story { color: #a9e6d6; font-size: 13px; padding: 3px 9px; }
+  #exit { margin-top: 8px; font-size: 14px; font-weight: 600; } #exit.open { color: #9fc58a; } #exit.shut { color: #e88a6a; }
+  .says + .says { margin-top: 7px; }
+  @media (max-width: 700px) { #views { left: 10px; right: 10px; max-width: none; top: calc(max(8px, env(safe-area-inset-top)) + 26px); flex-wrap: nowrap; gap: 4px; } #views button { flex: 1 1 0; padding: 0 2px; font-size: 12px; line-height: 1.12; }
+    #hint { top: auto; bottom: 12px; left: 0; right: 0; text-align: center; } #note:not(:empty) ~ #hint, #hint:has(~ #note:not(:empty)) { opacity: 0; } #walls button, #exits button { padding: 0 4px; font-size: 14px; line-height: 1.15; } .acts button { padding: 0 4px; font-size: 14px; } }
+  @media (min-width: 900px) and (min-aspect-ratio: 5/4) {
+    body { grid-template: "stage panel" minmax(0, 1fr) / minmax(0, 1fr) 348px; } #panel { border-top: 0; border-left: 1px solid var(--line); padding: 16px 18px; max-height: none; }
+    #walls, #exits { flex-wrap: wrap; } #walls button, #exits button { flex: 1 1 100%; min-height: 38px; } .acts { flex-wrap: wrap; } .acts #play, .acts #go { flex: 1 1 100%; } .acts button { padding: 0 8px; font-size: 14px; } #views { max-width: 78%; }
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c"></canvas>
+  <div id="tags" aria-hidden="true"></div>
+  <p id="name">08 · The boy</p>
+  <p id="hint">Drag to look around · pinch or scroll to zoom</p>
+  <div id="views" role="group" aria-label="View"></div>
+  <p id="note" aria-live="polite"></p>
+  <div id="wait">Growing…</div>
+</div>
+<div id="panel">
+  <p class="lab">What stands between them</p>
+  <div class="row" id="walls" role="group" aria-label="What stands between them"></div>
+  <p class="lab">His way out</p>
+  <div class="row" id="exits" role="group" aria-label="His way out"></div>
+  <p id="exit" aria-live="polite"></p>
+  <label class="slide"><span>First sight</span><input id="time" type="range" min="0" max="20" step="1" value="0" aria-label="Time, in blows"><span>5 minutes later</span></label>
+  <div class="row acts" style="margin-top:7px"><button id="play" type="button">Play the scene</button><button id="go" type="button">Tell him to get out</button></div>
+  <div class="row acts"><button id="strike" type="button">One blow</button><button id="sizes" type="button">Sizes</button></div>
+  <p class="lab">What gives it away <span id="count" hidden></span></p>
+  <div class="row" id="signs" role="group" aria-label="What gives it away"></div>
+  <label class="slide"><span>Faint</span><input id="force" type="range" min="0" max="100" step="5" value="55" aria-label="How plain the signs are"><span>Plain</span></label>
+  <p id="sign" aria-live="polite">Each sign can be switched off, to see what it adds.</p>
+  <p class="says"><span id="what"></span></p>
+  <p class="says"><b>His way out:</b> <span id="out"></span></p>
+  <p class="says"><b>What it means for the scene:</b> <span id="trade"></span></p>
+  <p class="says"><b>What moves, and what it costs:</b> <span id="cost"></span></p>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

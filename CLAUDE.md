@@ -40,19 +40,26 @@ The designer decides by playing, not by reading.
 
 ## What the designer is asking for now
 
-He has played round 06. The skin and the overall form are accepted: keep both.
+He has played round 07. Round 08 answers what follows and is waiting for him. The skin and the overall form are accepted (06): keep both. The kit in 07A stands until he says otherwise.
 
 **What a page is for.** It has to make an asset request clear: how the thing works, its rough shape, its sizes, and a direction for the artists. Find the direction and the range. Do not polish and do not spend time on decoration.
 
-What has to change:
+**The boy's place, the way he describes it:**
 
-1. **Ordinary game assets.** The growth has to come apart into the kind of models a normal production builds: a small kit of pieces used again and again, plus **one or two one-off props, three at the very most**. There are only two places, the granary and the cellar, and little will be used elsewhere, so the count has to stay lean.
-2. **The place that holds the boy is the first one-off.** It gets its own design. Everything else is kit. Build it from what a medieval cheese cellar already has, stone and some supporting timber, with the growth working in it. Two directions are closed: wooden bars or fences like a prison, and holding him with growth alone and no building in it.
-3. **One shape, one meaning.** An upright gap against something hard means "burn it, it shrinks, you can pass". That shape appears nowhere else, least of all where the boy is held.
-4. **New weak spots.** None of the three in round 06 works. Try several more.
-5. **Nothing that can be taken for a part of a body.** See the list under "Shapes to stay away from". This has already gone wrong twice.
-6. **Only pieces that change the structure of a room or the way through it.** The project has plenty of decoration to reuse. Do not design any.
-7. Still true: one continuous body to look at, danger that is grounded, human scale from `metrics.js`, a balance of look and budget, and decisions by playable comparison.
+1. **She sees him at once, and cannot reach him.** There is something solid between them with gaps in it. Through the gaps she sees him chopping at something. An adult does not fit, and her blade and her fire do nothing to it.
+2. **He came down from the granary through a gap.** She finds that gap upstairs, does not fit, and walks round.
+3. **He is provoking it.** By now she has met the growth several times and knows that hurting it makes it grow back thicker. She works out from small signs that he is shutting himself in.
+4. **It is slow.** The talk takes five to ten minutes and he strikes about twenty times. No single blow may show a change. From first sight to too late, an opening a child just fits through becomes one he does not: about 0.30 m to 0.20 m, never a metre or more.
+5. **The signs are for a trained eye.** Small and cheap: trembling, damp, dust, light. Never the growth visibly unfolding in front of her.
+6. **Two ways out to compare.** Back through the gap he came down, far behind him; or through an opening toward her. If changing an opening on screen turns out to be expensive, the far gap with cheap signs is the better one.
+
+**Still true from before:**
+
+- One or two one-off props, three at the very most. The boy's place is the first. Everything else is a small kit, and only pieces that change the structure of a room or the way through it.
+- Build it from what a medieval cheese cellar already has. Two directions are closed: wooden bars or fences like a prison, and holding him with growth alone.
+- One shape, one meaning. An upright gap against something hard means "burn it, it shrinks, you can pass". That shape appears nowhere else, least of all where the boy is.
+- Nothing that can be taken for a part of a body. See the list below. This has gone wrong more than once.
+- One continuous body to look at, human scale from `metrics.js`, a balance of look and budget, and decisions by playable comparison.
 
 ## Shapes to stay away from
 
@@ -83,8 +90,8 @@ Keep these unless the designer changes them or the production review shows a che
 
 ## Repo rules
 
-- Each release lives in its own numbered folder and stays playable as it was. Never edit a finished release (01 to 06).
-- Pages that come out in the same round share its number and get a letter: 07A, 07B. Folders follow: `07a-pieces`, `07b-boy`. What both pages need lives in `07-shared`.
+- Each release lives in its own numbered folder and stays playable as it was. Never edit a finished release (01 to 08).
+- Pages that come out in the same round share its number and get a letter: 07A, 07B. Folders follow: `07a-pieces`, `07b-boy`. What both pages need lives in `07-shared`. A round with one page has no letter: `08-boy`.
 - Static files only. No build step, no package install, no network requests. Import three.js from `../vendor/three.module.js`.
 - Sizes are in metres. Every size comes from the round's `metrics.js`: no magic numbers for rooms, doors, gaps or the character.
 - Tunables go in one `CFG` object at the top of the file that uses them.

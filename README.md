@@ -9,6 +9,7 @@ to compare options before anything is built for real.
 
 Each release is kept in its own folder and stays playable as it was; `index.html` at the root lists them.
 
+- `08-boy/` — 08, The boy: she sees him through a piece of stone building and cannot get to him. Three structures (stone shelves, a wall with vents, a fallen stair) and two ways out for him (back up the gap he came down, or through to her), all in the same room. In twenty blows the opening goes from 0.30 to 0.20 m. Six small signs that can be switched on and off, sizes, a cutaway, and what each version costs. Works by touch. `place.js` is his room and the granary over it, `between.js` the three structures.
 - `07b-boy/` — 07B, The boy: three ways to shut him in at the end of a cheese cellar, each made of ordinary stone and timber with the growth working in it, and each with its own place he strikes. Five blows, sizes on demand. Works by touch. `ideas.js` holds the three designs, `cellar.js` the building.
 - `07a-pieces/` — 07A, Pieces: the growth as an asset request. Two general models and one or two one-offs, shown finished, by piece, or laid out with sizes. Works by touch. `07a-pieces/BUILDING.md` says how to move or add a piece.
 - `07-shared/` — what both pages need: sizes, the skin, the field tools.

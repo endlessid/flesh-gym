@@ -202,6 +202,56 @@ All three weak spots follow one rule: a blow gives at once, and a moment later t
 - Value for cost of the boy's place: the press, then the arch, which is the cheapest, then the bay.
 - Weak points. Press: a raised hatchet goes through the lid after two or three blows. Arch: after two blows the lintel hides his face from a standing camera. Bay: the mound hides him after three blows, and the growth rises in front of the player, which was rejected before.
 
+**Designer's feedback** (on 07B; he said nothing about 07A).
+- The boy's place still does not work. When she arrives she has to see him, through one gap or several, busy chopping at something, and as an adult she cannot get through.
+- He may have crawled down through a gap from the granary. She finds that gap upstairs, does not fit, and has to walk round.
+- What it has to show: he is provoking the growth. She has met it several times by now and knows that hurting it makes it grow back in revenge. Small visual reactions are enough, for an experienced professional to work it out. It must not unfold in front of her.
+- The changes were far too big and too fast: openings that start wide and end shut, one or two metres of movement. In five to ten minutes of talk the most that can happen is that a child fits at first and no longer fits at the end, a hole of about 30 cm becoming about 20 cm. If he strikes twenty times, no single blow may show a visible change.
+- Two ways to try. One: he goes back through the hole he came down, and she tells him to hurry back in. Two: new versions with the opening still toward us, with only that small change.
+- He expects things that change shape to be expensive in this kind of game. If so, he prefers the far hole and cheap feedback such as trembling. If not, the small change is worth trying too.
+
+**Decided.** The three places of 07B are dropped. The numbers above are the frame. The kit of 07A stands until he says otherwise.
+
+**Why the next round changed.** The scene is about noticing, not about a mechanism that shuts. It needed the right scale, a clear view of him, and signs a trained eye can read.
+
+## 08 · The boy
+
+**How it was run.** The orchestrator built the page. A production reviewer saw only the files, looked up the engine's manual and priced each way of making the small change. A second pair of eyes looked at unlabelled pictures three times.
+
+**Built.** One room with everything in it. She stands behind a piece of stone building and sees him through it, chopping at the trunk of the growth. Three structures, two ways out, all switchable from the same spot. A slider from first sight to five minutes later, the whole scene in under a minute, and a button that sends him out: up to the sixteenth blow he gets away, from the seventeenth he sticks.
+
+| Structure | What she sees through it | What closes, if his way out is toward her |
+|---|---|---|
+| Stone shelves | Gaps of 0.21 m between slabs of slate, with cheeses on them. His face, his hands, the light | Growth in one square bay |
+| A wall with vents | Two long, low vents that share one slab: his face and the light in the upper one, his hands and what he strikes in the lower | Growth in a hatch |
+| A fallen stair | Gaps between broken steps | A loose stone, pushed down by the growth over it |
+
+- **Sizes.** The opening is 0.36 m wide and goes from 0.30 to 0.20 m high in twenty blows, 5 mm each. Below 0.22 m he no longer fits: the chest of a ten-year-old and his shirt. Every gap she looks through stays under that. His floor is 0.30 m above hers, which brings his face and hands up to her eyes.
+- **Back up, the way he came.** The gap in the end wall is behind him, five metres from her. A rope runs from a post in the granary down a crawlway and out of the gap.
+- **Through to her.** The gap he came down has closed, with the rope still in it. An opening on her side is all he has.
+- **Six signs** that can be switched off one by one, and a slider from faint to plain: a groan, light, a shiver that runs from the cut to his way out, falling grit, chalk marks, damp.
+
+**Found: is a change of 0.10 m expensive?** No. What is expensive is a large body changing shape, or a character touching the part that moves. (`08-boy/notes/production-review.md`)
+- A stiff stone that slides, or finished shapes swapped on a camera cut: the cheapest. Two prepared shapes and a number between them: small to medium, and what this page does. Simulated flesh: far too much.
+- At the far gap the whole change is under twenty lines of a full-HD picture, so nothing has to move at all: swap it on a cut.
+- The real cost is the boy. His climb with his back to us is medium, his crawl toward the camera is large, and in both versions there are five minutes of a child acting in close-up.
+- Signs, best first: light, shiver, grit, chalk marks, damp. The groan needs no change of shape at all and was put first. If only two may stay: light says that his way out is going, the shiver says what is taking it.
+- Structures, best value first: shelves, wall, stair.
+- The light has to be a fixed lamp. Real daylight would not reach the gap, and an open world has nights.
+- The boy's place is two one-offs, the structure and the trunk he chops at. To get back to one, make the trunk from the divider, with a second version that has the bite in it.
+
+**Changed after the review.** In the far version there is no longer an opening toward her that is merely blocked: loose cheeses or a nailed hatch would only ask for her blade. The vents were moved so that the place he strikes can be seen. The cut heals by 5 cm in all, not by 13. The scene stays in places where she could stand.
+
+**Found: shapes.** Looked at three times without labels, body parts scored 0 to 5.
+- First: a grid of square air holes read as a prison window, so it became two long vents. The growth in the granary ended in a pale tip over the hole, 3. It is a flat wall of it against a post now.
+- Second: nothing above 2. A smooth, pale rope read as a tail, so it is old twisted hemp now and hangs against stone.
+- Third: nothing above 2. The worst were the parallel folds of the cut. It has since been made from wedges at different angles, with a fallen brace across the trunk. Not looked at again after that.
+- Bars: the shelves and the stair still score 3 to 4 out of 5 from close up, as bars lying on their side. Cheeses at eye height help. The wall scores 2 to 3.
+
+**Found: believing it.** The wall is the most solid. The shelves are the most natural in a cheese cellar and show the boy best, but in all three looks the first idea was to clear or topple them. The loose stones of the stair were not believed: one would simply pull them out.
+
+**Found: noticing it.** One blow: no difference, or barely. All twenty, from where she stands: only after a careful look, and an expert who watches the spot would see it happen. From close up: at a glance. That is the scale the designer asked for.
+
 **Decided.** Waiting for the designer.
 
 ## Rejected directions
@@ -229,15 +279,19 @@ Do not propose these again.
 - **Prison bars, pens and fences of timber** round the boy.
 - **Holding the boy with growth alone**, with no stone or timber in it.
 - **Designing decoration for the kit.** The project has plenty to reuse.
+- **Openings that change by a metre, or from wide open to shut, in the time of one talk.** From 0.30 to 0.20 m is the most.
+- **Any single blow with a visible result.** He strikes about twenty times.
+- **The propped arch, the sunken bay and the cheese press** of 07B.
 
 ## Open questions
 
-1. Waiting for the designer, round 07: which of the three places holds the boy, and one one-off or two. From round 06: which sign of danger, where the granary doorway sits, how much of the cellar is lined.
+1. Waiting for the designer, round 08: which structure stands between them, which way out the boy has, and how plain the signs should be. From round 07: whether the kit of 07A stands. From round 06: which sign of danger, where the granary doorway sits, how much of the cellar is lined.
 2. Whether a tool can merge a room's kit into one skin at full quality. Worth one hand-made trial before anyone sculpts.
-3. Where the weak spot sits in the boy's chamber, and whether the player reaches it or only watches him strike it. If he is only seen from far away, the spot has to read from there.
-4. What stops the player character from lifting the boy out before he starts to strike, and what her own blade and fire do to the thing that holds him.
+3. If his way out is toward her: what fire does to the growth in that opening. By the rule the player has learned it shrinks, and that would free him.
+4. What the game does when the player aims fire at the boy through the gaps, pulls at the rope upstairs, or tries to widen the gap in the granary floor.
 5. Whether anything on the growth marks the places worth investigating on the first visit.
 6. Whether the target game already has squeeze-through and crawl moves. If not, the lip costs far more.
 7. The target game's own indoor camera distance, if it differs from 2.2 m.
 8. How the seal on the cellar is broken, and where the growth comes out into the yard.
-9. Not yet built in any playable: the hidden time pressure in the boy's chamber as a full sequence, and both endings.
+9. Whether the game already has a child who can climb or crawl. If not, his way out costs a size more.
+10. Not yet built in any playable: what happens after he gets out, and after he does not.
