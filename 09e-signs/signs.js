@@ -7,9 +7,9 @@ export const SIGNS = [
     good: 'Everyone has counted the seconds between lightning and thunder. It works while the eyes are on the dialogue.', bad: 'It hangs on the sound. The shiver and the falling dust have to carry it for players who cannot hear.', cost: 'Smallest. One sound and one shiver, moved in time.',
   },
   {
-    id: 'drip', name: 'The drip stops', at: ['A drop rings in the pail every second.', 'Every four seconds. The puddle round the pail has gone.', 'The last drop hangs there and does not fall.'],
-    before: 'The farmer has put a pail under it. On the first visit it rings. On the next it is dry, and the growth is twice the size.',
-    good: 'A sponge takes in water before it swells. The sign is also the reason.', bad: 'It takes something away, so the player must have noticed it first.', cost: 'Smallest. One sound, one drop, one decal.',
+    id: 'drip', name: 'The drip stops', at: ['Water runs from it into the pail, drop on drop.', 'Drops, with seconds between them. The stone round the pail has dried.', 'The last drop hangs there and does not fall.'],
+    before: 'The farmer has put a pail under it. On the first visit water runs into it. On the next it is dry, and the growth is twice the size.',
+    good: 'A sponge takes in water before it swells. The sign is also the reason.', bad: 'It takes something away, so the player must have noticed it first.', cost: 'Smallest. One sound, a run of drops, one decal.',
   },
   {
     id: 'air', name: 'The air turns', at: ['Chaff drifts away from it through the lantern light.', 'It hangs still.', 'It drifts in, and the flame leans toward the trunk.'],
@@ -17,9 +17,9 @@ export const SIGNS = [
     good: 'It draws breath, and everyone knows what comes after that.', bad: 'Dust is the first thing a low graphics setting takes away.', cost: 'Small. One direction, on dust that is there anyway.',
   },
   {
-    id: 'dark', name: 'The dark gathers', at: ['Its colour is even.', 'It turns pale, except beside his way out.', 'All the dark is in that one place.'],
-    before: 'On the first visit one edge of it is darker than the rest. On the next it has grown exactly there.',
-    good: 'The only sign that also says where it will strike.', bad: 'Pale looks as if he were winning, unless the salve has taught that pale means drawn in and about to come back. And it must never become a ring.', cost: 'Small. One painted mask.',
+    id: 'dark', name: 'The dark creeps on', at: ['A dark, wet stain round the place where he strikes, as big as a hand.', 'It has climbed the trunk and reached the ceiling.', 'It has reached the wall above his way out.'],
+    before: 'Every burst of fire lets the stain creep further along it. On the evening it reaches the far end, it grows.',
+    good: 'It shows how much time is left, and where it will strike. No other sign does both.', bad: 'Dark red on red is easy to miss by lantern light. And round the wound it has to stay a ragged stain, never a ring.', cost: 'Small. One painted mask with an edge that moves.',
   },
   {
     id: 'chips', name: 'The chips curl', at: ['What he cuts off lies flat and limp on the stone in front of her.', 'The edges lift.', 'Every chip has rolled up like a dead leaf.'],
@@ -27,9 +27,9 @@ export const SIGNS = [
     good: 'The player reads it like an instrument, it belongs to folk belief, and it can lie right in front of the camera.', bad: 'Too small to see from further off, and the chips have to land near her: that needs a sill or a ledge between them.', cost: 'Smallest. One small prop in three shapes.',
   },
   {
-    id: 'spikes', name: 'It pushes out the iron', at: ['Five spikes stand in it, driven in to the head.', 'They have come out by half.', 'They drop, and ring on the floor one after another.'],
-    before: 'The farmer drove them in. On the next visit they lie on the boards, and it has grown.',
-    good: 'It undoes what people did to it. One sees it, one hears it, and every spike counts one step.', bad: 'Somebody must have driven iron into it down here as well.', cost: 'Small. Stiff props that slide.',
+    id: 'spikes', name: 'It pushes out the iron', at: ['Five spikes stand in it, driven in to the head, a strip of linen tied to each.', 'They have come out by half. The strips hang free.', 'They drop, and ring on the floor one after another.'],
+    before: 'The farmer drove them in, with linen from the altar tied to them. On the next visit they lie on the boards, and it has grown.',
+    good: 'It undoes what people did to it. The linen shows from far off, the iron can be heard, and every spike counts one step.', bad: 'Somebody must have driven iron into it down here as well.', cost: 'Small. Stiff props that slide.',
   },
   {
     id: 'cat', name: 'The cat leaves', at: ['The farm cat has come down with him and sleeps on the cask.', 'It sits up and stares at the trunk.', 'It has gone.'],

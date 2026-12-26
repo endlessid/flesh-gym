@@ -89,7 +89,11 @@ Learned from looking at pictures without labels (09):
 - Any dark or red hole in the growth is read as a wound or worse, even a hewn one with flat faces. Show healed marks instead.
 - Growth ends at a post, a pier or a wall, never in a free, curved edge. Two banks beside a path are never equally high. The end of a lane has corners.
 - Whatever has to look final is stone or iron. Timber of any thickness is the first thing people want to kick, burn or lever.
-- A small hatch, spokes or slats with a person behind them read as a cell.
+- A small hatch, spokes, slats or one level bar with a person behind them read as a cell. A single stone that has come down aslant does not.
+- A ceiling with deep wet folds reads as the roof of a mouth. The skin lies flatter overhead.
+- A gap with anything soft in it, or with a soft end, reads as a body. Stone on both sides, and an end with corners.
+- Going pale reads as drying out, so as winning. Dark and wet reads as danger.
+- A small prop can spoil a picture too. A candle is a pale shaft with a rounded end; an oil lamp is not.
 
 ## Working baseline
 

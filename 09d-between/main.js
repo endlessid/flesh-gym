@@ -16,9 +16,9 @@ const CFG = {
   shut: 0.34,                                         // how fast the last piece moves, in seconds
 };
 const st = createStage({ title: '09D · Between them', exposure: 1.25, background: 0x070606, env: 0.20 }), { scene, ui } = st;
-const L = cellarLight(scene, { torch: CFG.torch, lantern: CFG.lantern, cold: CFG.cold, from: [1.0, 2.15, 4.4], to: [-0.1, 0.95, -0.2], at: [0, 1, -1], reach: 5.2 }), door = new THREE.PointLight(0xcfdcf0, 5, 8, 1.6), deep = new THREE.PointLight(0xff8a4a, 2.2, 4, 2); scene.add(door, deep); const extra = new THREE.DirectionalLight(0xffe6cc, 0); extra.position.set(6, 4, 3); scene.add(extra, extra.target); door.position.set(0.2, 1.9, 6.2);
+const L = cellarLight(scene, { torch: CFG.torch, lantern: CFG.lantern, cold: CFG.cold, from: [1.0, 1.82, 4.6], to: [-0.1, 0.85, -0.2], at: [0, 1, -1], reach: 5.2 }), door = new THREE.PointLight(0xcfdcf0, 5, 8, 1.6), deep = new THREE.PointLight(0xff8a4a, 2.2, 4, 2); scene.add(door, deep); const extra = new THREE.DirectionalLight(0xffe6cc, 0); extra.position.set(6, 4, 3); scene.add(extra, extra.target); door.position.set(0.2, 1.9, 6.2);
 const lamp = lantern(3.2); scene.add(lamp);
-const skin = createSkin(), her = figure('her'), boy = figure('boy'); scene.add(her.group, boy.group); skin.uniforms.uWet.value = 0.62; skin.uniforms.uFungus.value = 0.38; skin.setAgitation(0.25);
+const skin = createSkin(), her = figure('her'), boy = figure('boy'); scene.add(her.group, boy.group); skin.uniforms.uWet.value = 0.46; skin.uniforms.uFungus.value = 0.38; skin.setAgitation(0.25);
 const bits = createBits(scene), puffs = createPuffs(scene), rnd = random(5);
 
 // ---------------------------------------------------------------- a place: its stone and timber, its growth, the piece that shuts it
@@ -81,7 +81,7 @@ st.onTick((dt, t) => {
   if (S.wave) { S.wave += dt * 1.6; skin.uniforms.uWave.value = S.wave; skin.uniforms.uWaveAmt.value = 0.55 * Math.max(0, 1 - S.wave / 2.4); if (S.wave > 2.4) S.wave = 0; }
   if (S.time - S.push < 1 && S.time - S.push > 0.22 && S.last !== S.push) { S.last = S.push; burst(); }
   const target = S.shutting; if (S.shut !== target) { const k = S.shut; S.shut = target ? Math.min(1, S.shut + dt / (S.P.glow ? 2.2 : CFG.shut) * (0.35 + 1.6 * S.shut)) : 0; if (S.shut >= 1 && k < 1) { st.shake(0.09); sound.slam?.(1); burst(); } shut(S.b, S.shut); st.fresh(); }
-  const flick = 1 + 0.06 * Math.sin(t * 9.3) + 0.05 * Math.sin(t * 14.1); L.lantern.intensity = CFG.lantern * flick * lerp(1, S.P.glow ? 0.0 : 0.9, S.P.glow ? smooth(0.6, 1, S.shut) : S.shut); if (S.P.glow) { skin.uniforms.uLamp.value = 0.52 * flick * (1 - smooth(0.55, 1, S.shut)); castShadow(S.P); lamp.userData.light.emissiveIntensity = 3.2 * (1 - smooth(0.6, 1, S.shut)); } else lamp.userData.light.emissiveIntensity = 3.2; bits.step(dt); puffs.step(dt); people();
+  const flick = 1 + 0.06 * Math.sin(t * 9.3) + 0.05 * Math.sin(t * 14.1); L.lantern.intensity = CFG.lantern * flick * lerp(1, S.P.glow ? 0.0 : 0.9, S.P.glow ? smooth(0.6, 1, S.shut) : S.shut); if (S.P.glow) { skin.uniforms.uLamp.value = 0.52 * flick * (1 - smooth(0.55, 1, S.shut)); castShadow(S.P); lamp.userData.light.emissiveIntensity = 3.2 * (1 - smooth(0.6, 1, S.shut)); } else lamp.userData.light.emissiveIntensity = 3.2; L.torch.intensity = CFG.torch * (1 + (S.P.id === 'gulf' ? 2.6 : 0.7) * S.shut); bits.step(dt); puffs.step(dt); people();
 });
 document.body.addEventListener('pointerdown', () => sound.wake(), { once: true });
 pick.set(PLACES.some(p => p.id === Q.get('place')) ? Q.get('place') : PLACES[0].id); if (Q.get('view')) st.view(Q.get('view'));

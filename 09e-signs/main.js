@@ -24,11 +24,11 @@ const on = Object.fromEntries(SIGNS.map((s, i) => [s.id, i === 0])), S = { sign:
 const level = () => clamp((S.blow - 1) / (CFG.blows - 2)), delay = b => b >= CFG.blows ? -0.28 : lerp(CFG.first, 0, clamp((b - 1) / 18));
 const VIEWS = {
   cellar: { label: 'In the cellar', from: [0.08, 1.66, 2.15], at: [0.02, 1.19, -1.0], fov: 52, wide: 2.0, free: 0.55 },
-  near: { label: 'Closer', from: [-0.55, 1.42, 0.85], at: [0.30, 0.98, -1.30], fov: 50, wide: 1.25, free: 0.7 },
-  before: { label: 'Upstairs, earlier', from: [granary.O + 0.10, 1.80, 4.5], at: [granary.O + 0.42, 0.90, -0.4], fov: 46, wide: 3.5, free: 0.6 },
+  near: { label: 'Closer', from: [-0.18, 1.42, 0.85], at: [0.14, 1.04, -1.35], fov: 50, wide: 1.25, free: 0.7 },
+  before: { label: 'Upstairs, earlier', from: [granary.O + 0.22, 1.72, 4.15], at: [granary.O + 0.40, 0.92, -0.4], fov: 46, wide: 3.5, free: 0.6 },
 };
 // where he stands. He gives ground only on a cut: at the 6th, the 11th and the 16th blow
-const steps = () => on.ground ? (S.blow > 15 ? 3 : S.blow > 10 ? 2 : S.blow > 5 ? 1 : 0) : 0, FLOOR = [[-0.06, 0, -1.12], [-0.30, 0, -1.02], [-0.54, 0, -0.92], [-0.80, 0, -0.80]];
+const steps = () => on.ground ? (S.blow > 15 ? 3 : S.blow > 10 ? 2 : S.blow > 5 ? 1 : 0) : 0, FLOOR = [[-0.30, 0, -1.27], [-0.47, 0, -1.13], [-0.62, 0, -0.98], [-0.77, 0, -0.80]];
 const marks = FLOOR.map((p, i) => { const m = new THREE.Mesh(new THREE.RingGeometry(0.15, 0.165, 32), new THREE.MeshBasicMaterial({ color: 0xffd9a0, transparent: true, opacity: 0.0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6 })); m.rotation.x = -Math.PI / 2; m.position.set(p[0], 0.012, p[2]); cellar.group.add(m); return m; });
 
 const hooks = { drip: () => sound.drip(0.9), spike: () => { sound.tone?.({ f: 2600, to: 2350, d: 0.7, g: 0.06, pure: true }); sound.tone?.({ f: 4100, to: 3900, d: 0.4, g: 0.03, pure: true }); }, get still() { return AUTO; } };
@@ -45,10 +45,10 @@ function people(dt) {
   const talk = smooth(0.95, 1.2, t) * (AUTO ? 1 : 0.0); p.head = [clamp(talk * -1.2, -1.2, 1.2), p.head?.[1] ?? 0]; boy.pose(p);
   const l = [B[0] - 0.46, 1.36, B[2] - 0.42]; lamp.position.set(...l); marks.forEach((m, i) => { m.material.opacity = on.ground ? (i === S.stand ? 0.9 : i < S.stand ? 0.45 : 0) : 0; });
   // upstairs: she stands before it, the farmer beside her, or in the doorway
-  const far = on.ground ? smooth(0.45, 0.5, S.eve) : 0, G = granary; G.her.pose(stand(G.her.H, [-0.86, 0, 1.30], Math.PI - 0.60, { breathe: S.time })); G.farmer.group.visible = !far; G.farmer.pose(stand(G.farmer.H, [1.42, 0, 1.30], Math.PI + 0.40, { breathe: S.time + 1, lean: 0.1 }));
+  const far = on.ground ? smooth(0.45, 0.5, S.eve) : 0, G = granary; G.her.pose(stand(G.her.H, [-1.36, 0, 1.25], Math.PI - 0.72, { breathe: S.time })); G.farmer.group.visible = !far; G.farmer.pose(stand(G.farmer.H, [2.52, 0, 0.62], Math.PI + 0.95, { breathe: S.time + 1, lean: 0.1 }));
 }
 function light() {
-  const O = S.up ? granary.O : 0; if (S.up) { key.position.set(O - 1.6, 2.8, 4.4); key.target.position.set(O + 0.5, 0.7, -0.5); key.intensity = 60; key.color.set(0xf4dfc4); glow.position.set(O + 2.02, 1.05, 0.95); glow.intensity = 3.2; cold.intensity = 1.0; } else { const l = lamp.position; key.position.set(-1.1, 2.15, 1.5); key.target.position.set(0.5, 0.7, -1.5); key.intensity = 20; key.color.set(0xffdcb8); glow.position.set(l.x + 0.05, l.y - 0.16, l.z + 0.06); glow.intensity = 8 * (1 + 0.05 * Math.sin(S.time * 9.1) + 0.04 * Math.sin(S.time * 14.3)); cold.intensity = 0.62; }
+  const O = S.up ? granary.O : 0; if (S.up) { key.position.set(O - 1.6, 2.8, 4.4); key.target.position.set(O + 0.5, 0.7, -0.5); key.intensity = 85; key.color.set(0xf4dfc4); glow.position.set(O + 2.02, 1.05, 0.95); glow.intensity = 3.2; cold.intensity = 1.9; } else { const l = lamp.position; key.position.set(-0.95, 1.72, 1.75); key.target.position.set(0.62, 1.15, -1.2); key.intensity = 22; key.color.set(0xffdcb8); glow.position.set(l.x + 0.05, l.y - 0.16, l.z + 0.06); glow.intensity = 8 * (1 + 0.05 * Math.sin(S.time * 9.1) + 0.04 * Math.sin(S.time * 14.3)); cold.intensity = 0.62; }
 }
 
 // ---------------------------------------------------------------- panel

@@ -39,7 +39,7 @@ const stump = (x, y, z, [cx, cz], [a, b, c], { lean = 0.28, turn = 0.3, side = 1
 export const PLANS = [
   // ================================================================ beside
   {
-    id: 'wall', door: { from: [-1.35, 1.95, 5.9], at: [1.45, 1.0, 0.0] }, name: 'Divides the room', lane: 'Beside it',
+    id: 'wall', door: { from: [1.45, 1.95, 3.7], at: [2.62, 0.95, -1.6] }, name: 'Divides the room', lane: 'Beside it',
     idea: 'It grows across the house like a wall, from one side to the other. The lane is what is left along the logs.',
     house: { bins: 'left', posts: true }, hole: { x: 2.62, z: -3.88 }, breaks: BREAK, high: 'open to the beams', wide: 1.05,
     states: [
@@ -55,7 +55,7 @@ export const PLANS = [
   },
   // ================================================================ through
   {
-    id: 'flood', door: { from: [-1.05, 2.45, 6.0], at: [-0.20, 0.55, 0.0] }, name: 'Floods the floor', lane: 'Through it',
+    id: 'flood', door: { from: [-1.02, 2.30, 4.15], at: [0.02, 0.50, -0.4] }, name: 'Floods the floor', lane: 'Through it',
     idea: 'It spreads flat and rises like water. The lane is a trench along the line where the salve was poured.',
     house: { bins: 'both', posts: true }, hole: { x: 1.02, z: -2.15 }, breaks: BREAK, high: 'open to the roof', wide: 1.05,
     states: [
@@ -77,7 +77,7 @@ export const PLANS = [
     states: [
       skinned((x, y, z) => cover(y, len2((x + 0.6) / 1.9, (z + 1.6) / 2.1) * 1.8 - 1.9 + 0.2 * sin(2.6 * x + z), 0.17, 0.06), 0.18, 0.01),
       skinned((x, y, z) => { const front = z - (2.35 + 0.3 * sin(1.2 * x)); return smax(y - 0.56 - 0.05 * sin(1.3 * x + z), front + 0.35 * y, 0.4); }, 0.28, 0.02),
-      skinned((x, y, z) => { const front = z - (2.75 + 0.22 * sin(1.3 * x + 1)); const b = smax(y - 1.24 - 0.07 * sin(1.1 * x + 0.8 * z) - 0.28 * ramp(1.5, 3.3, Math.abs(x + 0.2)), front + 0.16 * y, 0.45); return smax(b, Math.max(-9, 0.265 - Math.max(Math.abs(x - 0.30), Math.abs(z + 2.35))), 0.02); }, 0.34, 0.03),
+      skinned((x, y, z) => { const front = z - (2.75 + 0.22 * sin(1.3 * x + 1)); const b = smax(y - 1.24 - 0.06 * sin(1.1 * x + 0.8 * z) - 0.62 * ramp(-1.25, -2.5, x) + 0.16 * ramp(0.4, 2.2, x), front + 0.16 * y - 0.75 * ramp(-1.2, -2.0, x), 0.28); return smax(b, Math.max(-9, 0.265 - Math.max(Math.abs(x - 0.30), Math.abs(z + 2.35))), 0.02); }, 0.34, 0.03),
     ],
     marks: { 1: [[[-1.9, 0.5, 1.6], 0.75, 1], [[1.5, 0.5, 1.5], 0.7, -1]], 2: [[[-2.3, 1.2, 1.9], 0.7, 1], [[1.8, 1.2, 1.6], 0.7, -1]] },
     route: [[-1.45, 4.8], [-1.35, 4.2], [-1.2, 2.6], [-0.9, 1.3], [-0.45, 0.0], [-0.10, -0.9], [0.12, -1.45]], look: [0.30, 1.1, -2.35], end: 'barrel',
@@ -87,13 +87,13 @@ export const PLANS = [
   },
   // ================================================================ under
   {
-    id: 'roof', door: { from: [-1.25, 1.75, 6.0], at: [0.75, 0.95, 0.0] }, name: 'Hangs in the roof', lane: 'Under it',
+    id: 'roof', door: { from: [1.05, 1.80, 4.3], at: [0.95, 1.0, -2.0] }, name: 'Hangs in the roof', lane: 'Under it',
     idea: 'It climbs the back posts and spreads along the beams. Then it comes down. The lane is the floor that is left beneath it.',
     house: { bins: 'left', posts: true }, hole: { x: 0.66, z: -3.05 }, breaks: { x: -0.45, z: -2.95, rx: 0.80, rz: 0.75 }, high: '2 m high', wide: 1.25, cut: ['x', 0.92],
     states: [
       skinned((x, y, z) => { const leg = block(x, y, z, [-0.70, 1.5, -3.10], [0.98, 2.0, 0.30], { round: 0.10, tiltX: 0.16, turn: 0.15 }), along = block(x, y, z, [-1.05, 3.12, -3.0], [1.95, 0.34, 0.42], { round: 0.22 }), down = block(x, y, z, [-0.25, 3.2, -2.0], [0.42, 0.28, 1.3], { round: 0.2 }); return smin(smin(smin(leg, along, 0.4), down, 0.35), cover(y, len2(x + 0.5, z + 2.95) - 1.2, 0.12), 0.35); }, 0.5),
       skinned((x, y, z) => { const sag = 2.38 - 0.18 * sin(1.3 * x + 0.8 * z) - 0.5 * ramp(-1.6, -3.2, x), front = z - (-0.75 + 0.45 * sin(1.1 * x)); return smin(smax(sag - y, smax(front, x - 1.9 + 0.3 * sin(1.7 * z), 0.4), 0.5), block(x, y, z, [-0.75, 1.5, -3.15], [1.10, 2.0, 0.42], { round: 0.12, tiltX: 0.14, turn: 0.12 }), 0.6); }, 0.7),
-      withPlug(skinned((x, y, z) => { const front = z - (1.35 + 0.35 * sin(0.9 * x + 0.4)), sag = 2.02 + 0.10 * sin(1.3 * x + z) - 1.95 * ramp(-1.35, -2.55, x) - 2.7 * ramp(2.05, 2.95, x) - 1.6 * ramp(-3.6, -4.4, z) + 0.75 * ramp(0.9, -0.2, front + 0.9); let b = smax(sag - y, front, 0.6); b = smin(b, block(x, y, z, [-1.35, 1.5, -3.2], [1.50, 2.0, 0.95], { round: 0.12, tiltX: 0.10 }), 0.6); return smax(b, -lane(x, y, z, [[0.9, 2.2], [0.95, 0.2], [0.95, -2.2], [0.80, -3.1]], { high: 1.98, wide: 1.25, lean: -0.02, end: 1.8 }), 0.35); }), { x: -0.45, z: -2.95, rx: 0.80, rz: 0.75 }),
+      withPlug(skinned((x, y, z) => { const front = z - (1.35 + 0.35 * sin(0.9 * x + 0.4)), sag = 2.02 + 0.10 * sin(1.3 * x + z) - 1.95 * ramp(-1.62, -1.95, x) - 2.7 * ramp(2.32, 2.62, x) - 1.6 * ramp(-3.6, -4.4, z) + 0.75 * ramp(0.9, -0.2, front + 0.9); let b = smax(sag - y, front, 0.22); b = smin(b, block(x, y, z, [-1.35, 1.5, -3.2], [1.50, 2.0, 0.95], { round: 0.12, tiltX: 0.10 }), 0.6); return smax(b, -lane(x, y, z, [[0.9, 2.2], [0.95, 0.2], [0.95, -2.2], [0.80, -3.1]], { high: 1.98, wide: 1.25, lean: -0.02, end: 1.8 }), 0.35); }), { x: -0.45, z: -2.95, rx: 0.80, rz: 0.75 }),
     ],
     marks: { 1: [[[-1.2, 2.3, -0.9], 0.85, 1], [[0.9, 2.3, -1.0], 0.75, -1]], 2: [[[-0.8, 2.2, 1.2], 0.85, 1], [[2.3, 1.5, 1.1], 0.75, -1]] },
     route: [[-1.55, 4.7], [-1.1, 3.6], [0.4, 2.4], [0.9, 1.3], [0.95, 0.0], [0.95, -1.0], [0.95, -2.0]], look: [0.66, 0.35, -3.05], eye: 1.62,
@@ -103,7 +103,7 @@ export const PLANS = [
   },
   // ================================================================ along
   {
-    id: 'shove', door: { from: [-3.05, 2.05, 4.15], at: [1.30, 0.70, 2.75], front: true }, name: 'Shoves things ahead', lane: 'Along it',
+    id: 'shove', door: { from: [-3.15, 2.05, 3.62], at: [1.60, 0.62, 3.05], front: true, side: 1 }, name: 'Shoves things ahead', lane: 'Along it',
     idea: 'Whatever stands in its way, it pushes along. The same row of things, in the same order, is nearer on every visit. The lane is the strip in front of them.',
     house: { bins: 'none', posts: true }, hole: { x: 2.25, z: 2.35 }, breaks: BREAK, high: 'open to the beams', wide: 1.30, row: [-3.55, -1.55, 2.05],
     states: [
@@ -119,11 +119,11 @@ export const PLANS = [
   },
   // ================================================================ outside
   {
-    id: 'push', door: { from: [-1.35, 1.95, 5.9], at: [1.60, 0.95, -0.2] }, name: 'Pushes the house apart', lane: 'Outside it',
+    id: 'push', door: { from: [1.60, 1.95, 3.7], at: [2.80, 0.90, -1.6] }, name: 'Pushes the house apart', lane: 'Outside it',
     idea: 'It lifts from below, and the house gives way first. The lane is the crack between the floor and the wall it has pushed out.',
     house: { bins: 'left', posts: true }, hole: { x: 3.70, z: -2.15 }, breaks: BREAK, high: 'open, daylight between the logs', wide: 1.10,
     states: [
-      skinned((x, y, z) => cover(y + 0.10, len2((x + 0.5) / 1.4, (z + 2.4) / 1.1) * 1.25 - 1.05, 0.34, 0.1), 0.35, 0.02),
+      skinned((x, y, z) => cover(y + 0.10, len2((x + 0.5) / 1.4, (z + 2.4) / 1.1) * 1.25 - 1.05, 0.56, 0.1), 0.45, 0.03),
       skinned((x, y, z) => smin(block(x, y, z, [-1.5, 0.55, -2.9], [1.75, 0.95, 1.45], { round: 0.45, tiltX: 0.12 }), cover(y, len2((x + 1.2) / 2.0, (z + 2.6) / 1.5) * 1.6 - 1.75, 0.14), 0.4), 0.7),
       skinned((x, y, z) => { const side = x - (2.52 + 0.10 * sin(1.7 * z + 0.4)) + 0.16 * y, front = z - (0.35 + 0.45 * sin(1.1 * x + 0.8) + 0.20 * sin(2.6 * x)) + 0.42 * y + 0.12 * sin(2.4 * y + x); return smin(smax(side, front, 0.5), cover(y, Math.max(side - 0.25, front - 0.5), 0.12), 0.4); }),
     ],
@@ -141,7 +141,7 @@ export const PLANS = [
     states: [
       skinned((x, y, z) => { const b = block(x, y, z, [2.12, 0.85, -3.40], [1.16, 0.85, 0.90], { round: 0.35 }); return smin(b, block(x, y, z, [1.0, 1.32, -3.2], [0.42, 0.20, 0.42], { round: 0.18 }), 0.35); }, 0.4, 0.02),
       skinned((x, y, z) => { const a = Math.abs(x + 0.02), over = 1.72 + 0.18 * sin(1.7 * z + (x > 0 ? 0 : 1.9)); return smax(smax(y - over, 0.98 - a - 0.12 * ramp(1.35, 1.6, y), 0.25), z - (x > 0 ? 1.30 : 0.0) - 0.16 * ramp(1.35, 1.7, y), 0.25); }, 0.5, 0.03),
-      skinned((x, y, z) => { const a = Math.abs(x), side = 0.99 - 0.13 * ramp(1.42, 1.75, y) * ramp(2.34, 2.05, y) - a, over = (2.30 - 0.03 * sin(2 * z) - y) * 1.0, front = z - 1.40 - (0.50 + 0.15 * sin(1.5 * x + 1)) * ramp(1.42, 1.75, y); const b = smax(Math.min(side, over), front, 0.22); return smax(smax(b, Math.max(-9, 0.72 - len2(x - 1.35, len2(y - 0.2, z + 3.05))), 0.15), -Math.min(Math.max(Math.abs(x - 1.75) - 1.35, Math.abs(z + 3.00) - 1.58, 0.9 - y), Math.max(Math.abs(x) - 1.4, z + 2.7, 1.9 - y)), 0.08); }, 0.30, 0.02),
+      skinned((x, y, z) => { const a = Math.abs(x), side = 0.99 - 0.13 * ramp(1.42, 1.75, y) * ramp(2.34, 2.05, y) - a, over = (2.30 - 0.03 * sin(2 * z) - y) * 1.0, front = z - 1.40 - (0.50 + 0.15 * sin(1.5 * x + 1)) * ramp(1.42, 1.75, y); const b = smax(Math.min(side, over), front, 0.22); return smax(smax(b, Math.max(-9, 0.72 - len2(x - 1.35, len2(y - 0.2, z + 3.05))), 0.15), -Math.min(Math.max(Math.abs(x - 1.75) - 1.35, Math.abs(z + 3.00) - 1.58, 0.9 - y), Math.max(Math.abs(x) - 1.4, z + 2.7, 1.9 - y), Math.max(Math.abs(x - 0.70) - 0.37, z + 2.4)), 0.05); }, 0.30, 0.02),
     ],
     marks: { 1: [[[1.0, 1.5, 0.6], 0.8, 1], [[-1.0, 1.6, -0.8], 0.75, -1]], 2: [[[1.6, 1.6, 2.2], 0.85, 1], [[-1.8, 1.4, 2.2], 0.75, -1]] },
     route: [[-1.55, 4.7], [-1.2, 3.8], [-0.2, 2.9], [0, 1.8], [0, 0.2], [0, -1.4], [0.02, -2.5]], look: [1.5, 0.30, -3.05], endFrom: [-0.45, 0.86, -2.30], torch: [-0.1, 1.3, -2.4],
@@ -157,7 +157,7 @@ export const PLANS = [
     states: [
       skinned((x, y, z) => stump(x, y, z, [0.6, -2.3], [0.90, 0.66, 0.60], { lean: -0.26, turn: -0.30, side: -1 }), 0.45),
       skinned((x, y, z) => { const front = z - (-0.35 + 0.35 * sin(1.1 * x + 1)) + 0.14 * y, left = (-2.30 - 0.22 * ramp(1.0, 1.6, y)) - x, right = x - 2.55 - 0.2 * sin(2 * z); return smin(smax(smax(front, Math.max(left, right), 0.4), y - 2.25 - 0.2 * sin(1.4 * x), 0.5), cover(y, front - 0.4, 0.12), 0.35); }),
-      skinned((x, y, z) => { const front = z - (1.85 + 0.30 * sin(1.1 * x + 0.6)) + 0.14 * y, left = (-1.18 - 0.36 * ramp(1.40, 1.50, y) + 0.07 * sin(2.1 * z)) - x; return smin(smax(smax(front, left, 0.35), y - (2.02 + 1.05 * ramp(-1.45, 0.6, x)) - 0.10 * sin(2.2 * x + z), 0.10), cover(y, Math.max(front - 0.6, -1.0 - x), 0.13), 0.35); }),
+      skinned((x, y, z) => { const front = z - (1.85 + 0.30 * sin(1.1 * x + 0.6)) + 0.14 * y, left = (-1.90 + 0.05 * sin(2.1 * z)) - x, top = 1.56 + 0.70 * ramp(-0.98, -0.84, x + 0.10 * sin(1.3 * z)) + 0.78 * ramp(0.30, 0.46, x + 0.12 * sin(1.1 * z + 2)); return smin(smax(smax(front, left, 0.10), y - top - 0.05 * sin(2.2 * x + z), 0.07), cover(y, Math.max(front - 0.6, -1.0 - x), 0.13), 0.35); }),
     ],
     marks: { 1: [[[-0.6, 1.3, -0.5], 0.85, 1], [[1.2, 1.2, -0.6], 0.75, -1]], 2: [[[0.0, 1.6, 1.6], 0.85, 1], [[1.7, 1.3, 1.6], 0.75, -1]] },
     route: [[-1.55, 4.7], [-1.75, 3.7], [-2.55, 2.6], [-2.82, 1.4], [-2.82, -0.4], [-2.82, -1.8], [-2.84, -2.95]], look: [-2.85, 0.4, -3.92],
@@ -167,7 +167,7 @@ export const PLANS = [
   },
   // ================================================================ under the fallen loft
   {
-    id: 'loft', door: { from: [-1.25, 1.90, 5.9], at: [-1.95, 0.95, 0.0], side: 1 }, name: 'Brings down the loft', lane: 'Under the boards',
+    id: 'loft', door: { from: [-1.75, 1.70, 5.0], at: [-2.62, 0.95, -0.2], side: 1 }, name: 'Brings down the loft', lane: 'Under the boards',
     idea: 'It climbs up behind the hay loft and lies down on it. In the night one side of the loft gives way. The lane is what is left under the slope.',
     house: { bins: 'none', posts: false }, hole: { x: -2.72, z: -3.05 }, breaks: { x: 1.1, z: -2.3, rx: 1.0, rz: 0.9 }, high: '1.9 to 2.7 m, under sloping boards', wide: 1.25, loft: true, cut: ['z', 0.55], fromLeft: true,
     states: [

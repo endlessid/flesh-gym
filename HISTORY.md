@@ -264,7 +264,7 @@ All three weak spots follow one rule: a blow gives at once, and a moment later t
 
 ## 09 · Six questions, one page each
 
-**How it was run.** Four agents looked for ideas apart from each other, each from one side: how farm buildings work, what flesh and fungus do, what is cheap to stage in a level, how a scene like this is told. The orchestrator picked the fifty that differ most, built the shared parts and four of the pages. Two builders made one page each. A production reviewer priced everything from the files. A second pair of eyes looked at unlabelled pictures three times, and after each look the pages were changed. No web page could be opened during the round, so everything that would need looking up is listed in `09-shared/notes/facts.md`.
+**How it was run.** Four agents looked for ideas apart from each other, each from one side: how farm buildings work, what flesh and fungus do, what is cheap to stage in a level, how a scene like this is told. The orchestrator picked the fifty that differ most, built the shared parts and four of the pages. Two builders made one page each. A production reviewer priced everything from the files. A second pair of eyes looked at unlabelled pictures six times, and after each look the pages were changed. No web page could be opened during the round, so everything that would need looking up is listed in `09-shared/notes/facts.md`.
 
 **Built.** One page for each question of the story, and an overview on which every option can be marked "keep" or "drop" and the choice copied as text. The overview also has four examples of how parts from all six pages make one whole, and says which picks do not go together.
 
@@ -274,11 +274,11 @@ All three weak spots follow one rule: a blow gives at once, and a moment later t
 | 09B The salve | What does it do when they smear something on it, without moving? | It weeps, turns pale, goes clear, foams it off, drinks it, the coat of clay cracks, it goes mouldy, shines in the dark, falls asleep |
 | 09C How he got down | What does she find, and can he come back that way? | It let him in and shut (the original story). A hen ladder, the root chute, casks without ends, over the top under the beams, his hiding place in a bin, the slot along the wall |
 | 09D Between them | What keeps them apart that no blast and no kick would open? | Across a stone trough, past a millstone, under a fallen pillar, across a pit, under her feet, over her head, behind a door he has barred himself, only his shadow |
-| 09E While he strikes | What gives it away in twenty blows, without a change of shape? | The answer from inside comes sooner, the drip stops, the air turns, the dark gathers, the chips curl, it pushes out the iron, the cat leaves, the hatchet rings, he gives ground, it goes still. Each also upstairs, where she meets it first |
+| 09E While he strikes | What gives it away in twenty blows, without a change of shape? | The answer from inside comes sooner, the drip stops, the air turns, the dark creeps on, the chips curl, it pushes out the iron, the cat leaves, the hatchet rings, he gives ground, it goes still. Each also upstairs, where she meets it first |
 | 09F Too late | What happens when it fails, and what is left? | It snaps shut, it closes between two swings of a lantern, it lets go of the grain it held up, he fells it, it happens behind her back, she shuts the door on him. All with the run after it, on a timeline that shows who has control |
 
 **Found: what it costs.** (`09-shared/notes/production-review.md`)
-- Cheapest as a whole: *drags the bins along*, *goes mouldy*, *his hiding place*, *under her feet*, three signs (*it answers sooner*, *it pushes out the iron*, *it goes still*), and *it lets go*, with the log it was holding up instead of the grain. One large one-off, the stump.
+- Cheapest as a whole: *drags the bins along*, *goes mouldy*, *his hiding place*, *under her feet*, three signs (*it answers sooner*, *it pushes out the iron*, *it goes still*), and *it lets go*, with the slab it was holding aside instead of the grain. One large one-off, the stump.
 - The two big costs are on none of the pages: ten minutes of talk with a boy in close-up, and her squeeze past the edge of the growth, if that stays.
 - All nine salves hide the same medium cost: two people smearing a wall with the strokes appearing under their hands. First thing to cut.
 - Nobody sees the night, so his way down costs no animation. His way back does.
@@ -287,18 +287,21 @@ All three weak spots follow one rule: a blow gives at once, and a moment later t
 - If the player keeps control during the run, standing still needs an ending of its own.
 - Whether he can get out decides which way down goes with which place in the cellar. The two tables are in the review, and the overview uses them.
 
-**Found: shapes.** Looked at three times without labels, body parts scored 0 to 5.
+**Found: shapes.** Looked at six times without labels, body parts scored 0 to 5.
 - Any dark or red hole in the growth is read as a wound or worse, even a hewn notch with flat faces (4). Where he strikes there are now only short, straight, healed marks.
 - Two matching banks of growth on either side of a path (3). One is now twice as high as the other.
 - The end of a lane with a round plan reads as the inside of a body (2 to 4). With corners it does not.
 - Growth that ends in a free, curved edge reads as a tongue (3). Ending at a post or a pier it does not.
-- A cask seen from above, a lit round hole in flesh (3). From the side it is a cask.
+- A cask seen from above, a lit round hole in flesh with a collar round it (4). With a square of boards round its rim it is a well.
 - First sight as a dome: a breast (3). Two leaning, flat-topped blocks: nothing.
-- What was left at 2 or more after the third look was changed once more, but not looked at blind again.
+- Two mounds with a plank walk between them (3), a hollow with a round arch (3), a slanting gap with soft ends (3). One bank is higher now, the arch has corners, the gap ends at stones.
+- A hollow of growth behind the boy, with a paler rim (4), and a gap in the floor with a soft lump in it (4). He stands before plain bricks now, and the gap has stone on both sides and ends at the step.
+- A ceiling with deep wet folds reads as the roof of a mouth (3). The skin lies flatter overhead now.
+- In the sixth look nothing in the growth was at 3 or more. What was, was a candle: a pale shaft with a rounded flame. It is an oil lamp now.
 
-**Found: believing it.** In every look, whatever was made of timber was the first thing people wanted to kick, burn or lever, however thick it was: a log across an opening, a wedge under a millstone, planks on a fallen beam, spokes. Stone was believed at once, and iron. So the trough now has a shelf of stone, the beam is a fallen pillar, the ledge has a kerb of stone, the door is clad with iron. A hatch in a door and spokes in a window read as a cell (3 to 4). An air gap over the door does not.
+**Found: believing it.** In every look, whatever was made of timber was the first thing people wanted to kick, burn or lever, however thick it was: a log across an opening, a wedge under a millstone, planks on a fallen beam, spokes. Stone was believed at once, and iron. So a second block stands on the trough, the beam is a fallen pillar, a pier of brick carries the ledge, and the lid she walks on is two slabs. A hatch in a door, spokes in a window, a door with iron straps, and any level bar with somebody behind it read as a cell (3 to 4). The door is four squared timbers now, with an air gap over it, and it is still the one place where people expect a push to work. In the window lies a stone that has come down aslant.
 
-**Found: understanding it.** A path was only seen from the door when the camera looked at its mouth. Footprints do most of the work in showing that a child went down, and they have to look like feet. Of the ways down, the hiding place and the hen ladder were understood best, *over the top* worst. Of the signs, the cat and the curling chips were noticed first. The growth turning pale was read as "he is winning", the opposite of what is meant.
+**Found: understanding it.** A path was only seen from the door when the camera looked at its mouth. Footprints do most of the work in showing that a child went down, and they have to look like feet. Of the ways down, the hiding place and the hen ladder were understood best, *over the top* worst. Of the signs, the cat and the curling chips were noticed first. The growth turning pale was read as "he is winning", three times, the opposite of what is meant. So it no longer does: a dark, wet stain creeps from the wound toward his way out instead. In still pictures the first and the last blow looked alike, so the signs are bigger now: strips of linen on the spikes, a run of drops that dries up, and the boy is seen from the side in front of plain bricks.
 
 **Found: light.** Lantern light has almost no blue in it. A blue or violet stain goes black on red flesh and reads as burnt. Pale, golden, glossy and see-through carry.
 

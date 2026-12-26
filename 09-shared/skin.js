@@ -181,8 +181,8 @@ const GLSL_SURFACE = /* glsl */`
   bump *= (1. - .86 * film) * (1. - .35 * away); rough = mix(rough, max(rough, .26), away); bump -= gH * .5 * vDry;
 
   // ---- the salve. amt: 1 under a stroke .. 0 a hand's width away; age: seconds since it went on here; uMorn: the next morning
-  // 11: its colour leaves one part of it and gathers in another (vSalve 1: there), as far as uMorn says
-  if (uSalve == 11) { float w = smoothstep(.18, .80, vSalve + (mott - .5) * .55 + (hideT.b - .5) * .22), k = uMorn; col = mix(col, mix(vec3(.225, .150, .112), vec3(.360, .262, .195), hideT.b) * mix(1., .35, pit), k * (1. - w) * .62 * (1. - rim)); col = mix(col, vec3(.017, .0026, .0026) * (.7 + .8 * hideT.b), k * w * .95); rough = mix(rough, .58, k * w * .8); }
+  // 11: a dark, soaked stain creeps over it from one place. vSalve: how far away that is, 0 .. 1; uMorn: how far the stain has come
+  if (uSalve == 11) { float w = smoothstep(uMorn + .055, uMorn - .055, vSalve + (mott - .5) * .24 + (hideT.b - .5) * .07); col = mix(col, vec3(.0235, .0036, .0046) * (.65 + .9 * hideT.b), w * .93); rough = mix(rough, .30, w * .75); }
   if (uSalve > 0 && uSalve < 11) {
     float amt = vSalve, age = uAge, ridge = .5, over = 0.; vec3 rG = vec3(0.); vec2 wuv = sW.y > max(sW.x, sW.z) ? vPw.xz : vec2(hx, vPw.y);
     if (uPaint > .5) {

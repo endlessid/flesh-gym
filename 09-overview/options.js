@@ -45,11 +45,11 @@ export const QUESTIONS = [
   {
     key: 'd', title: 'D · What stands between them', ask: 'More growth than building, and held by something that no push will break.', page: '09d-between', param: 'place', more: '', frames: ['As she comes in', 'Where they talk', 'Shut'], still: 1,
     items: [
-      { id: 'hatch', name: 'Across a trough', line: 'Two gaps, over and under a shelf of stone, like a counter.', cost: 'Small' },
+      { id: 'hatch', name: 'Across a trough', line: 'One low gap over a block of stone, like a counter.', cost: 'Small' },
       { id: 'stone', name: 'Past a millstone', line: 'Somebody rolled it in front of the doorway. One corner is still open.', cost: 'Small to medium' },
       { id: 'slant', name: 'Under a fallen pillar', line: 'A slanting band of air between a pillar of stone and a rock.', cost: 'Medium' },
       { id: 'gulf', name: 'Across a pit', line: 'No wall at all. He is on a pier, and the floor is gone.', cost: 'Medium to large' },
-      { id: 'pit', name: 'Under her feet', line: 'She walks on the logs, and he is under them. Their hands cannot quite meet.', cost: 'Smallest' },
+      { id: 'pit', name: 'Under her feet', line: 'She walks on two slabs of stone, and he is under them. Their hands cannot quite meet.', cost: 'Smallest' },
       { id: 'above', name: 'Over her head', line: 'He is on a ledge, twice as high as she is.', cost: 'Medium' },
       { id: 'bar', name: 'Behind a barred door', line: 'He has locked himself in and looks out over the door. Only he can open it.', cost: 'Small' },
       { id: 'shadow', name: 'Only his shadow', line: 'It has grown the window shut like a skin, and his shadow falls on it.', cost: 'Small' },
@@ -59,11 +59,11 @@ export const QUESTIONS = [
     key: 'e', title: 'E · What gives it away while he strikes', ask: 'Twenty blows, and nothing changes its shape. Two or three of these together are enough.', page: '09e-signs', param: 'sign', more: '', frames: ['First blows', 'Half way', 'Last blows'], still: 3,
     items: [
       { id: 'answer', name: 'It answers sooner', line: 'A thud from deep inside: four seconds after the blow, two, none.', cost: 'Smallest' },
-      { id: 'drip', name: 'The drip stops', line: 'The pail rings more and more seldom, and then no more.', cost: 'Smallest' },
+      { id: 'drip', name: 'The drip stops', line: 'Water runs into the pail, then it drips, then it stops.', cost: 'Smallest' },
       { id: 'air', name: 'The air turns', line: 'Chaff drifts away from it, hangs still, and drifts in.', cost: 'Small' },
-      { id: 'dark', name: 'The dark gathers', line: 'It turns pale, except where it is going to strike.', cost: 'Small' },
+      { id: 'dark', name: 'The dark creeps on', line: 'With every blow a dark, wet stain comes nearer to his way out.', cost: 'Small' },
       { id: 'chips', name: 'The chips curl', line: 'What he cuts off rolls up like a dead leaf.', cost: 'Smallest' },
-      { id: 'spikes', name: 'It pushes out the iron', line: 'Old spikes come out one by one and ring on the floor.', cost: 'Small' },
+      { id: 'spikes', name: 'It pushes out the iron', line: 'Iron spikes with strips of linen come out one by one and ring on the floor.', cost: 'Small' },
       { id: 'cat', name: 'The cat leaves', line: 'It sleeps, it sits up, it is gone.', cost: 'Medium' },
       { id: 'rings', name: 'The hatchet rings', line: 'A slap, a thud, a knock as on a hoof.', cost: 'Medium' },
       { id: 'ground', name: 'He gives ground', line: 'Only the boy moves. One would swear that it came closer.', cost: 'Small' },
@@ -85,7 +85,7 @@ export const QUESTIONS = [
 
 // Four ways to put the parts together, each with one thread running through all six. They are examples, not a recommendation.
 export const STORIES = [
-  { id: 'hold', name: 'What it was holding up', line: 'It drags the bins away, and where the last one stood is the way he has always used. It leads under the floor she walks on. The log that the growth was holding up is what shuts him in.', risk: 'The cheapest as a whole: one large one-off, and a log falls instead of the grain.', picks: { a: ['drag'], b: ['moulds'], c: ['hide'], d: ['pit'], e: ['answer', 'spikes', 'still'], f: ['lets-go'] } },
+  { id: 'hold', name: 'What it was holding up', line: 'It drags the bins away, and where the last one stood is the way he has always used. It leads under the floor she walks on. The slab of stone that the growth was holding aside is what shuts him in.', risk: 'The cheapest as a whole: one large one-off, and a slab slides home instead of the grain.', picks: { a: ['drag'], b: ['moulds'], c: ['hide'], d: ['pit'], e: ['answer', 'spikes', 'still'], f: ['lets-go'] } },
   { id: 'cracks', name: 'The cracks', line: 'In the coat of clay, along the log wall, in the vault: three times the same sign, each time bigger. She knows what the third one means.', risk: 'The dearest. The house has to be built in three states.', picks: { a: ['push'], b: ['cracks'], c: ['slot'], d: ['slant'], e: ['spikes', 'rings'], f: ['fells'] } },
   { id: 'breath', name: 'The breath', line: 'She has seen it stop breathing twice: before it struck, and under the salve, when it slept and let him in. While he strikes, it stops again.', risk: 'The most uncanny, and the closest to the original story. Stillness has to be taught, or nobody notices it.', picks: { a: ['roof'], b: ['sleeps'], c: ['let'], d: ['stone'], e: ['answer', 'air', 'still'], f: ['snap'] } },
   { id: 'doors', name: 'The doors', line: 'She walks over old doors that it has lifted. He has barred himself in behind one. And in the end she has to bar the last one on him.', risk: 'The one with the least growth in the cellar, and the hardest ending for her.', picks: { a: ['lift'], b: ['pales'], c: ['cask'], d: ['bar'], e: ['answer', 'ground'], f: ['door'] } },

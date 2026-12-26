@@ -4,14 +4,14 @@ import { THREE, M, CELLAR, createSite } from './build.js';
 import { foot, lane, smeared, smin, smax, ramp, sin, len2 } from './growth.js';
 import { ash } from './paint.js';
 import { liner, shoes, shine, daylight } from './things.js';
-import { notchedLog } from '../09-shared/house.js';
+import { notchedLog, bag, woods } from '../09-shared/house.js';
 import { crate } from '../09-shared/props.js';
 import { OPENING } from './sizes.js';
 import { sequence, go, waits, climbs, steps, strikes, near, bends, smooth, lerp, mix3, RIGHT, LEFT } from './poses.js';
 
 const INSIDE = OPENING.cask.round, R = INSIDE / 2 + 0.013, X = 0.66, LOW = -0.66, JOIN = 0.34, TOP = 1.20, TILT = 0.13;   // INSIDE: from stave to stave at its ends. LOW, JOIN, TOP: where the two casks begin and end
 const axis = y => y > JOIN ? X - (y - JOIN) * Math.tan(TILT) : X, OUTER = R * 1.13 + 0.03;                  // the middle of the casks at any height
-const HOLE = { x0: X - 0.27, x1: X + 0.27, z0: -0.27, z1: 0.27 }, BOX = { x: 0.06, z: 0.02, w: 0.46, h: 0.40, d: 0.42 }, FRONT = 0.02, DEEP = 1.02;
+const HOLE = { x0: X - 0.27, x1: X + 0.27, z0: -0.27, z1: 0.27 }, BOX = { x: 0.06, z: 0.02, w: 0.46, h: 0.40, d: 0.42 }, FRONT = 0.02, DEEP = 1.02, BRIM = 0.775;
 const LOG = { foot: [1.10, CELLAR, 0], top: [X - 0.15, LOW + 0.06, 0] }, LEAN = (LOG.foot[0] - LOG.top[0]) / (LOG.top[1] - LOG.foot[1]);
 const inCask = (x, y, z) => Math.max(len2(x - axis(y), z) - OUTER, LOW - y, y - TOP - 0.05);
 const BREAKS = [{ x0: HOLE.x0 - 0.01, x1: HOLE.x1 + 0.01, z0: HOLE.z0 - 0.01, z1: HOLE.z1 + 0.01 }, { x0: 1.78, x1: 9, z0: -9, z1: 9 }];
@@ -24,10 +24,13 @@ const GROWTH = {
     salve: (x, y, z) => y < 0 ? 0 : 0.8 * smeared(y, 0.35, 1.7) * ramp(1.2, 0.6, x) * ramp(-0.5, 0.1, sin(1.9 * x + 2.3 * z + y)) },
 };
 
+// a square of boards round the rim, like the top of a well, so that nothing creeps over it. Narrower on the side he climbs in from
+function brim(half) { const b = bag(woods().old, 77), y0 = BRIM, y1 = BRIM + 0.028, w = 0.205, z1 = half ? 0 : 0.43, o = { rough: 0.004, face: [0, 1, 0] }; const lay = (x0, x1, za, zb, along) => along ? b.beam([(x0 + x1) / 2, (y0 + y1) / 2, za], [(x0 + x1) / 2, (y0 + y1) / 2, zb], x1 - x0, y1 - y0, o) : b.beam([x0, (y0 + y1) / 2, (za + zb) / 2], [x1, (y0 + y1) / 2, (za + zb) / 2], zb - za, y1 - y0, o); lay(-0.36, -w, -0.43, z1, true); lay(w, 0.44, -0.40, z1, true); lay(-w + 0.004, w - 0.004, -0.42, -w, false); if (!half) lay(-w + 0.004, w - 0.004, w, 0.41, false); return b.mesh(); }
+
 function build() {
   const s = createSite({ seed: 13 }); const when = (m, ...o) => s.put(m, ...o);
   s.floor({ holes: [HOLE], bay: [HOLE.x0 - 0.02, HOLE.x1 + 0.02], torn: 1.80, joists: [-2.35, -1.50, -0.65, 0.24, 1.08, 1.70] }).cellar({}).logs({ axis: 'z', at: 2.5, from: -2, to: 2 }).logs({ axis: 'x', at: -2, from: -2.5, to: 2.5 }).ties([-1.75, 0.55]);
-  for (const [where, half] of [['whole', false], ['half', true]]) { const a = liner({ r: R, tall: JOIN - LOW, hoops: 3, seed: 5, half, uneven: 0.006 }); a.position.set(X, LOW, 0); const b = liner({ r: R, tall: TOP - JOIN - 0.02, hoops: 3, seed: 8, half, uneven: 0.045 }); b.position.set(X, JOIN + 0.015, 0); b.rotation.z = TILT; s.add(where, a, b); }
+  for (const [where, half] of [['whole', false], ['half', true]]) { const a = liner({ r: R, tall: JOIN - LOW, hoops: 3, seed: 5, half, uneven: 0.006 }); a.position.set(X, LOW, 0); const b = liner({ r: R, tall: TOP - JOIN - 0.02, hoops: 3, seed: 8, half, uneven: 0.045 }); b.position.set(X, JOIN + 0.015, 0); b.rotation.z = TILT; b.add(brim(half)); s.add(where, a, b); }
   s.add('both', notchedLog(LOG.foot, LOG.top, { thick: 0.20, step: 0.26 }));
   // the box he climbed up by, and his shoes on it: he went down barefoot
   const box = crate({ w: BOX.d, h: BOX.h, d: BOX.w, seed: 31 }); box.rotation.y = Math.PI / 2; box.position.set(BOX.x, 0, BOX.z); const lid = new THREE.Group(); s.add('both', box); for (let i = 0; i < 3; i++) s.beam('old', [BOX.x - BOX.w / 2 + (i + 0.5) * BOX.w / 3, BOX.h + 0.012, BOX.z - BOX.d / 2 - 0.01], [BOX.x - BOX.w / 2 + (i + 0.5) * BOX.w / 3, BOX.h + 0.012, BOX.z + BOX.d / 2 + 0.01], BOX.w / 3 - 0.006, 0.024, { face: [0, 1, 0] });
@@ -71,11 +74,11 @@ export default {
   sizes: { lines: [[[rim - INSIDE / 2, TOP + 0.04, 0], [rim + INSIDE / 2, TOP + 0.04, 0], `${INSIDE.toFixed(2)} m`], [[0.0, 0, 0.50], [0.0, DEEP, 0.50], `${DEEP.toFixed(2)} m deep`]], hole: { ...OPENING.cask, name: 'Cask', from: 'from above' } },
   status: ['He can come back, as long as the staves hold.', 'good'],
   idea: 'He has seen the growth close every gap. So he gave his gap a lining: a cask without ends, set through it like the wall of a well.',
-  sees: 'The rim of a slim cask standing chest-deep in the growth, light coming up out of it. In front of it a box to climb on, and on the box a pair of small shoes, side by side.',
-  was: 'Two old herring casks, both ends knocked out. Everything has gone wrong around them, and they still do what a cask does.',
+  sees: 'The rim of a slim cask standing chest-deep in the growth, a square of boards round it as on a well, light coming up out of it. In front of it a box to climb on, and on the box a pair of small shoes, side by side.',
+  was: 'Two old herring casks, both ends knocked out, and a square of boards round the rim so that nothing creeps over it. Everything has gone wrong around them, and they still do what a cask does.',
   follow: 'It is 0.36 m across inside, and round: no corner to turn a shoulder into.',
   back: 'Yes, back and knees against the staves, as boys go up a chimney. The staves creak, so it will not stay open for ever.',
   good: 'It shows a clever boy, and it teaches a rule the cellar can use: hard things keep the growth out. The hoops give his way back a clock of its own.',
   bad: 'She will want to know why he needed no help to set up two casks. Raised above the growth and round, it is the opening that needs the most care to stay a cask and nothing else.',
-  cost: 'Medium: two casks, a log and a growth piece shaped round them, and he has to climb out of a tube. If the staves are to break on screen, it becomes a destruction scene of its own.',
+  cost: 'Medium: two casks, a square of boards, a log and a growth piece shaped round them, and he has to climb out of a tube. If the staves are to break on screen, it becomes a destruction scene of its own.',
 };

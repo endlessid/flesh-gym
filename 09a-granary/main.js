@@ -41,7 +41,7 @@ function houseOf(P) {
   { const [x, z] = P.fork || at(1.35, 2.15); sticks.beam([x, 0.25, z], [x + 0.30, 1.62, z + 0.75], 0.034, 0.034); for (const s of [-1, 0, 1]) sticks.beam([x + s * 0.07, 0.25, z], [x + s * 0.09 - 0.05, -0.02 + 0.05, z - 0.16], 0.016, 0.016); } if (P.id !== 'lining' && P.id !== 'shove' && P.id !== 'lift') only([0, 1, 2], sticks.mesh());
   if (P.id === 'push') {
     // boards it has lifted, before it broke through
-    const up = bag(woods().plank, 73); for (let i = 0; i < 9; i++) { const x = b.x - b.rx + 0.14 + i * 0.28, k = Math.sin((i + 0.5) / 9 * Math.PI); up.beam([x, 0.0, b.z + b.rz + 0.55], [x + 0.03 * Math.sin(i * 3), 0.10 + 0.34 * k, b.z + 0.08 + 0.1 * Math.sin(i * 5)], 0.265, 0.05, { face: [0, 1, 0] }); up.beam([x, 0.0, b.z - b.rz - 0.5], [x, 0.08 + 0.30 * k, b.z - 0.12 + 0.1 * Math.sin(i * 7)], 0.265, 0.05, { face: [0, 1, 0] }); } only([0], up.mesh());
+    const up = bag(woods().plank, 73); for (let i = 0; i < 9; i++) { const x = b.x - b.rx + 0.14 + i * 0.28, k = Math.sin((i + 0.5) / 9 * Math.PI); if (i !== 5) up.beam([x, 0.0, b.z + b.rz + 0.60], [x + 0.03 * Math.sin(i * 3), 0.08 + 0.24 * k, b.z + 0.62 + 0.16 * Math.sin(i * 5)], 0.265, 0.05, { face: [0, 1, 0] }); up.beam([x, 0.0, b.z - b.rz - 0.5], [x, 0.08 + 0.30 * k, b.z - 0.12 + 0.1 * Math.sin(i * 7)], 0.265, 0.05, { face: [0, 1, 0] }); } only([0], up.mesh());
     const flung = bag(woods().plank, 74); for (let i = 0; i < 6; i++) { const a = 0.4 + i * 0.5; flung.beam([b.x + Math.cos(a) * 2.0, 0.05, b.z + Math.sin(a) * 1.7], [b.x + Math.cos(a) * 1.35, 0.55 + 0.2 * Math.sin(i * 3), b.z + Math.sin(a) * 1.05], 0.26, 0.05, { face: [0, 1, 0] }); } only([1, 2], flung.mesh());
   }
   h.move = null;
@@ -120,15 +120,15 @@ function apply() {
 // in one of the plans the house itself gives way
 function moveHouse(P, h) { const out = (h.move?.(S.visit), P.id === 'push') ? [[0, 0, 0], [0.045, 0.02, 0.01], [0.06, 0.16, 0.34]][S.visit] : [0, 0, 0], { right, back, bins } = h.part; if (back) { back.rotation.x = -out[0]; back.position.z = -out[0] * 1.2; } if (right) { right.rotation.z = -out[1]; right.position.x = out[2] + out[1] * 0.2; right.position.y = out[1] * HOUSE.x1 * 0.98; } if (bins && P.id === 'push') { bins.position.set(S.visit ? 0.10 : 0, 0, S.visit ? -0.12 : 0); bins.rotation.y = S.visit ? 0.05 : 0; } }
 function person() {
-  const P = S.plan, view = st.look.name; her.group.visible = true; torch.intensity = 0; below.position.set(P.hole.x + 0.25, -2.55, P.hole.z + 0.2); below.intensity = S.visit === 2 ? 9 : 0;
+  const P = S.plan, view = st.look.name; her.group.visible = true; torch.intensity = 0; below.position.set(P.hole.x + 0.25, -2.55, P.hole.z + 0.2); below.intensity = S.visit === 2 ? 9 : 0; if (P.lift && S.visit === 2) { below.position.set(P.hole.x, 0.62, P.hole.z); below.intensity = 2.6; }
   if (S.visit === 2 && (view === 'walk' || view === 'end' || view === 'cut' || view === 'above')) {
     const r = routeOf(P), L = st.length(r), s = view === 'walk' ? S.s : L * 0.985, p = st.spot(r, Math.min(s, L)), q = st.spot(r, Math.min(L, s) + 0.12), yaw = Math.atan2(q.x - p.x, q.z - p.z), at = [p.x, p.y, p.z], done = smooth(L - 0.55, L - 0.02, s), face = Math.atan2(P.look[0] - p.x, P.look[2] - p.z), low = P.id === 'roof' ? 0.12 : P.lift ? 0.25 * smooth(3.0, 1.0, p.z) : 0, w = walk(her.H, at, yaw, s / 0.62, { low }), k = kneel(her.H, at, face, { hands: [null, [lerp(p.x, P.look[0], 0.55), p.y + 0.42, lerp(p.z, P.look[2], 0.55)]] });
     her.pose(done > 0 ? blend(w, k, done) : w); torch.position.set(p.x + 0.1, p.y + 1.55, p.z + 0.15); torch.intensity = view === 'above' ? 0 : 3.2; her.group.visible = view !== 'end';
     if (view === 'end') torch.position.set(...(P.torch || [P.look[0] + (P.hole.x > 3 ? -0.4 : 0.2), 1.4 + ground(P), P.look[2] + 0.7]));
   } else { const last = S.visit === 2 && !S.plain, { from, at: to, side = -1 } = last ? P.door : { from: [-1.40, 1.95, 6.0], at: [-0.15, 1.02, -1.2] };
     // she stands to one side of the picture, in front of the camera, and looks where it looks
-    const a = Math.atan2(to[0] - from[0], to[2] - from[2]) - side * 0.29, at = [from[0] + 2.45 * Math.sin(a), 0, from[2] + 2.45 * Math.cos(a)]; her.pose(stand(her.H, at, Math.atan2(to[0] - at[0], to[2] - at[2]), { breathe: 0 }));
-    if (last) { const r = P.route, i = Math.max(0, r.length - 4); torch.position.set(lerp(r[i][0], r[i + 1][0], 0.5), 1.9 + ground(P), lerp(r[i][1], r[i + 1][1], 0.5)); torch.intensity = P.row ? 9 : 2.4; if (P.row) torch.position.set(0.4, 2.35, 3.5); } }
+    const a = Math.atan2(to[0] - from[0], to[2] - from[2]) - side * (last && P.row ? 0.26 : 0.37), at = [from[0] + 2.45 * Math.sin(a), 0, from[2] + 2.45 * Math.cos(a)]; if (last && P.lift) at[1] = ground(P) * smooth(4.2, 2.45, at[2]); her.pose(stand(her.H, at, Math.atan2(to[0] - at[0], to[2] - at[2]), { breathe: 0 }));
+    if (last) { const r = P.route, i = Math.max(0, r.length - 4); torch.position.set(lerp(r[i][0], r[i + 1][0], 0.5), 1.9 + ground(P), lerp(r[i][1], r[i + 1][1], 0.5)); torch.intensity = P.row ? 13 : P.id === 'roof' ? 5 : 2.4; if (P.row) torch.position.set(1.0, 2.25, 3.62); if (P.id === 'roof') torch.position.y = 1.05; } }
 }
 function sizes() {
   const P = S.plan, words = [], list = [], v = st.look.name, r = P.route, m = x => `${x.toFixed(2)} m`;
