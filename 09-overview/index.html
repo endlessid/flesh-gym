@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Flesh · 09 Overview: what to keep</title>
+<meta name="claude:search" content="Overview of round 09 of The Flesh: every option of the six pages as one picture with a name, one line and a price. Mark what to keep and what to drop, and copy the result as text. Granary plans, answers to the salve, ways down for the boy, what stands between them, signs while he strikes, endings. Works by touch.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  :root { --bg: #0b0908; --panel: #171311; --line: #3a312b; --ink: #eadfce; --dim: #a8998a; --on: #d98a4c; --keep: #8fbf87; --drop: #8a5a50; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.42 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; padding-bottom: 96px; }
+  main { max-width: 1180px; margin: 0 auto; padding: max(18px, env(safe-area-inset-top)) 14px 24px; }
+  h1 { font-size: 22px; margin: 0 0 6px; } h2 { font-size: 18px; margin: 34px 0 2px; } p { margin: 0; } .lead, .ask { color: var(--dim); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 210px), 1fr)); gap: 10px; margin-top: 12px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  .reel { position: relative; display: block; aspect-ratio: 8 / 5; background: #1a1210; overflow: hidden; }
+  .reel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; } .reel img.on { opacity: 1; }
+  .reel .when { position: absolute; margin: 0; left: 6px; bottom: 6px; background: rgba(11, 9, 8, .78); color: var(--ink); font-size: 11px; line-height: 1; padding: 5px 7px; border-radius: 6px; }
+  .card .t { padding: 9px 10px 4px; flex: 1; } .card b { display: block; line-height: 1.2; } .card span { display: block; color: var(--dim); font-size: 13px; line-height: 1.35; margin-top: 4px; }
+  .card .cost { color: #d8b98a; font-size: 12.5px; }
+  .card[data-v="keep"] { border-color: var(--keep); box-shadow: 0 0 0 1px var(--keep); } .card[data-v="drop"] { border-color: var(--drop); } .card[data-v="drop"] .reel, .card[data-v="drop"] .t { opacity: .38; }
+  #stories { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 12px; margin-top: 12px; }
+  .story { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; } h3 { margin: 0 0 4px; font-size: 16.5px; } .story .ask { font-size: 13.5px; margin-top: 4px; }
+  .six { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 10px 0; } .six a { color: var(--dim); text-decoration: none; font-size: 12px; line-height: 1.25; } .six img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 7px; margin-bottom: 4px; background: #1a1210; }
+  .tools { margin-top: 10px; }
+  .story > button, .tools button { font: inherit; font-size: 13.5px; min-height: 40px; padding: 0 14px; color: var(--ink); background: #241d19; border: 1px solid var(--line); border-radius: 9px; cursor: pointer; touch-action: manipulation; }
+  .do { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; padding: 8px; } .do button, .do a { font: inherit; font-size: 13.5px; line-height: 1.1; min-height: 40px; display: grid; place-items: center; text-align: center; color: var(--ink); background: #241d19; border: 1px solid var(--line); border-radius: 9px; padding: 4px; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  .do button[aria-pressed="true"].k { background: var(--keep); border-color: var(--keep); color: #10160f; font-weight: 650; } .do button[aria-pressed="true"].d { background: var(--drop); border-color: var(--drop); font-weight: 650; }
+  button:focus-visible, a:focus-visible, textarea:focus-visible { outline: 2px solid var(--on); outline-offset: 2px; }
+  #bar { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(23, 19, 17, .96); border-top: 1px solid var(--line); padding: 10px 14px max(10px, env(safe-area-inset-bottom)); display: flex; gap: 12px; align-items: center; justify-content: center; }
+  #bar button { font: inherit; font-weight: 650; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #8f3f2e; background: #6b2a22; color: var(--ink); cursor: pointer; } #count { color: var(--dim); font-size: 14px; }
+  #out { margin-top: 34px; } textarea { width: 100%; min-height: 190px; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 12px; font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace; resize: vertical; } .back { color: var(--on); }
+  @media (prefers-reduced-motion: no-preference) { .card { transition: border-color .15s; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Round 09: what to keep</h1>
+  <p class="lead">Fifty options, a few pictures each. Mark what you want to follow up and what you can do without; “Play” opens one on its own page. At the end, copy your choice as text and send it. <a class="back" href="../index.html">All releases</a></p>
+  <p class="tools"><button type="button" id="hold" aria-pressed="false">Hold the pictures</button></p>
+  <section aria-label="Four examples"><h2>Four ways to put it together</h2><p class="ask">Each takes one part from every page, with one thread through all of them. They are examples to argue with, not a recommendation. Tap a picture to play it.</p><div id="stories"></div></section>
+  <div id="list"></div>
+  <section id="out" aria-label="Your choice as text"><h2>Your choice as text</h2><p class="ask">It changes as you tap, and says which of your picks do not go together.</p><textarea id="text" readonly></textarea><p class="tools"><button type="button" id="clear">Clear all marks</button></p></section>
+</main>
+<div id="bar"><span id="count" aria-live="polite">Nothing marked yet</span><button type="button" id="copy">Copy my choice</button></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

@@ -252,6 +252,60 @@ All three weak spots follow one rule: a blow gives at once, and a moment later t
 
 **Found: noticing it.** One blow: no difference, or barely. All twenty, from where she stands: only after a careful look, and an expert who watches the spot would see it happen. From close up: at a glance. That is the scale the designer asked for.
 
+**Designer's feedback.**
+- An opening that slowly closes over five minutes is odd, and he would not build it: a change of shape that one can feel in the space of the level is too expensive. While the boy strikes there should be reactions, but not that kind. From them, and from what the player has seen the growth do before, one understands that it is about to strike back, and there is urgency in it. What other, cheap means are there?
+- When it really fails, the player may lose control for a short staged moment: it reaches a tipping point, shuts the boy in all at once, and she has to run out. That needs a sketch, and so does what the place looks like in the end.
+- The boy did not go down on a rope through the floorboards. In the story, she and the farmer smear a salve on the growth the evening before. It answers a little, something to see such as a change of colour, not like fire. In the night it draws in, which need not be shown, and he slips down. By the morning it has swollen, so he cannot come back that way.
+- So the granary has three states: first sight; after fire and cold, bigger; the morning after the salve, bigger again, but not shut completely. Something like a narrow, long lane is left, so that she can walk in and find how he went down.
+- He also wants several other ways down that suit the setting and a boy of that age, and that he could use to come back. They need not be as exact as a documentary, but believable, and clear at a glance.
+- What stands between them is almost nothing but gaps between stones, and looks as if one blast of force, or one kick, would bring it down. He wants more growth, grown together with something people have built that is really solid.
+- Make several prototypes, and show them separately: the house, the way down, what stands between them together with the striking, the final state.
+- He is still looking for a direction. The versions should differ a lot, not be neighbours of one idea. Finish matters little.
+
+## 09 · Six questions, one page each
+
+**How it was run.** Four agents looked for ideas apart from each other, each from one side: how farm buildings work, what flesh and fungus do, what is cheap to stage in a level, how a scene like this is told. The orchestrator picked the fifty that differ most, built the shared parts and four of the pages. Two builders made one page each. A production reviewer priced everything from the files. A second pair of eyes looked at unlabelled pictures three times, and after each look the pages were changed. No web page could be opened during the round, so everything that would need looking up is listed in `09-shared/notes/facts.md`.
+
+**Built.** One page for each question of the story, and an overview on which every option can be marked "keep" or "drop" and the choice copied as text. The overview also has four examples of how parts from all six pages make one whole, and says which picks do not go together.
+
+| Page | The question | The options |
+|---|---|---|
+| 09A The granary | How does it take the house, in three visits, so that a lane is left on the third? | Beside it, along the logs. Through it, a trench where the salve ran. Over it, on old doors that have risen. Under it, where it hangs in the roof. Along the row of things it shoves. In the crack of a house pushed apart. Between grain bins it has risen in. Behind bins it has dragged off. Under a hay loft hanging by one side. Inside it, where it lines the walls |
+| 09B The salve | What does it do when they smear something on it, without moving? | It weeps, turns pale, goes clear, foams it off, drinks it, the coat of clay cracks, it goes mouldy, shines in the dark, falls asleep |
+| 09C How he got down | What does she find, and can he come back that way? | It let him in and shut (the original story). A hen ladder, the root chute, casks without ends, over the top under the beams, his hiding place in a bin, the slot along the wall |
+| 09D Between them | What keeps them apart that no blast and no kick would open? | Across a stone trough, past a millstone, under a fallen pillar, across a pit, under her feet, over her head, behind a door he has barred himself, only his shadow |
+| 09E While he strikes | What gives it away in twenty blows, without a change of shape? | The answer from inside comes sooner, the drip stops, the air turns, the dark gathers, the chips curl, it pushes out the iron, the cat leaves, the hatchet rings, he gives ground, it goes still. Each also upstairs, where she meets it first |
+| 09F Too late | What happens when it fails, and what is left? | It snaps shut, it closes between two swings of a lantern, it lets go of the grain it held up, he fells it, it happens behind her back, she shuts the door on him. All with the run after it, on a timeline that shows who has control |
+
+**Found: what it costs.** (`09-shared/notes/production-review.md`)
+- Cheapest as a whole: *drags the bins along*, *goes mouldy*, *his hiding place*, *under her feet*, three signs (*it answers sooner*, *it pushes out the iron*, *it goes still*), and *it lets go*, with the log it was holding up instead of the grain. One large one-off, the stump.
+- The two big costs are on none of the pages: ten minutes of talk with a boy in close-up, and her squeeze past the edge of the growth, if that stays.
+- All nine salves hide the same medium cost: two people smearing a wall with the strokes appearing under their hands. First thing to cut.
+- Nobody sees the night, so his way down costs no animation. His way back does.
+- Every ending leaves his way up open. One small piece of growth has to close the hole upstairs at the same moment.
+- *Behind her back* has to be built whichever ending is chosen: it is what happens if she walks away in the middle.
+- If the player keeps control during the run, standing still needs an ending of its own.
+- Whether he can get out decides which way down goes with which place in the cellar. The two tables are in the review, and the overview uses them.
+
+**Found: shapes.** Looked at three times without labels, body parts scored 0 to 5.
+- Any dark or red hole in the growth is read as a wound or worse, even a hewn notch with flat faces (4). Where he strikes there are now only short, straight, healed marks.
+- Two matching banks of growth on either side of a path (3). One is now twice as high as the other.
+- The end of a lane with a round plan reads as the inside of a body (2 to 4). With corners it does not.
+- Growth that ends in a free, curved edge reads as a tongue (3). Ending at a post or a pier it does not.
+- A cask seen from above, a lit round hole in flesh (3). From the side it is a cask.
+- First sight as a dome: a breast (3). Two leaning, flat-topped blocks: nothing.
+- What was left at 2 or more after the third look was changed once more, but not looked at blind again.
+
+**Found: believing it.** In every look, whatever was made of timber was the first thing people wanted to kick, burn or lever, however thick it was: a log across an opening, a wedge under a millstone, planks on a fallen beam, spokes. Stone was believed at once, and iron. So the trough now has a shelf of stone, the beam is a fallen pillar, the ledge has a kerb of stone, the door is clad with iron. A hatch in a door and spokes in a window read as a cell (3 to 4). An air gap over the door does not.
+
+**Found: understanding it.** A path was only seen from the door when the camera looked at its mouth. Footprints do most of the work in showing that a child went down, and they have to look like feet. Of the ways down, the hiding place and the hen ladder were understood best, *over the top* worst. Of the signs, the cat and the curling chips were noticed first. The growth turning pale was read as "he is winning", the opposite of what is meant.
+
+**Found: light.** Lantern light has almost no blue in it. A blue or violet stain goes black on red flesh and reads as burnt. Pale, golden, glossy and see-through carry.
+
+**Ideas that were left out**, in case a direction needs them: a second, identical room next door that shows what the first one looked like a day earlier. An old stove as the way down. A beam laid over the hole that tips when he steps on it. The crawl space under the floor boards. Candles that go out from the floor upward. A flagstone standing on edge. The player bracing a beam while he climbs out.
+
+**Not tested.** On a real phone at full speed, and the sound, which was only measured.
+
 **Decided.** Waiting for the designer.
 
 ## Rejected directions
@@ -282,16 +336,20 @@ Do not propose these again.
 - **Openings that change by a metre, or from wide open to shut, in the time of one talk.** From 0.30 to 0.20 m is the most.
 - **Any single blow with a visible result.** He strikes about twenty times.
 - **The propped arch, the sunken bay and the cheese press** of 07B.
+- **An opening that closes little by little while they talk** (08). Too expensive, and odd. While he strikes, nothing changes the space.
+- **A rope through the floorboards** as the boy's way down (08).
+- **Stone shelves, a wall with vents, a fallen stair** (08): anything between them that is mostly gaps between loose stones. One blast or one kick would bring it down.
 
 ## Open questions
 
-1. Waiting for the designer, round 08: which structure stands between them, which way out the boy has, and how plain the signs should be. From round 07: whether the kit of 07A stands. From round 06: which sign of danger, where the granary doorway sits, how much of the cellar is lined.
-2. Whether a tool can merge a room's kit into one skin at full quality. Worth one hand-made trial before anyone sculpts.
-3. If his way out is toward her: what fire does to the growth in that opening. By the rule the player has learned it shrinks, and that would free him.
-4. What the game does when the player aims fire at the boy through the gaps, pulls at the rope upstairs, or tries to widen the gap in the granary floor.
-5. Whether anything on the growth marks the places worth investigating on the first visit.
-6. Whether the target game already has squeeze-through and crawl moves. If not, the lip costs far more.
-7. The target game's own indoor camera distance, if it differs from 2.2 m.
-8. How the seal on the cellar is broken, and where the growth comes out into the yard.
-9. Whether the game already has a child who can climb or crawl. If not, his way out costs a size more.
-10. Not yet built in any playable: what happens after he gets out, and after he does not.
+1. Waiting for the designer, round 09: one direction for each of the six pages, or parts of several. From round 07: whether the kit of 07A stands. From round 06: which sign of danger, where the granary doorway sits, how much of the cellar is lined.
+2. Which signs of 09E the player has to meet upstairs first, and on which visit. Without that none of them says that it will strike back.
+3. Whether the salve may show where it was smeared the next morning. Most of the lanes of 09A lean on that.
+4. What the player can do if she goes back to the granary while he is in the cellar, and whether his way down can be blocked or widened from above.
+5. What the game does when the player aims fire at the boy.
+6. Whether a tool can merge a room's kit into one skin at full quality. Worth one hand-made trial before anyone sculpts.
+7. Whether anything on the growth marks the places worth investigating on the first visit.
+8. Whether the target game already has squeeze-through and crawl moves, and a child who can climb or crawl. If not, each costs a size more.
+9. The target game's own indoor camera distance, run speed and knock-down move.
+10. How the seal on the cellar is broken, and where the growth comes out into the yard.
+11. Not yet built in any playable: what happens after he gets out, and after he does not.

@@ -18,7 +18,7 @@ The final version belongs in a third-person, open-world RPG built in Unreal Engi
 - Folk belief runs daily life. People meet what they cannot explain with omens, salt, chalk rings, iron and prayer, and most of what they try does not work.
 - Monsters are part of the natural order, not demons from somewhere else. They have habits, needs and weaknesses that can be learned, and they tend to appear where people did something wrong or failed to do something.
 - The stakes are small and human: one farm, one family, one boy. There is no clean answer. Every choice costs someone, and the cost shows up later.
-- The player character is a travelling professional, hired for problems like this one. She reads a place before she acts: tracks, damage, what people have already tried. Her tools are a blade and a short burst of fire, and neither is a superpower.
+- The player character is a travelling professional, hired for problems like this one. She reads a place before she acts: tracks, damage, what people have already tried. Her tools are a blade, a short burst of fire or of cold, and a push: a blast of force. None of them is a superpower.
 - The look is realistic: muted colours, overcast daylight, lantern and hearth indoors. The horror is wrongness in an ordinary place, not gore.
 
 **What that means for the growth.**
@@ -40,26 +40,37 @@ The designer decides by playing, not by reading.
 
 ## What the designer is asking for now
 
-He has played round 07. Round 08 answers what follows and is waiting for him. The skin and the overall form are accepted (06): keep both. The kit in 07A stands until he says otherwise.
+This is what he said after round 08. Round 09 answers it with six pages and an overview, and waits for him: until he has chosen, build nothing that takes one of its options for granted. The skin and the overall form are accepted (06): keep both. The kit in 07A stands until he says otherwise.
 
-**What a page is for.** It has to make an asset request clear: how the thing works, its rough shape, its sizes, and a direction for the artists. Find the direction and the range. Do not polish and do not spend time on decoration.
+**He is still looking for a direction.** He wants versions that differ in principle, not neighbours of one idea. Finish matters little: a picture has to be clear, not pretty. Put the effort into the design. A page has to make an asset request clear: how the thing works, its rough shape, its sizes, and a direction for the artists.
 
-**The boy's place, the way he describes it:**
+**The story, in the order it happens:**
 
-1. **She sees him at once, and cannot reach him.** There is something solid between them with gaps in it. Through the gaps she sees him chopping at something. An adult does not fit, and her blade and her fire do nothing to it.
-2. **He came down from the granary through a gap.** She finds that gap upstairs, does not fit, and walks round.
-3. **He is provoking it.** By now she has met the growth several times and knows that hurting it makes it grow back thicker. She works out from small signs that he is shutting himself in.
-4. **It is slow.** The talk takes five to ten minutes and he strikes about twenty times. No single blow may show a change. From first sight to too late, an opening a child just fits through becomes one he does not: about 0.30 m to 0.20 m, never a metre or more.
-5. **The signs are for a trained eye.** Small and cheap: trembling, damp, dust, light. Never the growth visibly unfolding in front of her.
-6. **Two ways out to compare.** Back through the gap he came down, far behind him; or through an opening toward her. If changing an opening on screen turns out to be expensive, the far gap with cheap signs is the better one.
+1. *First sight.* She sees the growth in the granary for the first time.
+2. *After fire and cold.* She has tried both on it. By the next visit it is bigger.
+3. *The salve.* In the evening she and the farmer smear a salve on it. It reacts at once, a little: something to see, such as a change of colour. Not like fire, and no change of shape.
+4. *The night.* Because of the salve it draws in for some hours. The boy uses that and goes down into the cellar, alone, to finish it off. Nobody sees this, and the game never shows it.
+5. *The morning after.* It is bigger than ever, but it has not shut the granary completely: something like a long, narrow lane is left. She walks in along it and finds where and how he went down. She cannot follow, and has to walk round to the cellar's own entrance.
+6. *In the cellar.* She finds him behind something she cannot get through, chopping at it. She talks to him for five to ten minutes. He strikes about twenty times.
+7. *Either* he listens and gets out, *or* it reaches a tipping point: control is taken from the player for a moment, the growth shuts him in all at once, and she has to run.
+
+**What each part needs:**
+
+- **The granary in three states**: first sight, after fire and cold, the morning after the salve. Bigger every time, and in the third a lane she can walk in, with room at its end to look at what he left behind.
+- **The salve**: several quite different ways for the growth to answer it, all without a change of shape.
+- **His way down**: not a rope through the floorboards. In the original story he slips down beside the growth while it is drawn in, and by morning that place has swollen shut, so he cannot come back by it. Also wanted: ways a child of ten would think of, that he could use to come back as well. They need not be documentary, but they must be believable, and the player must understand them at a glance.
+- **What stands between them in the cellar**: more growth than in 08, grown together with solid things people built. She also has a push, a blast of force that throws people over and breaks thin wood and loose brick. Nothing here may look as if that, or a kick, would bring it down. Not a brick wall full of holes.
+- **While he strikes**: it answers, but nothing changes shape in a way that affects the space. That is too expensive. From the answer, and from what she has seen it do before, she understands that it is about to strike back, and that time is running out. Find cheap means for this.
+- **When it fails**: a short staged scene. It holds, it gives way, he is shut in, she runs. Show what the place looks like when it is over.
 
 **Still true from before:**
 
-- One or two one-off props, three at the very most. The boy's place is the first. Everything else is a small kit, and only pieces that change the structure of a room or the way through it.
-- Build it from what a medieval cheese cellar already has. Two directions are closed: wooden bars or fences like a prison, and holding him with growth alone.
+- She sees the boy at once and cannot reach him. An adult does not fit.
+- One or two one-off props, three at the very most. Everything else is a small kit.
+- Build from what such a farm already has. Two directions are closed: wooden bars or fences like a prison, and holding him with growth alone.
 - One shape, one meaning. An upright gap against something hard means "burn it, it shrinks, you can pass". That shape appears nowhere else, least of all where the boy is.
 - Nothing that can be taken for a part of a body. See the list below. This has gone wrong more than once.
-- One continuous body to look at, human scale from `metrics.js`, a balance of look and budget, and decisions by playable comparison.
+- One continuous body to look at, human scale from `metrics.js`, a balance of look and budget, and decisions by playable comparison. "Budget" means what the real game would cost to build. It is tight: cheap solutions first.
 
 ## Shapes to stay away from
 
@@ -72,6 +83,13 @@ The growth is wet flesh, so any shape near these will be read as a body part, wh
 - Left and right halves that mirror each other round a middle line.
 
 What helps: hard, man-made things that cut the shape (boards, beams, iron, rope), flat faces and corners, uneven layers, cracks, shapes that lean, and openings with a corner in them.
+
+Learned from looking at pictures without labels (09):
+
+- Any dark or red hole in the growth is read as a wound or worse, even a hewn one with flat faces. Show healed marks instead.
+- Growth ends at a post, a pier or a wall, never in a free, curved edge. Two banks beside a path are never equally high. The end of a lane has corners.
+- Whatever has to look final is stone or iron. Timber of any thickness is the first thing people want to kick, burn or lever.
+- A small hatch, spokes or slats with a person behind them read as a cell.
 
 ## Working baseline
 
@@ -90,7 +108,7 @@ Keep these unless the designer changes them or the production review shows a che
 
 ## Repo rules
 
-- Each release lives in its own numbered folder and stays playable as it was. Never edit a finished release (01 to 08).
+- Each release lives in its own numbered folder and stays playable as it was. Never edit a finished release (01 to 09).
 - Pages that come out in the same round share its number and get a letter: 07A, 07B. Folders follow: `07a-pieces`, `07b-boy`. What both pages need lives in `07-shared`. A round with one page has no letter: `08-boy`.
 - Static files only. No build step, no package install, no network requests. Import three.js from `../vendor/three.module.js`.
 - Sizes are in metres. Every size comes from the round's `metrics.js`: no magic numbers for rooms, doors, gaps or the character.
