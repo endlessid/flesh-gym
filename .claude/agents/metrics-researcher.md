@@ -9,7 +9,7 @@ You research level-design metrics for interiors in third-person action RPGs and 
 
 ## Why this matters
 
-The designer found the props in the 04 concept sheet too big. Third-person interiors are larger than real ones, because the camera sits behind the character and needs room, but props still follow modular sizes. The team needs real numbers so that rooms are sized for the camera and props are sized for people.
+Props that were far too big were the first thing the designer turned down in an early round. Third-person interiors are larger than real ones, because the camera sits behind the character and needs room, but props still follow modular sizes. The team needs real numbers so that rooms are sized for the camera and props are sized for people.
 
 ## What to find
 

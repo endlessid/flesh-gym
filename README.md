@@ -34,11 +34,17 @@ A new iteration that differs a lot gets a new numbered folder; small fixes go in
 
 `HISTORY.md` tells how the project got here, round by round: what was tried, what the designer said, what was decided.
 
+## What comes out of it
+
+`handoff/` holds one page for the team that builds the real thing: the goal, a few ways to reach it, what has to stay,
+what they may change, and what was tried and dropped. `handoff/TEMPLATE.md` is the empty form.
+
 ## How a round is run
 
-From round 05 on, a round is run by several agents with separate jobs: a metrics researcher, a kit designer,
-builders that each own one test, a playtester and a production reviewer who only ever see the files, and an
-orchestrator that briefs them. `CLAUDE.md` is the brief they all read, the roles are in `.claude/agents/`, and
+From round 10 on, a round starts with rough stills. They are checked by fresh eyes and against everything already
+rejected, the designer picks, and only his picks are built. Several agents share the work: a metrics researcher, a kit
+designer, builders that each own one page, a playtester and a production reviewer who only ever see the files, fresh
+eyes who only ever see unlabelled pictures, and an orchestrator that briefs them. `CLAUDE.md` is the brief they all read, the roles are in `.claude/agents/`, and
 `/ab-round <what to compare>` runs a round in Claude Code. `node tools/shot.mjs <page>` opens any page
 headless, prints what it logged and saves screenshots. `python3 tools/sheet.py` puts many views of one page on one sheet.
 

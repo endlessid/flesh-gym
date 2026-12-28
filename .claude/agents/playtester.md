@@ -18,6 +18,8 @@ For every test and every variant in the round:
 5. Measure the door, the corridor, the ceiling, each gap before and after fire, and the largest single growth piece. Compare with `metrics.js`.
 6. Judge fairness. Apart from the thing being compared, do the variants match? Note any difference in lighting, start position, polish or bugs that could bias the designer.
 
+7. Go through the checks in the round's `notes/goal.md` one by one: holds, fails, or cannot be told from here.
+
 ## Report
 
 `<round>/notes/playtest.md`:

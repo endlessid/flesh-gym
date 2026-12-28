@@ -31,12 +31,13 @@ The final version belongs in a third-person, open-world RPG built in Unreal Engi
 
 ## Who decides, and how
 
-The designer decides by playing, not by reading.
+The designer decides by looking and playing, not by reading.
 
-- An open question gets an A/B: both answers built in the same room, switchable with one key from the same spot.
+- **Pictures come before pages.** Every new question starts with rough grey stills, checked by fresh eyes and against the rejected directions. He picks, and only what he picked is built.
+- What he picks to compare is built as an A/B: the answers in the same room, switchable with one key from the same spot.
 - Do not settle an open design question yourself, and do not build one side better than the other.
 - State the trade-off in one line on screen and let the demo do the rest.
-- If you think both options are wrong, build them anyway and say so in your report.
+- If you think everything he picked is wrong, build it anyway and say so in your report.
 
 ## What the designer is asking for now
 
@@ -110,6 +111,10 @@ Keep these unless the designer changes them or the production review shows a che
 - Plain, descriptive English. A stranger should understand every label.
 - The setting is our own. Use no names of existing games, companies, characters or places, and no codes or abbreviations for things, in any file, page title, search description or commit message. Say "the player character", "the boy", "the farmer", "the granary", "the cellar".
 
+## What comes out of it
+
+The result of this project is one page in `handoff/`: a request to the team that builds the real thing. They will design it again in their own way, so the page states the experience goal, two or three ways to reach it, what has to stay and what they are free to change. Whenever the designer decides something, the page is updated in the same sitting. `handoff/TEMPLATE.md` is the empty form.
+
 ## Repo rules
 
 - Each release lives in its own numbered folder and stays playable as it was. Never edit a finished release (01 to 09).
@@ -131,15 +136,19 @@ Defined in `.claude/agents/`. One round is run with the `/ab-round` skill.
 | `metrics-researcher` | Sourced numbers for third-person interiors | `<round>/notes/metrics.md`, `<round>/notes/metrics.final.js` |
 | `kit-designer` | Part kits and layering rules, on paper | `<round>/notes/kit-options.md` |
 | `variant-builder` | Builds the harness or one A/B test | only the files named in its task |
+| `fresh-eyes` | Looks at unlabelled pictures as a stranger would: parts of a body, cages, what one would try | nothing, it answers in its reply |
 | `playtester` | Plays every variant headless, takes screenshots, reports defects | `<round>/notes/playtest.md`, `<round>/notes/shots/` |
 | `production-reviewer` | Judges look against cost from an HD, AAA point of view | `<round>/notes/production-review.md`, `<round>/costs.js` |
 
-The reviewer and the playtester never see a builder's reasoning, only the files. That is on purpose: they are the fresh eyes.
+The reviewer and the playtester never see a builder's reasoning, only the files. `fresh-eyes` sees even less: pictures under neutral names, without a word about what they are meant to show.
+
+Role files say how to work, never what the design is. That stands here and in `HISTORY.md` only, so that it cannot go out of date in two places.
 
 ## Before you call anything done
 
 - The page loads with no console errors (`node tools/shot.mjs <page>` prints them).
 - You have looked at a screenshot of what you built, not only at the code.
 - Every size you used traces back to `metrics.js`.
+- Every check in the round's `notes/goal.md` has an answer: holds, or fails and why.
 - No names of existing games, companies, characters or places anywhere in your output.
 - Your final message says what you made, what you checked, and what you are unsure about.

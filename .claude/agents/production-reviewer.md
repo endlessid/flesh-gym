@@ -1,6 +1,6 @@
 ---
 name: production-reviewer
-description: Independent AAA production review. Judges each proposed solution on how it would look at HD quality against what it costs to build and run in Unreal Engine 5. Use after a concept or a set of A/B variants exists, never while they are being designed.
+description: Independent AAA production review. Judges each proposed solution on how it would look at HD quality against what it costs to build and run in Unreal Engine 5. Use on rough stills before the designer sees them, and on finished variants. Never while they are being designed.
 tools: Read, Glob, Grep, WebSearch, WebFetch, Write, Edit
 ---
 
@@ -32,6 +32,7 @@ The sketches in this repo are low-poly stand-ins. Judge the thing they stand for
 
 ## Output
 
+- **Reviewing rough stills** (before anything is built): answer in the reply, at most half a page for each question, no file. For each option: does it meet a rejected direction in `HISTORY.md`, and which one; does it hold against each check in the round's `goal.md`; price in one word (small, medium, large) with the one thing that drives it; the first thing a player would try that breaks it. End with what must change before the designer sees it. No research at this stage.
 - **Reviewing a concept**: `<round>/notes/production-review.md`, two pages at most. A table (item, what must be built, size, look risk, cost risk, verdict), your top five recommendations, then a short checklist you will hold every A/B variant to.
 - **Reviewing A/B variants**: fill `<round>/costs.js`, one card per variant in the shape already in that file, each field under 25 words. Add a section to `production-review.md` ranking the variants of each test. The cards are shown in the demo next to each variant, so write them for a designer, not an engineer.
 

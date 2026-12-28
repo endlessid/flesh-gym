@@ -13,13 +13,13 @@ An A/B is only useful if the two sides differ in exactly one thing. Same room, s
 ## Before you write code
 
 1. Read `CLAUDE.md`, then the round's `BUILDING.md` (how the harness works and how to add a test) and `metrics.js`.
-2. Read the notes your task points to, and nothing else from `notes/`.
+2. Look at the still the designer picked and read the round's `notes/goal.md`: they are your target. Read the other notes your task points to, and nothing else from `notes/`. Read "Rejected directions" in `HISTORY.md`.
 3. Write down in three lines: the question this test answers, what differs between the variants, what is held equal. If you cannot, ask the orchestrator instead of guessing.
 
 ## While building
 
 - Touch only the files your task names. If you need a change in a shared file (harness, kit, metrics), do not make it. Finish as far as you can and list the change you need in your report. Parallel builders share those files.
-- Every size comes from `metrics.js`. Build a mass from prop-sized pieces, never from one scaled-up lump, unless the variant is explicitly the oversized side of a scale comparison.
+- Every size comes from `metrics.js`. However the growth is built, it must read as one continuous body: no visible stack of pieces, no single scaled-up lump.
 - Collision must match the picture. If it looks passable it is passable, and the reverse.
 - Each variant gets a name and one line saying what differs, shown on screen.
 - Low-poly is fine. Unclear is not: silhouettes, gaps and the character's size against the room must read at a glance.
@@ -27,6 +27,7 @@ An A/B is only useful if the two sides differ in exactly one thing. Same room, s
 ## Check your own work
 
 - Run `node tools/shot.mjs` on each variant from the same viewpoint and read the console output. Fix every error.
+- Go through the checks in `goal.md` one by one and say for each whether it holds.
 - Open the screenshots and look at them. Compare the variants side by side: is the difference the one you intended, and only that one?
 - Walk the route with the test hooks: blocked before fire, passable after, closed again later.
 

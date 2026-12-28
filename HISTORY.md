@@ -311,6 +311,20 @@ All three weak spots follow one rule: a blow gives at once, and a moment later t
 
 **Decided.** Waiting for the designer.
 
+## Between rounds 09 and 10 · How we work
+
+**What the designer asked.** Whether anything in the way we work could be better.
+
+**What was wrong.** Nine versions of the boy's place were built in rounds 05 and 07, and all of them were dropped. One broke a rule he had set in round 01, and the reviewer saw it only once it was built. The kit designer was still told to start from the five parts of round 04. The look at unlabelled pictures, which found most of the bad shapes, was written down nowhere.
+
+**Decided.**
+- From round 10 on, rough grey stills come first. They are checked by fresh eyes and against the rejected directions. He answers with letters, and only what he picked is built.
+- Role files say how to work. What the design is stands only in `CLAUDE.md` and in this file.
+- The result of the project is one page in `handoff/` for the team that builds the real thing. A first draft is there, with gaps where his choices from round 09 belong.
+- Every round starts in a new conversation.
+
+No page was changed.
+
 ## Rejected directions
 
 Do not propose these again.
