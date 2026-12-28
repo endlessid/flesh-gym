@@ -322,6 +322,7 @@ All three weak spots follow one rule: a blow gives at once, and a moment later t
 - Role files say how to work. What the design is stands only in `CLAUDE.md` and in this file.
 - The result of the project is one page in `handoff/` for the team that builds the real thing. A first draft is there, with gaps where his choices from round 09 belong.
 - Every round starts in a new conversation.
+- Choosing is a knockout. What he keeps is explored further, even when two kept options cannot be in the same version: they become separate routes. Only what he drops is out.
 
 No page was changed.
 

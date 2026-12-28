@@ -30,7 +30,7 @@ Start every round in a new conversation. `CLAUDE.md` and `HISTORY.md` hold all t
 
 ## Part two: build what he picked
 
-6. **Record the pick** and his reasons in `HISTORY.md`, with what he turned down.
+6. **Record the pick** and his reasons in `HISTORY.md`: kept (still open), dropped (final), and not marked (undecided). If kept options cannot be in the same version, group them into routes, give each route a letter and say in one line what holds it together.
 7. **Paper work, in parallel.** Only what this round needs: `metrics-researcher` if a size is missing or disputed, `kit-designer` if the part list or part sizes are in question.
 8. **Foundation.** If the round needs a new harness, one `variant-builder` builds it with the first page and writes `BUILDING.md`. Check it yourself, then commit before fanning out, so every builder starts from the same files.
 9. **Fan out.** One `variant-builder` per question, in parallel, each with the picked still and `goal.md` as its target. Each owns its own files and nothing else.
@@ -44,8 +44,8 @@ Start every round in a new conversation. `CLAUDE.md` and `HISTORY.md` hold all t
 
 Do all three in the same sitting:
 
-- Write the decision and his reason into the round's entry in `HISTORY.md`, and anything he dropped into "Rejected directions".
-- Update the page in `handoff/`: fill the gap that waited for this, or change what is no longer true.
+- Write the decision and his reason into the round's entry in `HISTORY.md`, and anything he dropped into "Rejected directions". A direction that he keeps is not a decision yet.
+- Update the page in `handoff/`: fill the gap that waited for this, or change what is no longer true. Routes that are still in the running can stand there as the two or three ways to do it. Only what he has called settled goes under "What has to stay".
 - Search `.claude/` and `CLAUDE.md` for whatever he has just dropped, and take it out. Role files say how to work. What the design is stands only in `CLAUDE.md` and `HISTORY.md`.
 
 ## How to brief a subagent

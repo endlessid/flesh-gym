@@ -34,6 +34,8 @@ The final version belongs in a third-person, open-world RPG built in Unreal Engi
 The designer decides by looking and playing, not by reading.
 
 - **Pictures come before pages.** Every new question starts with rough grey stills, checked by fresh eyes and against the rejected directions. He picks, and only what he picked is built.
+- **It works like a knockout.** "Keep" means that he wants to explore a direction further. It is not a final decision, and he may keep as many as he likes. "Drop" is final: it goes into "Rejected directions". An option he has not marked is undecided, not dropped.
+- **Kept options may contradict each other.** Treat them as separate routes and take each one further. Never merge them, and never choose between them for him. Say which ones cannot be in the same version only so that the routes can be put together.
 - What he picks to compare is built as an A/B: the answers in the same room, switchable with one key from the same spot.
 - Do not settle an open design question yourself, and do not build one side better than the other.
 - State the trade-off in one line on screen and let the demo do the rest.
