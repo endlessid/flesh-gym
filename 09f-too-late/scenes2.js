@@ -9,7 +9,7 @@ const { slot: O, boy: BOY, her: HER, cell: C, door: D } = P;
 export const MORE = [
   // ================================================================ 4
   {
-    id: 'fells', name: 'He fells it', hush: 3.6, shut: 7.72, rest: 10.2, run: 12.0,
+    id: 'fells', hush: 3.6, shut: 7.72, rest: 10.2, run: 12.0,
     idea: 'He gets what he wanted. The trunk he has been cutting comes down over his head, against the inside of the opening, and the vault it carried cracks.',
     moves: 'One stiff trunk on a hinge. Nine loose stones fall on her side.',
     left: 'The trunk shuts the opening from behind, his hatchet pinned in the last crack, edge out. A gap in the vault, stones on the floor.',
@@ -47,7 +47,7 @@ export const MORE = [
   },
   // ================================================================ 5
   {
-    id: 'back', name: 'Behind her back', hush: 3.8, shut: 7.35, rest: 9.0, run: 11.8,
+    id: 'back', hush: 3.8, shut: 7.35, rest: 9.0, run: 11.8,
     idea: 'The answer to the last blow comes from behind her. She turns round, the passage is empty, and at her back his voice stops in the middle of a word.',
     moves: 'Nothing. The end of the passage is swapped for another one while the camera looks the other way.',
     left: 'A whole wall of it with a timber across, and no opening. The strap of the water skin she had passed him runs into it, taut.',
@@ -82,7 +82,7 @@ export const MORE = [
   },
   // ================================================================ 6
   {
-    id: 'door', name: 'She shuts the door', gate: true, hush: 3.7, shut: 8.4, rest: 11.0, run: 12.8, hold: [6.25, 8.4],
+    id: 'door', gate: true, hush: 3.7, shut: 8.4, rest: 11.0, run: 12.8, hold: [6.25, 8.4],
     idea: 'When it gives way it does not stop at him: it comes for the passage. She has to put her shoulder to the door and drop the bar, with him on the other side, and the player does it.',
     moves: 'A door and its bar, and what is wedged in the doorway: it slides toward her in one piece.',
     left: 'A barred door, damp along its foot. He knocks for a while, then it is quiet.',

@@ -65,7 +65,7 @@ const UP = sequence([
 ]);
 
 export default {
-  id: 'cask', name: 'The cask', build, growth: GROWTH, saw: 0, down: DOWN, up: UP,
+  id: 'cask', build, growth: GROWTH, saw: 0, down: DOWN, up: UP,
   busy: strikes([1.34, CELLAR, 0.06], RIGHT, [1.86, CELLAR + 0.92, 0.0], 2.8),
   her: { finds: () => bends([-0.42, 0, -0.46], 1.15, { lean: 0.46, hand: null, other: [0.30, TOP - 0.10, -0.14], head: [0.1, 0.4] }), cut: () => bends([-0.42, 0, -0.18], RIGHT, { lean: 0.46, hand: null, other: [0.34, TOP + 0.05, 0.08], head: [0, 0.4] }) },
   views: { finds: { from: [-2.10, 2.16, 0.42], at: [0.38, 0.86, 0.02] }, closer: { from: [-0.34, 2.02, -0.62], at: [0.46, 0.94, 0.02] }, below: { from: [-0.75, CELLAR + 1.60, 1.35], at: [0.86, -1.35, -0.05] } },

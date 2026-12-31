@@ -48,7 +48,7 @@ const UP = sequence([
 ]);
 
 export default {
-  id: 'hen', name: 'A hen ladder', build, growth: GROWTH, saw: 0, down: DOWN, up: UP,
+  id: 'hen', build, growth: GROWTH, saw: 0, down: DOWN, up: UP,
   busy: strikes([0.62, CELLAR, 0.06], RIGHT, [1.12, CELLAR + 0.92, 0.0], 2.8),
   her: { finds: () => kneel(HER, [-0.22, 0, -0.52], 1.05, { hands: [null, [0.22, 0.05, -0.34]] }), cut: () => kneel(HER, [-0.42, 0, -0.10], RIGHT, { hands: [[-0.02, 0.40, 0.10], [0.20, 0.06, -0.24]] }) },
   views: { finds: { from: [-1.95, 1.98, 0.36], at: [0.56, 0.14, -0.10] }, closer: { from: [-0.42, 1.42, 0.10], at: [0.60, -0.10, 0.0] }, below: { from: [-1.55, CELLAR + 1.60, 1.55], at: [0.34, -1.45, -0.10] } },

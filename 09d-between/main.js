@@ -15,7 +15,7 @@ const CFG = {
   cut: 0.62,                                          // where the growth is cut open in the cutaway
   shut: 0.34,                                         // how fast the last piece moves, in seconds
 };
-const st = createStage({ title: '09D · Between them', exposure: 1.25, background: 0x070606, env: 0.20 }), { scene, ui } = st;
+const st = createStage({ key: 'd', exposure: 1.25, background: 0x070606, env: 0.20 }), { scene, ui } = st;
 const L = cellarLight(scene, { torch: CFG.torch, lantern: CFG.lantern, cold: CFG.cold, from: [1.0, 1.82, 4.6], to: [-0.1, 0.85, -0.2], at: [0, 1, -1], reach: 5.2 }), door = new THREE.PointLight(0xcfdcf0, 5, 8, 1.6), deep = new THREE.PointLight(0xff8a4a, 2.2, 4, 2); scene.add(door, deep); const extra = new THREE.DirectionalLight(0xffe6cc, 0); extra.position.set(6, 4, 3); scene.add(extra, extra.target); door.position.set(0.2, 1.9, 6.2);
 const lamp = lantern(3.2); scene.add(lamp);
 const skin = createSkin(), her = figure('her'), boy = figure('boy'); scene.add(her.group, boy.group); skin.uniforms.uWet.value = 0.46; skin.uniforms.uFungus.value = 0.38; skin.setAgitation(0.25);
@@ -40,11 +40,11 @@ function castShadow(P) { eye.position.set(...P.lampAt); eye.lookAt(P.lampAt[0] *
 
 // ---------------------------------------------------------------- state
 const S = { P: null, b: null, t: 0.9, growth: true, sizes: false, shut: 0, shutting: 0, push: -9, blows: 0, time: 0 };
-const viewsOf = P => { const v = P.views, off = { off: true, free: 3, show: { cut: true } }; return { come: { label: 'As she comes in', from: v.come[0], at: v.come[1], fov: 50, wide: 2.3, free: 0.6 }, talk: { label: 'Where they talk', from: v.talk[0], at: v.talk[1], fov: 50, wide: 1.55, free: 0.8 }, his: { label: 'From his side', from: [-0.90, (P.boy.at[1] + 1.55), P.boy.at[2] - 0.75], at: [0.25, P.boy.at[1] + 1.0, P.boy.at[2] + 1.6], fov: 66, wide: 1.6, off: true, free: 1.2, show: { his: true } }, side: { label: 'Cutaway', from: v.side[0], at: v.side[1], fov: 36, wide: 6.2, ...off } }; };
+const viewsOf = P => { const v = P.views, off = { off: true, free: 3, show: { cut: true } }; return { come: { label: 'Arriving', from: v.come[0], at: v.come[1], fov: 50, wide: 2.3, free: 0.6 }, talk: { label: 'Talking', from: v.talk[0], at: v.talk[1], fov: 50, wide: 1.55, free: 0.8 }, his: { label: 'His side', from: [-0.90, (P.boy.at[1] + 1.55), P.boy.at[2] - 0.75], at: [0.25, P.boy.at[1] + 1.0, P.boy.at[2] + 1.6], fov: 66, wide: 1.6, off: true, free: 1.2, show: { his: true } }, side: { label: 'Cutaway', from: v.side[0], at: v.side[1], fov: 36, wide: 6.2, ...off } }; };
 function apply(id) {
-  if (S.b) S.b.group.visible = false; S.P = PLACES.find(p => p.id === id); S.b = placeOf(S.P); S.b.group.visible = true; S.shut = S.shutting = 0; S.push = -9; bits.clear(); puffs.clear(); acts?.shut.setAttribute('aria-pressed', 'false');
+  if (S.b) S.b.group.visible = false; S.P = PLACES.find(p => p.id === id); S.b = placeOf(S.P); S.b.group.visible = true; S.shut = S.shutting = state?.value === 'closed' ? 1 : 0; S.push = -9; bits.clear(); puffs.clear();
   const B = S.P.boy, l = S.P.lampAt || [B.at[0] - 0.62, B.at[1] + (S.P.id === 'pit' ? 0.55 : 0.98), B.at[2] + (S.P.id === 'hatch' ? 0.05 : 0.30)]; skin.uniforms.uShade.value = S.P.glow ? 1 : 0; skin.uniforms.uLamp.value = 0; skin.uniforms.uLampAt.value.set(0, 1.42, -0.15); skin.uniforms.uLampR.value = 1.05; L.lantern.position.set(l[0] + 0.05, l[1] + 0.02, l[2] + 0.05); lamp.position.set(l[0], l[1] + 0.14, l[2]); skin.uniforms.uWound.value.set(...B.hit); deep.position.set(B.hit[0] - 0.1, B.at[1] + 0.35, B.hit[2] + 0.5);
-  shut(S.b, 0); st.setViews(viewsOf(S.P), 'come'); say(); show(); people(); st.fresh();
+  shut(S.b, S.shut); st.setViews(viewsOf(S.P), 'come'); show(); people(); st.fresh();
 }
 function show() {
   const v = st.look.name, cut = v === 'side', b = S.b; for (const [k, p] of Object.entries(b.part)) p.visible = !(cut && (k.endsWith('right') || k.endsWith('top') || k === 'ceiling')) && !(v === 'his' && (k === 'his back' || k === 'far back')); b.body.visible = S.growth; if (b.face) b.face.visible = false; skin.material.clippingPlanes = null;
@@ -59,20 +59,17 @@ function people() {
   const pushing = clamp(1 - Math.abs(S.time - S.push - 0.22) / 0.42), at = v === 'talk' || v === 'side' || v === 'his' ? H.at : [-0.58, -(P.step || 0), P.views.come[0][2] - 1.95], yaw = v === 'come' ? Math.PI - 0.10 : H.yaw, close = v !== 'come';
   let p = close && H.kneel ? kneel(her.H, at, yaw, { lean: 0.42, head: [0, 0.35] }) : stand(her.H, at, yaw, { lean: close ? H.lean || 0.08 : 0.06, head: close ? H.head || [0, 0.05] : [0, 0], breathe: S.time }); if (pushing > 0) { const f = [Math.sin(yaw), 0, Math.cos(yaw)], h = p.hip, r = i => [h[0] + f[0] * 0.52 + (i ? -1 : 1) * f[2] * -0.10, h[1] + (H.kneel && close ? 0.28 : 0.46), h[2] + f[2] * 0.52 + (i ? -1 : 1) * f[0] * 0.10], base = [0, 1].map(i => p.hands?.[i] || [h[0] + (i ? 1 : -1) * 0.2 * -f[2], h[1] - 0.03, h[2] + 0.05]); p = { ...p, lean: p.lean + 0.14 * pushing, hands: [0, 1].map(i => base[i].map((q, k) => lerp(q, r(i)[k], smooth(0, 0.7, pushing)))) }; } her.pose(p); her.group.visible = v !== 'his' || true;
 }
-function doPush() { S.push = S.time; sound.air?.(1); setTimeout(() => sound.air?.(0), 350); st.note('She pushes with all she has. ' + 'Nothing gives.', 3.2); if (AUTO) burst(); }
+function doPush() { S.push = S.time; sound.air?.(1); setTimeout(() => sound.air?.(0), 350); st.note('Nothing gives', 2); if (AUTO) burst(); }
 function burst() { const P = S.P, [cx, cy] = P.id === 'pit' ? [0, 0.1] : P.id === 'above' ? [0, 2.6] : P.id === 'gulf' ? [0, 0.4] : [0, 1.3]; for (let i = 0; i < 26; i++) puffs.put(cx + rnd(-1.2, 1.2), cy + rnd(-0.8, 0.8), P.id === 'gulf' ? rnd(-2, 0.4) : 0.35 + rnd(0, 0.3), rnd(-0.4, 0.4), rnd(0, 0.5), rnd(0.2, 0.9), { strong: 0.20, life: rnd(1.2, 2.4) }); for (let i = 0; i < 60; i++) bits.put(rnd(-1.4, 1.4), rnd(1.6, 2.3), rnd(0.1, 0.9), rnd(-0.2, 0.2), 0, rnd(0, 0.4), rnd() < 0.5 ? 0x8a7a66 : 0x4a3f36, 1.6); st.shake(0.05); sound.slam?.(0.5); S.wave = 0.01; }
 
 // ---------------------------------------------------------------- panel
-const pick = ui.pick({ name: 'place', label: 'What stands between them', columns: 2, options: PLACES.map(p => ({ id: p.id, label: p.name })), onPick: id => { sound.wake(); apply(id); } });
-let acts = null; acts = ui.buttons([
-  { name: 'push', label: 'Push it', strong: true, onClick: () => { sound.wake(); doPush(); } },
-  { name: 'bare', label: 'Without growth', onClick: b => { S.growth = !S.growth; b.setAttribute('aria-pressed', String(!S.growth)); show(); st.fresh(); } },
-  { name: 'shut', label: 'Shut it', onClick: b => { sound.wake(); if (S.shut > 0.5) { S.shut = S.shutting = 0; } else S.shutting = 1; b.setAttribute('aria-pressed', String(!!S.shutting)); if (AUTO) S.shut = S.shutting; show(); st.fresh(); } },
+let state = null; const pick = ui.list({ name: 'place', about: id => PLACES.find(p => p.id === id), onPick: id => { sound.wake(); apply(id); } });
+ui.act({ name: 'push', label: 'Push it', onClick: () => { sound.wake(); doPush(); } });
+state = ui.when({ name: 'shut', options: [{ id: 'open', label: 'Open' }, { id: 'closed', label: 'Closed' }], value: 'open', onPick: id => { sound.wake(); if (id === 'open') S.shut = S.shutting = 0; else S.shutting = 1; if (AUTO) S.shut = S.shutting; show(); st.fresh(); } });
+ui.tools([
   { name: 'sizes', label: 'Sizes', onClick: b => { S.sizes = !S.sizes; b.setAttribute('aria-pressed', String(S.sizes)); show(); } },
+  { name: 'bare', label: 'Hide the growth', onClick: b => { S.growth = !S.growth; b.setAttribute('aria-pressed', String(!S.growth)); show(); st.fresh(); } },
 ]);
-const where = ui.status(), idea = ui.text(''), gap = ui.text('What is open'), push = ui.text('What a push does'), shutT = ui.text('How it shuts'), good = ui.text('What speaks for it'), bad = ui.text('What speaks against it'), cost = ui.text('What it costs');
-ui.text('')('For all of them: the growth here has been burnt, cut and healed so often that fire no longer opens it. And if one took all of it away, what people have built here would still keep her out.');
-function say() { const P = S.P; where(P.where + '.'); idea(P.idea); gap(P.gap + '.'); push(P.push); shutT(P.shutText); good(P.good); bad(P.bad); cost(P.cost); }
 
 st.onView(() => { if (!S.b) return; show(); people(); st.fresh(); });
 st.onTick((dt, t) => {
@@ -86,4 +83,4 @@ st.onTick((dt, t) => {
 document.body.addEventListener('pointerdown', () => sound.wake(), { once: true });
 pick.set(PLACES.some(p => p.id === Q.get('place')) ? Q.get('place') : PLACES[0].id); if (Q.get('view')) st.view(Q.get('view'));
 st.start();
-Object.assign(window.__page, { S2: S, PLACES, go(place, view, t = 0.9, o = {}) { S.t = t; if (S.P.id !== place) pick.set(place); st.view(view); S.growth = !o.bare; S.sizes = !!o.sizes; S.shutting = S.shut = o.shut ? 1 : 0; show(); people(); __page.step(0.03); return st.look.name; } });
+Object.assign(window.__page, { S2: S, PLACES, go(place, view, t = 0.9, o = {}) { S.t = t; if (S.P.id !== place) pick.set(place); st.view(view); S.growth = !o.bare; S.sizes = !!o.sizes; S.shutting = S.shut = o.shut ? 1 : 0; state.set(o.shut ? 'closed' : 'open', true); show(); people(); __page.step(0.03); return st.look.name; } });

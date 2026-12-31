@@ -61,7 +61,7 @@ const UP = sequence([
 ]);
 
 export default {
-  id: 'slot', name: 'The slot along the wall', build, growth: GROWTH, saw: 0, down: DOWN, up: UP,
+  id: 'slot', build, growth: GROWTH, saw: 0, down: DOWN, up: UP,
   busy: strikes([-0.42, CELLAR, 0.02], LEFT, [-0.95, CELLAR + 0.92, 0.0], 2.8),
   her: { finds: () => kneel(HER, [0.70, 0, -0.62], RIGHT - 0.1, { hands: [null, [1.22, 0.03, -0.62]] }), cut: () => kneel(HER, [0.66, 0, -0.18], RIGHT, { hands: [[1.10, 0.40, 0.0], [1.24, 0.04, -0.42]] }) },
   views: { finds: { from: [-0.80, 2.04, 0.30], at: [1.36, 0.16, -0.06] }, closer: { from: [0.42, 1.46, 0.04], at: [1.42, 0.02, 0.0] }, below: { from: [-1.42, CELLAR + 1.60, 1.72], at: [0.86, -1.72, -0.05] }, cut: { from: [-3.2, 3.05, 14.2], at: [0.10, 0.06, -0.3] } },

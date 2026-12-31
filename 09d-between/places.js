@@ -42,7 +42,7 @@ const blockOn = ([x, y, z], [w, h, d], tilt, mat = granite()) => { const g = new
 export const PLACES = [
   // ================================================================ across a trough
   {
-    id: 'hatch', name: 'Across a trough', where: 'He is on the other side of a wall',
+    id: 'hatch', where: 'He is on the other side of a wall',
     idea: 'Between the two rooms stands the salting trough, cut from one stone, so that one could work at it from both sides. A second block has been set on it and walled in at both ends. The growth has come in from the left and over the top.',
     gap: 'One gap between the block and the lintel, 30 cm high, at the height of his face', push: 'Everything that is not growth is stone as thick as her arm is long, and the trough weighs three tonnes. Dust.', shutText: 'A flat piece of it slides across the stone from the left.',
     good: 'The calmest picture, and the best place to talk: like two people at a counter. No timber in it, so there is nothing to burn or to kick in.', bad: 'She sees no more of him than his head and his hands, and an opening in a wall is the most ordinary of the eight.', cost: 'Small. A trough and one block. The rest is the kit.',
@@ -62,7 +62,7 @@ export const PLACES = [
   },
   // ================================================================ past a millstone
   {
-    id: 'stone', name: 'Past a millstone', where: 'He is behind a doorway that was blocked on purpose',
+    id: 'stone', where: 'He is behind a doorway that was blocked on purpose',
     idea: 'To shut the thing in, the farmer rolled an old millstone in front of the inner doorway and set two cornerstones against it. The growth has since closed round all three. One corner under the lintel is still open.',
     gap: 'A corner between a lintel, a door post and the round of the stone, 35 cm at its widest', push: 'A push from her side only seats the stone harder. It weighs more than a tonne.', shutText: 'The stone rolls on by a hand, and the growth behind it fills the corner.',
     good: 'It tells what people have already done, and that it was the wrong thing. The shape is unlike anything else in the house.', bad: 'She could ask why nobody rolls it back. One has to see how deep it is grown in.', cost: 'Small to medium. The stone is one good prop, and the same quarry serves for the hand mill upstairs.',
@@ -83,7 +83,7 @@ export const PLACES = [
   },
   // ================================================================ between beam and rock
   {
-    id: 'slant', name: 'Under a fallen pillar', where: 'He is behind what came down',
+    id: 'slant', where: 'He is behind what came down',
     idea: 'The cellar was dug round a rock that nobody could move. The stone pillar beside it has come down on it, and the wall it carried lies on top. Between rock and pillar there is a slanting band of air.',
     gap: '26 cm between rock and pillar, a metre and a half long, rising from her waist to her eyes', push: 'The rock is part of the hill. The pillar weighs more than a tonne, and the wall lies on it, stone for stone.', shutText: 'The growth lets go of the pillar, and it drops on the rock.',
     good: 'The most dramatic. The slant fits a body that swings a hatchet: his face high, his hands low.', bad: 'Wreckage invites the player to look for a way through, and it has to be plain that there is none.', cost: 'Medium. The rock and the pillar are two large one-off pieces.',
@@ -105,7 +105,7 @@ export const PLACES = [
   },
   // ================================================================ nothing but distance
   {
-    id: 'gulf', name: 'Across a pit', where: 'There is no wall. There is no floor either',
+    id: 'gulf', where: 'There is no wall. There is no floor either',
     idea: 'The floor has fallen in, and the growth has taken the pit under it. He is on the pier in the middle, which used to carry the house. Somebody put a ladder down there, and it has swallowed half of it.',
     gap: '3.4 m without a floor, two metres down, under a vault she can touch', push: 'There is nothing to push over. It would only throw him off the pier.', shutText: 'What hangs from the vault lets go and comes down between them like a curtain.',
     good: 'She sees all of him, all the time, from the first step. Nothing looks as if a kick would open it.', bad: 'The player will try to jump. They have to talk across a room, not face to face.', cost: 'Medium to large. Players will jump, so she needs an edge that stops her or a way back up. And what shuts it falls in full view.',
@@ -127,7 +127,7 @@ export const PLACES = [
   },
   // ================================================================ under her feet
   {
-    id: 'pit', name: 'Under her feet', where: 'He is one floor lower than she is',
+    id: 'pit', where: 'He is one floor lower than she is',
     idea: 'The old cistern, dry for years, is covered with two slabs of stone, a foot thick. The growth has pushed one of them aside and holds it there. She walks on the lid, and he is under it.',
     gap: '30 cm wide at the step and narrower further in. His floor is 2.6 m down, so their hands cannot quite meet', push: 'A push presses the slabs into their bed. Each weighs four tonnes.', shutText: 'The growth lets go of the slab, and it slides home.',
     good: 'His light shines up through the floor and draws her in. No wall at all, and the cheapest way to shut it.', bad: 'From further off she sees his light, not him. To talk she has to kneel, and she sees him from above.', cost: 'Smallest. Two slabs of stone and a pit.',
@@ -147,7 +147,7 @@ export const PLACES = [
   },
   // ================================================================ over her head
   {
-    id: 'above', name: 'Over her head', where: 'He is one floor higher than she is',
+    id: 'above', where: 'He is one floor higher than she is',
     idea: 'There was a middle floor between granary and cellar. Most of it has come down. He is on what is left, a ledge with a kerb of stone, twice as high as she is. A pier of brick carries it, and wet growth leans out on both sides.',
     gap: 'No gap at all: 3.3 m straight up, and no hold', push: 'The kerb is one stone. If it broke, he would fall with everything that lies on it.', shutText: 'What hangs from the ceiling lets go and comes down in front of the ledge like a shutter.',
     good: 'She sees all of him against the light, and what he cuts off drops at her feet. To talk he crouches and leans over, so ten minutes need only a few poses.', bad: 'The camera has to look up the whole time. The player will try to climb and has to slide off once.', cost: 'Medium. A room twice as high, though it is only walls.',
@@ -167,7 +167,7 @@ export const PLACES = [
   },
   // ================================================================ his own bar
   {
-    id: 'bar', name: 'Behind a barred door', where: 'Nothing holds him in there. He has locked her out',
+    id: 'bar', where: 'Nothing holds him in there. He has locked her out',
     idea: 'He has shut the cellar door behind him and laid the bar across, so that nobody can stop him. It is made of four squared timbers, a hand and a half thick, from the years of the war, and the growth has already taken one side of the frame. A cellar needs air, so it ends a hand and a half under the lintel.',
     gap: 'The air gap over the door, 32 cm high, at the height of his face', push: 'It was built to keep soldiers out. It does not even rattle, and he stops talking for a while.', shutText: 'The growth closes the gap over the door from behind. The bar is on his side, and nobody lifts it.',
     good: 'What stands between them is his own will. If she talks him round, he lifts the bar himself, and that is the picture everybody will remember.', bad: 'She sees little more than his face. The player must believe that this door cannot be broken, when others in the game can. It is the one barrier made of timber.', cost: 'Small to build. But his face is closer than anywhere else for the whole talk, and lifting the bar is an animation of its own.',
@@ -189,7 +189,7 @@ export const PLACES = [
   },
   // ================================================================ his shadow
   {
-    id: 'shadow', name: 'Only his shadow', where: 'He is right behind it',
+    id: 'shadow', where: 'He is right behind it',
     idea: 'The wall between the two rooms is older than the farm, and it still has its window, a low arch. A stone from the vault has come down across it, and the growth has closed the rest with a sheet as thick as a hand. His lantern shines through, and she sees his shadow, as large as life.',
     gap: 'One corner, as big as a loaf. Enough for a voice and an eye', push: 'The sheet takes the push like a drum skin. The stone weighs more than a horse and sits wedged in the arch, and neither corner beside it is wider than 40 cm. Since he stands right behind it, she will not burn it either.', shutText: 'Nothing moves. A second shadow comes down over his, and the light goes out.',
     good: 'The most growth and the least building, and he is in front of her from the first step. Its end costs next to nothing.', bad: 'She talks to a shadow, and his face is there only in the corner. It has to be plain why she does not simply cut the sheet open: a blade only makes it thicker. And a figure at a window is never far from a cell, so the stone has to lie aslant.', cost: 'Small, and the cheapest to act: most of the talk needs no face.',

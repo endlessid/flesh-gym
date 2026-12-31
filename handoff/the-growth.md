@@ -24,16 +24,16 @@
 
 ## Ways to do it
 
-**Waiting for the choice from round 09.** Two or three ways will stand here, each with a picture, a playable link and a price. Fifty options are on the table:
+**Waiting for the choice from round 09.** Two or three ways will stand here, each with a picture, a playable link and a price. Fifty options are on the table, all of them described in [`09-shared/notes/options.md`](../09-shared/notes/options.md):
 
 | Question | Options | Pictures |
 |---|---|---|
-| How it takes the granary | 10 | [see](../09-shared/pictures/a.jpg) |
-| How it answers the salve | 9 | [see](../09-shared/pictures/b.jpg) |
+| How it fills the granary | 10 | [see](../09-shared/pictures/a.jpg) |
+| How it reacts to the salve | 9 | [see](../09-shared/pictures/b.jpg) |
 | How the boy got down | 7 | [see](../09-shared/pictures/c.jpg) |
-| What stands between them | 8 | [see](../09-shared/pictures/d.jpg) |
-| What gives it away while he strikes | 10 | [see](../09-shared/pictures/e.jpg) |
-| What happens when it fails | 6 | [see](../09-shared/pictures/f.jpg) |
+| What keeps them apart | 8 | [see](../09-shared/pictures/d.jpg) |
+| Warning signs while he strikes | 10 | [see](../09-shared/pictures/e.jpg) |
+| How he gets trapped | 6 | [see](../09-shared/pictures/f.jpg) |
 
 ## What has to stay
 

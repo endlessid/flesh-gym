@@ -14,7 +14,7 @@ const CFG = {
   evening: 8,                         // how long the evening upstairs takes here
   strike: 0.34,                       // when the blade lands, after he begins
 };
-const st = createStage({ title: '09E · While he strikes', exposure: 1.28, background: 0x080706, env: 0.20 }), { scene, ui } = st;
+const st = createStage({ key: 'e', exposure: 1.28, background: 0x080706, env: 0.20 }), { scene, ui } = st;
 const cellar = makeSet('cellar', scene), granary = makeSet('granary', scene), boy = figure('boy'), lamp = lantern(3.2); cellar.group.add(boy.group, lamp);
 const key = new THREE.SpotLight(0xffdcb8, 17, 0, 0.9, 0.9, 2), glow = new THREE.PointLight(0xffa860, 8, 5, 2), cold = new THREE.HemisphereLight(0xaebfd4, 0x4a3a30, 0.62); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.camera.near = 0.4; key.shadow.camera.far = 10; key.shadow.bias = -0.0005; key.shadow.normalBias = 0.02; key.shadow.radius = 3; scene.add(key, key.target, glow, cold);
 const bits = createBits(scene), puffs = createPuffs(scene, { n: 40 }), rnd = random(3);
@@ -23,9 +23,9 @@ const bits = createBits(scene), puffs = createPuffs(scene, { n: 40 }), rnd = ran
 const on = Object.fromEntries(SIGNS.map((s, i) => [s.id, i === 0])), S = { sign: SIGNS[0], blow: 1, t: 0.9, run: false, wave: 0, answers: [], up: false, eve: 0.0, grown: false, blink: 0, stand: 0, last: -1 };
 const level = () => clamp((S.blow - 1) / (CFG.blows - 2)), delay = b => b >= CFG.blows ? -0.28 : lerp(CFG.first, 0, clamp((b - 1) / 18));
 const VIEWS = {
-  cellar: { label: 'In the cellar', from: [0.08, 1.66, 2.15], at: [0.02, 1.19, -1.0], fov: 52, wide: 2.0, free: 0.55 },
-  near: { label: 'Closer', from: [-0.18, 1.42, 0.85], at: [0.14, 1.04, -1.35], fov: 50, wide: 1.25, free: 0.7 },
-  before: { label: 'Upstairs, earlier', from: [granary.O + 0.22, 1.72, 4.15], at: [granary.O + 0.40, 0.92, -0.4], fov: 46, wide: 3.5, free: 0.6 },
+  cellar: { label: 'Cellar', from: [0.08, 1.66, 2.15], at: [0.02, 1.19, -1.0], fov: 52, wide: 2.0, free: 0.55 },
+  near: { label: 'Close-up', from: [-0.18, 1.42, 0.85], at: [0.14, 1.04, -1.35], fov: 50, wide: 1.25, free: 0.7 },
+  before: { label: 'Earlier, upstairs', from: [granary.O + 0.22, 1.72, 4.15], at: [granary.O + 0.40, 0.92, -0.4], fov: 46, wide: 3.5, free: 0.6 },
 };
 // where he stands. He gives ground only on a cut: at the 6th, the 11th and the 16th blow
 const steps = () => on.ground ? (S.blow > 15 ? 3 : S.blow > 10 ? 2 : S.blow > 5 ? 1 : 0) : 0, FLOOR = [[-0.30, 0, -1.27], [-0.47, 0, -1.13], [-0.62, 0, -0.98], [-0.77, 0, -0.80]];
@@ -52,23 +52,18 @@ function light() {
 }
 
 // ---------------------------------------------------------------- panel
-const signs = ui.toggles({ name: 'signs', label: 'What gives it away. Tap one, or put several together', columns: 2, options: SIGNS.map(s => ({ id: s.id, label: s.name })), off: SIGNS.slice(1).map(s => s.id), onChange: (id, v) => { sound.wake(); if (!S.many) { for (const s of SIGNS) signs.set(s.id, s.id === id, true); v = true; } for (const s of SIGNS) on[s.id] = signs.on[s.id]; S.sign = SIGNS.find(s => s.id === id && v) || SIGNS.find(s => on[s.id]) || SIGNS[0]; placeBoy(true); say(); st.fresh(); } });
-const slider = ui.slider({ name: 'blow', left: 'Blow 1', right: 'Blow 20', min: 1, max: 20, step: 1, value: 1, title: 'How many blows have fallen', onInput: v => { if (S.up) { S.eve = (v - 1) / 19; S.grown = false; granary.later(false); } else { S.blow = v; S.run = false; placeBoy(true); } play(false); say(); } });
-let acts = null; acts = ui.buttons([
-  { name: 'play', label: 'Play twenty blows', strong: true, onClick: () => { sound.wake(); if (S.run) return play(false); if (S.up) { S.eve = 0; S.grown = false; granary.later(false); } else { S.blow = 0; S.t = CFG.every; S.answers = []; S.stand = 0; } play(true); } },
-  { name: 'many', label: 'Several at once', onClick: b => { S.many = !S.many; b.setAttribute('aria-pressed', String(S.many)); if (!S.many) { for (const s of SIGNS) signs.set(s.id, s === S.sign, true); for (const s of SIGNS) on[s.id] = s === S.sign; say(); } } },
-  { name: 'all', label: 'All ten', onClick: () => { sound.wake(); S.many = true; acts.many.setAttribute('aria-pressed', 'true'); const all = SIGNS.every(s => on[s.id]); for (const s of SIGNS) { signs.set(s.id, all ? s === S.sign : true, true); on[s.id] = signs.on[s.id]; } placeBoy(true); say(); } },
-]);
-const status = ui.status(), sees = ui.text('What one sees and hears'), before = ui.text('Where she has met it before'), good = ui.text('What speaks for it'), bad = ui.text('What speaks against it'), cost = ui.text('What it costs');
-ui.text('')('What stands between them is left out here, down to the stone in front, so that every sign can be seen. In the game twenty blows take five to ten minutes. Here they take half a minute.');
-function play(v) { S.run = v; acts.play.setAttribute('aria-pressed', String(v)); }
+const signs = ui.list({ name: 'signs', several: true, about: id => SIGNS.find(s => s.id === id), onPick: id => { sound.wake(); if (!S.many) for (const s of SIGNS) on[s.id] = s.id === id; else { on[id] = !on[id]; if (!SIGNS.some(s => on[s.id])) on[id] = true; } S.sign = SIGNS.find(s => s.id === id && on[id]) || SIGNS.find(s => on[s.id]); lit(); placeBoy(true); say(); st.fresh(); } });
+const lit = () => { signs.set(S.sign.id, true); signs.show(SIGNS.filter(s => on[s.id]).map(s => s.id)); };
+const playing = ui.play(() => { sound.wake(); if (S.run) return play(false); if (S.up) { S.eve = 0; S.grown = false; granary.later(false); } else { S.blow = 0; S.t = CFG.every; S.answers = []; S.stand = 0; } play(true); });
+const slider = ui.track({ name: 'blow', inline: true, min: 1, max: 20, step: 1, value: 1, title: 'Blow', onInput: v => { if (S.up) { S.eve = (v - 1) / 19; S.grown = false; granary.later(false); } else { S.blow = v; S.run = false; placeBoy(true); } play(false); say(); } });
+ui.tools([{ name: 'many', label: 'Combine several', onClick: b => { S.many = signs.stay = !S.many; b.setAttribute('aria-pressed', String(S.many)); if (!S.many) { for (const s of SIGNS) on[s.id] = s === S.sign; lit(); placeBoy(true); say(); } } }]);
+function play(v) { S.run = v; playing.set(v); }
 function placeBoy(quiet) { const s = steps(); if (s !== S.stand) { S.stand = s; if (!quiet) S.blink = 1; st.fresh(); } }
 function say() {
-  const s = S.sign, L = S.up ? S.eve : level(), i = L > 0.93 ? 2 : L > 0.34 ? 1 : 0; sees(s.at[i]); before(s.before); good(s.good); bad(s.bad); cost(s.cost); acts.play.textContent = S.up ? 'Play the evening' : 'Play twenty blows';
-  if (S.up) status(S.grown ? 'The next visit. It has grown.' : S.eve < 0.05 ? 'She has just burnt it for the first time.' : S.eve > 0.93 ? 'Her last burst. That night it will grow.' : 'She goes on.'); else { const d = delay(S.blow) * CFG.real / CFG.first; status(on.answer ? `Blow ${S.blow} of 20. It answers ${d < 0 ? 'before the blow falls' : d < 0.12 ? 'in the same moment' : `after ${d.toFixed(1)} seconds`}.` : `Blow ${S.blow} of 20.`, S.blow > 18 ? 'bad' : ''); }
+  slider.read(S.up ? '' : `Blow ${Math.max(1, S.blow)}`); st.note(S.up && S.grown ? 'The next visit' : '');
 }
 
-st.onView(n => { const up = n === 'before'; if (up !== S.up) { S.up = up; play(false); bits.clear(); puffs.clear(); S.answers = []; slider.set(up ? 1 + Math.round(S.eve * 19) : S.blow, true); slider.el.parentElement.firstChild.textContent = up ? 'First burst' : 'Blow 1'; slider.el.parentElement.lastChild.textContent = up ? 'Last burst' : 'Blow 20'; } cellar.group.visible = !up; granary.group.visible = up; light(); say(); st.fresh(); });
+st.onView(n => { const up = n === 'before'; if (up !== S.up) { S.up = up; play(false); bits.clear(); puffs.clear(); S.answers = []; slider.set(up ? 1 + Math.round(S.eve * 19) : S.blow, true); } cellar.group.visible = !up; granary.group.visible = up; light(); say(); st.fresh(); });
 st.onTick((dt, t) => {
   S.time = t; const set = S.up ? granary : cellar;
   if (S.up) { if (S.run) { const a = S.eve; S.eve = Math.min(1, S.eve + dt / CFG.evening); const n = Math.floor(a * 5), m = Math.floor(S.eve * 5); if (on.answer && m !== n) S.answers.push(lerp(CFG.first, 0, m / 5)); slider.set(1 + S.eve * 19, true); if (S.eve >= 1 && a < 1) { play(false); setTimeout(() => S.up && st.between('By the next visit…', () => { S.grown = true; granary.later(true); say(); st.fresh(); }), AUTO ? 0 : 900); } say(); } }
@@ -85,5 +80,5 @@ st.onTick((dt, t) => {
   const quiet = on.still && (S.up ? S.eve : level()) > 0.95; if (quiet !== S.quiet) { S.quiet = quiet; sound.air(quiet ? 0 : 0.9); }
 });
 document.body.addEventListener('pointerdown', () => { sound.wake(); sound.air(0.9); }, { once: true });
-st.setViews(VIEWS, 'cellar'); if (SIGNS.some(s => s.id === Q.get('sign'))) signs.set(Q.get('sign'), true); say(); st.start();
-Object.assign(window.__page, { S2: S, sets: { cellar, granary }, go(ids, blow, view = 'cellar', t = 0.9) { S.many = true; for (const s of SIGNS) { signs.set(s.id, ids === 'all' || ids.includes(s.id), true); on[s.id] = signs.on[s.id]; } S.sign = SIGNS.find(s => on[s.id]) || SIGNS[0]; st.view(view); if (view === 'before') { S.eve = (blow - 1) / 19; } else S.blow = blow; S.t = t; placeBoy(true); slider.set(blow, true); say(); for (let i = 0; i < 40; i++) (S.up ? granary : cellar).apply(S.up ? S.eve : level(), on, i * 0.1, 0.1, { still: true }); __page.step(0.05); return st.look.name; } });
+st.setViews(VIEWS, 'cellar'); { const id = Q.get('sign'); if (SIGNS.some(s => s.id === id)) { for (const s of SIGNS) on[s.id] = s.id === id; S.sign = SIGNS.find(s => s.id === id); } } lit(); say(); st.start();
+Object.assign(window.__page, { S2: S, sets: { cellar, granary }, go(ids, blow, view = 'cellar', t = 0.9) { S.many = true; for (const s of SIGNS) on[s.id] = ids === 'all' || ids.includes(s.id); S.sign = SIGNS.find(s => on[s.id]) || SIGNS[0]; lit(); st.view(view); if (view === 'before') { S.eve = (blow - 1) / 19; } else S.blow = blow; S.t = t; placeBoy(true); slider.set(blow, true); say(); for (let i = 0; i < 40; i++) (S.up ? granary : cellar).apply(S.up ? S.eve : level(), on, i * 0.1, 0.1, { still: true }); __page.step(0.05); return st.look.name; } });

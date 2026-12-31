@@ -72,7 +72,7 @@ const UPWARD = sequence([
 ]);
 
 export default {
-  id: 'over', name: 'Over the top', build, growth: GROWTH, saw: 0, down: DOWN, up: UPWARD,
+  id: 'over', build, growth: GROWTH, saw: 0, down: DOWN, up: UPWARD,
   busy: strikes([1.52, CELLAR, 0.10], LEFT, [1.00, CELLAR + 0.92, 0.04], 2.8),
   her: { finds: () => ({ ...stand(HER, [-0.70, 0, 0.60], RIGHT + 0.30, { head: [0, -0.62], lean: -0.05 }), hands: [null, [-0.36, 0.70, 0.36]] }), cut: () => ({ ...stand(HER, [-1.45, 0, -0.02], RIGHT, { head: [0, -0.55], lean: -0.03 }), hands: [[-0.98, 1.42, 0.14], null] }) },
   views: { finds: { from: [-2.42, 1.62, -0.22], at: [-0.1, 1.62, -0.02], fov: 76, fill: 1.1 }, closer: { from: [-0.06, 3.00, 0.03], at: [1.7, 2.72, -0.02], fov: 58 }, below: { from: [0.42, CELLAR + 1.60, 1.80], at: [1.80, -1.62, -0.05] } },

@@ -3,70 +3,50 @@
 <head>
 <meta charset="utf-8">
 <title>The Flesh</title>
-<meta name="claude:search" content="The Flesh is a set of 3D game prototypes about living flesh growing through a medieval farm cellar. This page is the index of releases: ten ways a living growth takes a log granary on three visits, nine ways it answers a salve, seven ways a boy gets down into the cellar beside it, eight ways to keep a woman and the boy apart, ten cheap signs that it is about to strike back, six staged endings when it does; a boy seen through stone shelves, a wall with vents or a fallen stair, chopping at the growth while his way out slowly closes; the growth taken apart into a few game models with their sizes, three ways it can shut a boy in at the end of a cheese cellar, a study of the growth as one body with weak spots to strike, a third-person room for testing how it closes off a granary and a cellar, an earlier third-person room for comparing design options side by side, a viewer for three looks of the growth, a concept sheet, a traversal course where fire reshapes the growth so you can get past it, a test gym of eight ways flesh can react to a sword and fire, and a first short cellar level. Pick a release to open it.">
+<meta name="claude:search" content="The Flesh is a set of 3D game prototypes about living flesh growing through a medieval farm cellar. This page is the index of releases, one line for each: ten ways a living growth takes a log granary on three visits, nine ways it answers a salve, seven ways a boy gets down into the cellar beside it, eight ways to keep a woman and the boy apart, ten cheap signs that it is about to strike back, six staged endings when it does; a boy seen through stone shelves, a wall with vents or a fallen stair, chopping at the growth while his way out slowly closes; the growth taken apart into a few game models with their sizes, three ways it can shut a boy in at the end of a cheese cellar, a study of the growth as one body with weak spots to strike, a third-person room for testing how it closes off a granary and a cellar, an earlier third-person room for comparing design options side by side, a viewer for three looks of the growth, a concept sheet, a traversal course where fire reshapes the growth so you can get past it, a test gym of eight ways flesh can react to a sword and fire, and a first short cellar level. Pick a release to open it.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-  body { margin: 0; min-height: 100vh; background: #0c0908; color: #d8c8a8; font-family: "Courier New", monospace; display: flex; justify-content: center; }
-  main { max-width: 760px; padding: 48px 24px; }
-  h1 { font-size: 40px; letter-spacing: 10px; color: #a8302c; margin: 0 0 8px; }
-  p { line-height: 1.6; }
-  a.rel { display: block; border: 2px solid #4a3a30; padding: 16px 18px; margin: 16px 0; color: inherit; text-decoration: none; }
-  a.rel:hover, a.rel:focus { border-color: #d2622a; }
-  a.rel b { color: #d2622a; font-size: 18px; }
-  small { opacity: .65; }
-  h2 { color: #d2622a; font-size: 18px; margin: 32px 0 0; letter-spacing: 1px; }
-  .story { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; margin: 14px 0 26px; }
-  .story a.rel { margin: 0; padding: 0 0 14px; }
-  .story img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; margin: 0 0 12px; background: #1a1210; }
-  .story b, .story span { display: block; padding: 0 14px; }
-  .story span { line-height: 1.45; margin-top: 6px; font-size: 15px; }
+  :root { --bg: #0b0908; --line: #2a2420; --ink: #ece4d8; --dim: #9a8f83; --accent: #d98a4c; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16.5px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
+  main { max-width: 620px; margin: 0 auto; padding: max(56px, env(safe-area-inset-top)) 20px 60px; }
+  h1 { font-size: 26px; font-weight: 650; margin: 0 0 22px; }
+  .line { display: flex; align-items: center; gap: 4px; min-height: 58px; border-top: 1px solid var(--line); color: inherit; text-decoration: none; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; } .line::-webkit-details-marker { display: none; }
+  .line:hover span { color: var(--accent); } .line:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  i { flex: none; width: 42px; font-style: normal; color: var(--dim); font-variant-numeric: tabular-nums; } span { flex: 1; } small { color: var(--dim); font-size: 13px; }
+  summary::after { content: ""; flex: none; width: 10px; height: 6px; background: var(--dim); clip-path: polygon(0 0, 100% 0, 50% 100%); } [open] > summary::after { transform: scaleY(-1); } [open] > summary span { font-weight: 650; }
+  .sub { min-height: 46px; margin-left: 46px; border-top: 0; font-size: 15.5px; } .sub i { width: 26px; } details .sub:last-child { margin-bottom: 12px; } i:empty { width: 26px; }
 </style>
 </head>
 <body>
 <main>
-  <h1>THE FLESH</h1>
-  <p>Prototype releases, newest first. Each one is kept as it was. Pages that came out together share a number and get a letter. Everything from 06A on works by touch, except 06B. The others need mouse and keyboard.</p>
-  <h2>09 · Six questions, in the order of the story</h2>
-  <a class="rel" href="09-overview/index.html"><b>09 · All at a glance</b><br>
-    Fifty options from the six pages below, a few pictures each, and four ways to put them together. Mark what to keep and what to drop, and copy the result as text. A good place to begin.</a>
-  <div class="story">
-  <a class="rel" href="09a-granary/index.html"><img src="09-shared/pictures/a.jpg" alt="" width="720" height="450"><b>09A · The granary</b><span>
-    Ten ways the growth takes the house, each on three visits. The last time it is bigger than ever and has left her a lane to walk in.</span></a>
-  <a class="rel" href="09b-salve/index.html"><img src="09-shared/pictures/b.jpg" alt="" width="720" height="450"><b>09B · The salve</b><span>
-    They smear something on it, and it answers. Nine answers: at once, ten seconds later, and what is left of it the next morning. Smear it on yourself.</span></a>
-  <a class="rel" href="09c-way-down/index.html"><img src="09-shared/pictures/c.jpg" alt="" width="720" height="450"><b>09C · How he got down</b><span>
-    Seven ways a boy of ten gets into the cellar during the night. What she finds in the morning, a cutaway, and whether he can come back.</span></a>
-  <a class="rel" href="09d-between/index.html"><img src="09-shared/pictures/d.jpg" alt="" width="720" height="450"><b>09D · Between them</b><span>
-    Eight ways to keep her and the boy apart, more growth than building. Push it, take the growth away, shut it for good.</span></a>
-  <a class="rel" href="09e-signs/index.html"><img src="09-shared/pictures/e.jpg" alt="" width="720" height="450"><b>09E · While he strikes</b><span>
-    Ten cheap signs that it is about to strike back. Nothing changes its shape. Twenty blows, and where she has met each sign before.</span></a>
-  <a class="rel" href="09f-too-late/index.html"><img src="09-shared/pictures/f.jpg" alt="" width="720" height="450"><b>09F · Too late</b><span>
-    Six short scenes of the moment when it fails, on a timeline that shows who has control. What is left of the place, and how each one is done.</span></a>
-  </div>
-  <h2>Before that</h2>
-  <a class="rel" href="08-boy/index.html"><b>08 · The boy</b><br>
-    She sees him and cannot reach him. Three pieces of stone building to see him through, and two ways out for him: back up the gap he came down, or through to her. In twenty blows the opening goes from 0.30 to 0.20 metres, and only small signs give it away. Works by touch.</a>
-  <a class="rel" href="07b-boy/index.html"><b>07B · The boy</b><br>
-    Three ways to shut him in, each built from what a cheese cellar already has: a propped arch whose lintel sinks, a sunken bay that fills up, a cheese press that closes like a lid. Let him strike and see it get worse. Works by touch.</a>
-  <a class="rel" href="07a-pieces/index.html"><b>07A · Pieces</b><br>
-    What has to be built: two general models, placed again and again, and one or two one-offs. See both rooms finished, by piece, or each model laid out with its sizes. Works by touch.</a>
-  <a class="rel" href="06a-looks/index.html"><b>06A · Looks</b><br>
-    The growth as one body, half sponge and half flesh, lining the end of a passage. Compare four ways it shows danger and three weak spots you can strike. Works by touch.</a>
-  <a class="rel" href="06b-space/index.html"><b>06B · Space</b><br>
-    Third person, plain on purpose. The same growth divides a granary or closes a cellar passage and leaves one way through, against the wall. Burn its edge, squeeze past, and change how deep the squeeze is.</a>
-  <a class="rel" href="05-ab/index.html"><b>05A · A/B room</b><br>
-    Third person, built to standard interior sizes. Each test asks one question and builds two or three answers in the same room: press 1, 2 or 3 to swap them from where you stand. Every answer carries a production cost note.</a>
-  <a class="rel" href="05-ab/look-view.html"><b>05B · Looks</b><br>
-    Three ideas of what the growth is made of, beside a person for scale: liver lobes, pale wax, meat shelves. Works by touch.</a>
-  <a class="rel" href="04-concept/index.html"><b>04 · Concept sheet</b><br>
-    Not a game: nine rough sketches that define the look and function of the growth before the next playable. One moving part, the fold, reused from the granary to the ending.</a>
-  <a class="rel" href="03-traversal/index.html"><b>03 · Traversal course</b><br>
-    One tunnel turning from brick to flesh. Fire makes the growth recoil, shrink, tighten or swell for a few seconds; you squeeze, crouch, climb or jump past before it closes. Blades only thicken it.</a>
-  <a class="rel" href="02-gym/index.html"><b>02 · Reaction gym</b><br>
-    One hall, eight gates, each blocked by flesh built a different way. Cut it, burn it, compare. Nothing regrows.</a>
-  <a class="rel" href="01-cellar/index.html"><b>01 · Cellar</b><br>
-    The first level: an abandoned cheese cellar, five rooms and a hallway. Follow the hacking sound to the boy. Flesh regrows.</a>
-  <p><small>WASD move · mouse look · left click sword · right click fireball · Space jump / climb · C crouch (from 03) · 05A and 06B list their own keys on screen</small></p>
+  <h1>The Flesh</h1>
+  <details name="round"><summary class="line"><i>09</i><span>The whole story in six parts</span></summary>
+    <a class="line sub" href="09-overview/index.html"><i></i><span>Compare and pick</span></a>
+    <a class="line sub" href="09a-granary/index.html"><i>A</i><span>How it fills the granary</span></a>
+    <a class="line sub" href="09b-salve/index.html"><i>B</i><span>How it reacts to the salve</span></a>
+    <a class="line sub" href="09c-way-down/index.html"><i>C</i><span>How the boy got down</span></a>
+    <a class="line sub" href="09d-between/index.html"><i>D</i><span>What keeps them apart</span></a>
+    <a class="line sub" href="09e-signs/index.html"><i>E</i><span>Warning signs</span></a>
+    <a class="line sub" href="09f-too-late/index.html"><i>F</i><span>How he gets trapped</span></a>
+  </details>
+  <a class="line" href="08-boy/index.html"><i>08</i><span>Talking to the boy while the gap closes</span></a>
+  <details name="round"><summary class="line"><i>07</i><span>Reusable pieces, trapping the boy</span></summary>
+    <a class="line sub" href="07a-pieces/index.html"><i>A</i><span>The growth as a few models</span></a>
+    <a class="line sub" href="07b-boy/index.html"><i>B</i><span>Three ways to trap the boy</span></a>
+  </details>
+  <details name="round"><summary class="line"><i>06</i><span>One body: its look and its gap</span></summary>
+    <a class="line sub" href="06a-looks/index.html"><i>A</i><span>Danger signs and weak spots</span></a>
+    <a class="line sub" href="06b-space/index.html"><i>B</i><span>Squeezing past it</span> <small title="Needs a mouse and a keyboard">keyboard</small></a>
+  </details>
+  <details name="round"><summary class="line"><i>05</i><span>First comparisons</span></summary>
+    <a class="line sub" href="05-ab/index.html"><i>A</i><span>Rooms, side by side</span> <small title="Needs a mouse and a keyboard">keyboard</small></a>
+    <a class="line sub" href="05-ab/look-view.html"><i>B</i><span>Three materials</span></a>
+  </details>
+  <a class="line" href="04-concept/index.html"><i>04</i><span>Concept sketches</span></a>
+  <a class="line" href="03-traversal/index.html"><i>03</i><span>Obstacle course</span> <small title="Needs a mouse and a keyboard">keyboard</small></a>
+  <a class="line" href="02-gym/index.html"><i>02</i><span>Eight reactions to attacks</span> <small title="Needs a mouse and a keyboard">keyboard</small></a>
+  <a class="line" href="01-cellar/index.html"><i>01</i><span>First cellar level</span> <small title="Needs a mouse and a keyboard">keyboard</small></a>
 </main>
 </body>
 </html>

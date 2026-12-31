@@ -73,7 +73,7 @@ const UP = sequence([
 ]);
 
 export default {
-  id: 'hide', name: 'His hiding place', build, growth: GROWTH, saw: 0, down: DOWN, up: UP,
+  id: 'hide', build, growth: GROWTH, saw: 0, down: DOWN, up: UP,
   busy: strikes([-1.50, CELLAR, 0.02], Math.PI, [-1.44, CELLAR + 0.92, -0.58], 2.8),
   her: { finds: () => kneel(HER, [-0.14, 0, -0.50], 1.35, { hands: [null, [0.24, BIN.sill + 0.03, -0.44]] }), cut: () => kneel(HER, [-0.24, 0, -0.02], RIGHT, { hands: [[0.24, BIN.sill + 0.03, 0.16], null] }) },
   views: { finds: { from: [-1.85, 2.02, 0.30], at: [0.80, 0.20, -0.10] }, closer: { from: [0.05, 1.62, 0.02], at: [0.92, 0.0, -0.10] }, below: { from: [-2.25, CELLAR + 1.45, 1.25], at: [-0.50, CELLAR + 0.55, 0.0] } },

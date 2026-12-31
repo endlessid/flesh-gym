@@ -72,7 +72,7 @@ const UP = sequence([
 ]);
 
 export default {
-  id: 'chute', name: 'The root chute', build, growth: GROWTH, saw: Z, down: DOWN, up: UP,
+  id: 'chute', build, growth: GROWTH, saw: Z, down: DOWN, up: UP,
   busy: strikes([0.34, CELLAR, Z + 0.14], LEFT, [-0.20, CELLAR + 0.92, Z], 2.8),
   her: { finds: () => kneel(HER, [-0.42, 0, 0.42], RIGHT + 0.75, { lean: 0.45, hands: [null, [0.10, 0.44, -0.10]] }), cut: () => kneel(HER, [-0.62, 0, -0.05], RIGHT, { lean: 0.30, hands: [[-0.16, 0.50, 0.06], [0.10, 0.44, -0.40]] }) },
   views: { finds: { from: [-2.0, 1.86, -0.02], at: [0.30, 0.42, -0.26] }, closer: { from: [-0.12, 1.52, -0.22], at: [0.42, 0.26, Z + 0.01] }, below: { from: [2.42, CELLAR + 1.45, 0.95], at: [1.22, -1.80, -0.40], fov: 62 } },

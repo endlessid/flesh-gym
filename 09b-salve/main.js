@@ -8,6 +8,7 @@ import { createSkin, SALVES } from '../09-shared/skin.js';
 import { sound } from '../09-shared/sound.js';
 import * as props from '../09-shared/props.js';
 import { createPaint, strokePlan, twoAtTheWall, lay, along, lasts, PAUSE } from './paint.js';
+import { nameOf } from '../09-shared/options.js';
 import { ANSWERS } from './answers.js';
 
 const CFG = {
@@ -18,7 +19,7 @@ const CFG = {
   post: { x: 1.42, z: 0.10 },                // the post at the right, half sunk in it
   tile: 0.88, gap: 0.10,                     // the nine patches side by side
 };
-const st = createStage({ title: '09B · The salve', exposure: 1.22, background: 0x0d0a08, env: 0.34 }), { scene, ui } = st;
+const st = createStage({ key: 'b', exposure: 1.22, background: 0x0d0a08, env: 0.34 }), { scene, ui } = st;
 
 // ---------------------------------------------------------------- the place: a side of it in the granary, and a post
 const house = createHouse({ bins: 'none', posts: false, cellar: false }); scene.add(house.group); { const p = bag(woods().beam, 12); p.box([CFG.post.x - 0.13, 0, CFG.post.z - 0.13], [CFG.post.x + 0.13, HOUSE.h, CFG.post.z + 0.13], { rough: 0.012 }); house.group.add(p.mesh()); }
@@ -63,9 +64,9 @@ const her = figure('her'), man = figure('her', { colour: 0x7a5b3c, tool: false }
 const S = { a: ANSWERS[0], when: 'ten', now: CFG.ten, dawn: 0, covered: 0, cover: false, play: 0, own: false, done: 0, last: null, t: 0, chosen: false };
 const live = () => S.play > 0 || S.own;
 const VIEWS = {
-  all: { label: 'All nine', from: [0, GRID.y + 0.20, GRID.z + 4.0], at: [0, GRID.y + 0.20, GRID.z], fov: 46, wide: 3.42, free: 0.7, hint: ' ' },
-  close: { label: 'Close', from: [-0.05, 1.22, 2.25], at: [0.02, 1.06, 0], fov: 46, wide: 1.62, free: 0.9 },
-  room: { label: 'From where she stands', from: [-1.05, 1.86, 4.05], at: [-0.05, 1.08, 0], fov: 50, wide: 3.1, free: 0.9 },
+  close: { label: 'Close-up', from: [-0.05, 1.22, 2.25], at: [0.02, 1.06, 0], fov: 46, wide: 1.62, free: 0.9 },
+  room: { label: 'Room', from: [-1.05, 1.86, 4.05], at: [-0.05, 1.08, 0], fov: 50, wide: 3.1, free: 0.9 },
+  all: { label: 'All nine', from: [0, GRID.y - 0.10, GRID.z + 4.75], at: [0, GRID.y - 0.10, GRID.z], fov: 46, wide: 3.42, free: 0.7 },
 };
 function setTime() { U.uAge.value = S.now; U.uMorn.value = S.dawn; for (const t of tiles) { t.s.uniforms.uAge.value = S.now; t.s.uniforms.uMorn.value = S.dawn; } bodies[0].visible = !S.dawn; bodies[1].visible = !!S.dawn; }
 function strokes(full = true) { paint.clear(); S.done = 0; if (full) { lay(paint, PLAN, 0, 99, 0.001); S.done = 99; } }
@@ -82,27 +83,25 @@ function people() {
   who(her, 'her', [-0.72, 0, 0.72], Math.PI, 0); who(man, 'him', [0.78, 0, 0.74], Math.PI, 1);
 }
 function say() {
-  const a = S.a, m = S.dawn ? 'morning' : S.when; idea(`${a.salve}`); now({ once: a.once, ten: a.ten, morning: a.morning }[m]); means(a.means); boy(a.boy); good(a.good); bad(a.bad); cost(a.cost);
-  const v = st.look.name; st.label(v === 'all' ? { words: tiles.map(t => [t.foot, t.a.name]) } : {});
+  const a = S.a; if (tools) tools.cover.hidden = a.id !== 'shines';
+  const v = st.look.name; st.label(v === 'all' ? { words: tiles.map(t => [t.foot, nameOf('b', t.a.id)]) } : {});
   for (const h of hands) h.visible = S.dawn > 0 && v !== 'all' && !!HAND[a.id]; if (HAND[a.id]) for (const h of hands) h.traverse(o => { if (o.material) { o.material.color.set(HAND[a.id]); o.material.opacity = 0.8; } }); hands[1].visible = hands[1].visible && a.id === 'shines';
 }
 function choose(id, quiet) { S.a = ANSWERS.find(a => a.id === id); skin.salve(S.a.n); pick.set(id, true); const c = S.a.id === 'shines' && !(S.when === 'once'); setCover(c); if (!quiet && st.look.name === 'all') st.view('close'); say(); }
-function setCover(v) { S.cover = v; acts?.cover.setAttribute('aria-pressed', String(v)); if (AUTO) S.covered = v ? 1 : 0; }
+function setCover(v) { S.cover = v; tools?.cover.setAttribute('aria-pressed', String(v)); if (AUTO) S.covered = v ? 1 : 0; }
 function moment(id) {
   S.play = 0; S.when = id; S.dawn = id === 'morning' ? 1 : 0; if (id !== 'morning') S.now = id === 'once' ? CFG.once : CFG.ten; else S.now = 60;
-  if (!S.own) strokes(true); if (S.own) { S.own = false; acts.own.setAttribute('aria-pressed', 'false'); } setCover(S.a.id === 'shines' && id !== 'once'); acts?.play.setAttribute('aria-pressed', 'false'); setTime(); light(); people(); say(); st.fresh();
+  if (!S.own) strokes(true); if (S.own) { S.own = false; tools.own.setAttribute('aria-pressed', 'false'); } setCover(S.a.id === 'shines' && id !== 'once'); play?.set(false); setTime(); light(); people(); say(); st.fresh();
 }
 
 // ---------------------------------------------------------------- panel
-const pick = ui.pick({ name: 'answer', label: 'How it answers', columns: 3, small: true, options: ANSWERS.map(a => ({ id: a.id, label: a.name })), onPick: id => { sound.wake(); choose(id); } });
-const pickWhen = ui.pick({ name: 'when', label: 'When', options: [{ id: 'once', label: 'At once' }, { id: 'ten', label: 'Ten seconds later' }, { id: 'morning', label: 'The next morning' }], value: 'ten', onPick: id => { sound.wake(); if (id === 'morning' && !S.dawn) st.between('Then the night.', () => moment(id)); else moment(id); } });
-let acts = null; acts = ui.buttons([
-  { name: 'play', label: 'Play the evening', strong: true, onClick: () => { sound.wake(); if (S.play) return moment('ten'); if (st.look.name === 'all') st.view('close'); S.own = false; acts.own.setAttribute('aria-pressed', 'false'); strokes(false); S.play = 1; S.dawn = 0; S.when = 'once'; S.now = 0; pickWhen.set('once', true); setCover(false); acts.play.setAttribute('aria-pressed', 'true'); setTime(); say(); } },
-  { name: 'own', label: 'Smear it yourself', onClick: () => { sound.wake(); if (S.own) return moment('ten'); if (st.look.name === 'all') st.view('close'); S.play = 0; S.own = true; S.dawn = 0; S.when = 'once'; pickWhen.set('once', true); strokes(false); S.now = 0.01; setCover(S.a.id === 'shines'); acts.play.setAttribute('aria-pressed', 'false'); acts.own.setAttribute('aria-pressed', 'true'); setTime(); light(); say(); st.note('Rub it on with your finger', 4); } },
+const pick = ui.list({ name: 'answer', about: id => ANSWERS.find(a => a.id === id), onPick: id => { sound.wake(); choose(id); } });
+const play = ui.play(() => { sound.wake(); if (S.play) return moment('ten'); if (st.look.name === 'all') st.view('close'); S.own = false; tools.own.setAttribute('aria-pressed', 'false'); strokes(false); S.play = 1; S.dawn = 0; S.when = 'once'; S.now = 0; pickWhen.set('once', true); setCover(false); play.set(true); setTime(); say(); });
+const pickWhen = ui.when({ name: 'when', options: [{ id: 'once', label: 'Right away' }, { id: 'ten', label: '10 s later' }, { id: 'morning', label: 'Next morning' }], value: 'ten', onPick: id => { sound.wake(); moment(id); } });
+let tools = null; tools = ui.tools([
+  { name: 'own', label: 'Smear it yourself', onClick: () => { sound.wake(); if (S.own) return moment('ten'); if (st.look.name === 'all') st.view('close'); S.play = 0; S.own = true; S.dawn = 0; S.when = 'once'; pickWhen.set('once', true); strokes(false); S.now = 0.01; setCover(S.a.id === 'shines'); play.set(false); tools.own.setAttribute('aria-pressed', 'true'); setTime(); light(); say(); st.note('Rub the wall', 4); } },
   { name: 'cover', label: 'Cover the lantern', onClick: () => { sound.wake(); setCover(!S.cover); } },
 ]);
-const idea = ui.text('What they smear on it'), now = ui.text('What one sees'), means = ui.text('What it tells her'), boy = ui.text('What it keeps of the boy'), good = ui.text('What speaks for it'), bad = ui.text('What speaks against it'), cost = ui.text('What it costs');
-ui.text('')('In the first view, tap a patch to choose it. The salve only marks how the growth is drawn on the wall. None of the nine moves it. What it does in the night, she sees the next morning: it has come forward everywhere but where the salve went. What costs most is the same for all nine: two people smearing a wall, with the strokes appearing under their hands.');
 
 // a finger on the wall
 st.hands.down = e => { if (st.look.name === 'all') { const q = st.hit(e, tiles.map(t => t.m)); if (q) { S.tap = { x: e.clientX, y: e.clientY, id: tiles.find(t => t.m === q.object).a.id }; } return false; } if (!S.own) return false; const q = st.hit(e, [bodies[0]]); if (!q) return false; S.last = [q.point.x, q.point.y]; S.finger = e.pointerId; st.canvas.setPointerCapture?.(e.pointerId); paint.dab(S.last, [S.last[0] + 0.004, S.last[1]], S.now); sound.squelch?.(0.4); return true; };
@@ -120,6 +119,6 @@ st.onTick((dt, t) => {
 });
 document.body.addEventListener('pointerdown', () => sound.wake(), { once: true });
 for (const h of hands) press(h, bodies[1]);
-S.ready = true; strokes(true); st.setViews(VIEWS, 'all'); choose(ANSWERS.some(a => a.id === Q.get('answer')) ? Q.get('answer') : 'weeps', true); if (Q.get('answer')) st.view('close'); moment(Q.get('when') || 'ten'); pickWhen.set(S.when, true);
+S.ready = true; strokes(true); st.setViews(VIEWS, 'close'); choose(ANSWERS.some(a => a.id === Q.get('answer')) ? Q.get('answer') : 'weeps', true); moment(Q.get('when') || 'ten'); pickWhen.set(S.when, true);
 st.start();
 Object.assign(window.__page, { S2: S, go(answer, when, view, covered) { choose(answer, true); moment(when); pickWhen.set(when, true); st.view(view || 'close'); if (covered != null) setCover(covered); __page.step(0.05); return st.look.name; }, own(points) { controls.own; for (let i = 1; i < points.length; i++) paint.dab(points[i - 1], points[i], S.now); } });

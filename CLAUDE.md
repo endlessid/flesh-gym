@@ -38,7 +38,7 @@ The designer decides by looking and playing, not by reading.
 - **Kept options may contradict each other.** Treat them as separate routes and take each one further. Never merge them, and never choose between them for him. Say which ones cannot be in the same version only so that the routes can be put together.
 - What he picks to compare is built as an A/B: the answers in the same room, switchable with one key from the same spot.
 - Do not settle an open design question yourself, and do not build one side better than the other.
-- State the trade-off in one line on screen and let the demo do the rest.
+- State the trade-off in one line behind "Details" and let the demo do the rest.
 - If you think everything he picked is wrong, build it anyway and say so in your report.
 
 ## What the designer is asking for now
@@ -98,6 +98,19 @@ Learned from looking at pictures without labels (09):
 - Going pale reads as drying out, so as winning. Dark and wet reads as danger.
 - A small prop can spoil a picture too. A candle is a pale shaft with a rounded end; an oil lamp is not.
 
+## How a page looks
+
+He said this about the first layout of round 09, and it holds for every page from now on.
+
+- As plain as it can be. If a title says it, there is no note behind it. No captions, no introductions, no explanation on the picture.
+- Names explain and stay short: "Hangs from the ceiling", not "Hangs in the roof" or "It lets go". Someone who has never seen the page must know what he will get. Two to five words.
+- Three choices, three places, always the same: which option on the left (on a phone, one bar under the picture that unfolds), which stage at the bottom, which camera at the top right.
+- Everything else is behind "Details", closed by default: one line, one point for, one against, the cost, extra tools.
+- Previews are still pictures. Nothing moves until he presses play. Never a wall of moving pictures.
+- A list of many things shows one group at a time. On the front page a round is one line, and unfolds when it has several pages.
+- Every option, stage and camera stays within reach in one or two presses.
+- Every name stands in one file only (`09-shared/options.js` in round 09). Long texts go into the round's notes.
+
 ## Working baseline
 
 Keep these unless the designer changes them or the production review shows a cheaper way to get the same read. If you want to change one, propose it; do not do it silently.
@@ -119,7 +132,7 @@ The result of this project is one page in `handoff/`: a request to the team that
 
 ## Repo rules
 
-- Each release lives in its own numbered folder and stays playable as it was. Never edit a finished release (01 to 09).
+- Each release lives in its own numbered folder and stays playable as it was. Never edit a finished release (01 to 09) unless he asks for it.
 - Pages that come out in the same round share its number and get a letter: 07A, 07B. Folders follow: `07a-pieces`, `07b-boy`. What both pages need lives in `07-shared`. A round with one page has no letter: `08-boy`.
 - Static files only. No build step, no package install, no network requests. Import three.js from `../vendor/three.module.js`.
 - Sizes are in metres. Every size comes from the round's `metrics.js`: no magic numbers for rooms, doors, gaps or the character.

@@ -17,11 +17,11 @@ const CFG = {
   light: { day: [1.0, 1.0, 0], dusk: [0.62, 0.55, 1], morning: [1.15, 1.25, 0.25] },   // sky, door, lantern
 };
 const VISITS = [
-  { id: 'first', label: 'First sight', caption: '' },
-  { id: 'after', label: 'After fire and cold', caption: 'She tries fire on it, then cold.\nBy the next evening…' },
-  { id: 'morning', label: 'The morning after', caption: 'They smear the salve on it.\nThen the night.' },
+  { id: 'first', label: 'First visit', caption: '' },
+  { id: 'after', label: 'After fire', caption: 'She tries fire on it, then cold.\nBy the next evening…' },
+  { id: 'morning', label: 'After salve', caption: 'They smear the salve on it.\nThen the night.' },
 ];
-const st = createStage({ title: '09A · The granary', exposure: 1.32, background: 0x15130f, env: 0.42 }), { scene, ui } = st;
+const st = createStage({ key: 'a', exposure: 1.32, background: 0x15130f, env: 0.42 }), { scene, ui } = st;
 const day = dayInside(scene), glow = new THREE.PointLight(0xffb87c, 0, 6, 2), torch = new THREE.PointLight(0xffc48a, 0, 5, 2); scene.add(glow, torch); glow.position.set(-2.9, 2.0, 2.1);
 { const l = lantern(); l.position.copy(glow.position).y += 0.15; scene.add(l); }
 const skin = createSkin(), planes = roomPlanes(HOUSE), her = figure('her'); scene.add(her.group);
@@ -105,17 +105,17 @@ const routeOf = P => P.route.map(([x, z]) => [x, P.lift ? ground(P) * smooth(4.2
 function viewsOf(P, v) {
   const r = P.route, a = P.look, y = ground(P), mouth = r[r.length - 4] || r[2], hole = [P.hole.x, y ? y - 0.2 : P.end === 'cart' ? 0.36 : 0.05, P.end === 'cart' ? 2.5 : P.hole.z];
   return {
-    door: { label: 'From the door', from: v === 2 && !S.plain && P.door?.from || [-1.40, 1.95, 6.0], at: v === 2 && !S.plain && P.door?.at || [-0.15, 1.02, -1.2], fov: 52, wide: 4.4, show: { front: !!(v === 2 && !S.plain && P.door?.front) } },
-    ...(v === 2 ? { walk: { label: 'Walk in', route: routeOf(P), eye: P.eye || (y ? 1.45 : 1.72), back: 1.85, fov: 62, start: 0 }, end: { label: 'What she finds', from: P.endFrom || [r[r.length - 1][0] - 0.1, 1.62 + 0.92 * y, r[r.length - 1][1] + 0.9], at: hole, fov: 54, wide: 1.5 } } : {}),
+    door: { label: 'Door', from: v === 2 && !S.plain && P.door?.from || [-1.40, 1.95, 6.0], at: v === 2 && !S.plain && P.door?.at || [-0.15, 1.02, -1.2], fov: 52, wide: 4.4, show: { front: !!(v === 2 && !S.plain && P.door?.front) } },
+    ...(v === 2 ? { walk: { label: 'Walk in', route: routeOf(P), eye: P.eye || (y ? 1.45 : 1.72), back: 1.85, fov: 62, start: 0 }, end: { label: 'End of lane', from: P.endFrom || [r[r.length - 1][0] - 0.1, 1.62 + 0.92 * y, r[r.length - 1][1] + 0.9], at: hole, fov: 54, wide: 1.5 } } : {}),
     cut: { label: 'Cutaway', from: P.fromLeft ? [-9.4, 6.2, 11.0] : [9.8, 6.4, 10.6], at: [0.1, -0.75, -0.9], fov: 36, wide: 10.4, off: true, show: P.fromLeft ? cutLeft : cutShow, free: 3 },
-    above: { label: 'From above', from: [0.01, 16.5, -0.1], at: [0, 0, -0.6], fov: 36, wide: 9.3, off: true, show: planShow, free: 3 },
+    above: { label: 'Top', from: [0.01, 16.5, -0.1], at: [0, 0, -0.6], fov: 36, wide: 9.3, off: true, show: planShow, free: 3 },
   };
 }
 function apply() {
   const P = S.plan, h = houseOf(P); if (S.house && S.house !== h) S.house.group.visible = false; if (S.body) { S.body.mesh.visible = false; for (const o of Object.values(S.body.faces)) o.visible = false; } for (const r of Object.values(roots)) r.visible = false;
   S.house = h; h.group.visible = true; for (const o of h.extra) o.visible = o.userData.visits.includes(S.visit); S.body = bodyOf(P, S.visit); S.body.mesh.visible = true; moveHouse(P, h);
   const [sky, door, warm] = Object.values(CFG.light)[S.visit]; day.hemi.intensity = 1.25 * sky; day.top.intensity = 1.1 * sky; day.door.intensity = 260 * door; day.door.color.set(S.visit === 1 ? 0xf0d2b0 : 0xdfe8f5); glow.intensity = 6.5 * warm; S.s = 0; S.going = false;
-  st.setViews(viewsOf(P, S.visit), 'door'); say(); person(); sizes(); st.fresh();
+  st.setViews(viewsOf(P, S.visit), 'door'); person(); sizes(); st.fresh();
 }
 // in one of the plans the house itself gives way
 function moveHouse(P, h) { const out = (h.move?.(S.visit), P.id === 'push') ? [[0, 0, 0], [0.045, 0.02, 0.01], [0.06, 0.16, 0.34]][S.visit] : [0, 0, 0], { right, back, bins } = h.part; if (back) { back.rotation.x = -out[0]; back.position.z = -out[0] * 1.2; } if (right) { right.rotation.z = -out[1]; right.position.x = out[2] + out[1] * 0.2; right.position.y = out[1] * HOUSE.x1 * 0.98; } if (bins && P.id === 'push') { bins.position.set(S.visit ? 0.10 : 0, 0, S.visit ? -0.12 : 0); bins.rotation.y = S.visit ? 0.05 : 0; } }
@@ -137,23 +137,19 @@ function sizes() {
   if (v === 'cut' && S.sizes) list.push([[3.6, 0, 4.4], [3.6, HOUSE.h, 4.4], m(HOUSE.h)], [[3.6, HOUSE.cellar, 0.5], [3.6, -0.36, 0.5], `cellar ${m(-0.36 - HOUSE.cellar)}`], [[-3.4, 0.03, 4.7], [3.4, 0.03, 4.7], m(7)]);
   st.label({ sizes: list, words });
 }
-st.onView((n, v) => { if (!S.house) return; S.house.show(v.show || {}); rootOf(S.plan).visible = n === 'cut'; cutOpen(n); if (n === 'walk') { S.s = 0; S.going = !AUTO; } else S.going = false; day.door.castShadow = !v.off; day.door.intensity = 260 * Object.values(CFG.light)[S.visit][1] * (n === 'walk' || n === 'end' ? 0.5 : 1); walkSlider?.el.closest('label').toggleAttribute('hidden', n !== 'walk'); person(); sizes(); st.fresh(); });
+st.onView((n, v) => { if (!S.house) return; S.house.show(v.show || {}); rootOf(S.plan).visible = n === 'cut'; cutOpen(n); if (n === 'walk') { S.s = 0; S.going = !AUTO; } else S.going = false; day.door.castShadow = !v.off; day.door.intensity = 260 * Object.values(CFG.light)[S.visit][1] * (n === 'walk' || n === 'end' ? 0.5 : 1); walkSlider?.show(n === 'walk'); person(); sizes(); st.fresh(); });
 
 // ---------------------------------------------------------------- panel
-const pickPlan = ui.pick({ name: 'plan', label: 'How it takes the house', columns: 2, small: true, options: PLANS.map(p => ({ id: p.id, label: p.name })), onPick: id => { S.plan = PLANS.find(p => p.id === id); stopShow(); apply(); } });
-const pickVisit = ui.pick({ name: 'visit', label: 'Which visit', options: VISITS, value: 'first', onPick: id => { stopShow(); const v = VISITS.findIndex(x => x.id === id), forward = v > S.visit; const go = () => { S.visit = v; apply(); }; if (forward) st.between(VISITS[v].caption, go); else go(); } });
-let walkSlider = null; walkSlider = ui.slider({ name: 'walk', left: 'Door', right: 'End of the lane', value: 0, title: 'How far she has walked', onInput: v => { S.going = false; S.s = v / 100 * laneLength(); st.look.s = S.s; person(); } });
-const acts = ui.buttons([{ name: 'play', label: 'Play all three visits', strong: true, onClick: () => { sound.wake(); startShow(); } }, { name: 'sizes', label: 'Sizes', onClick: b => { S.sizes = !S.sizes; b.setAttribute('aria-pressed', String(S.sizes)); sizes(); } }]);
-const status = ui.status(), idea = ui.text(''), now = ui.text('This visit'), lane = ui.text('The lane'), good = ui.text('What speaks for it'), bad = ui.text('What speaks against it'), cost = ui.text('What it costs');
+const pickPlan = ui.list({ name: 'plan', about: id => PLANS.find(p => p.id === id), onPick: id => { S.plan = PLANS.find(p => p.id === id); stopShow(); apply(); } });
+const acts = { play: ui.play(() => { sound.wake(); if (S.show) stopShow(); else startShow(); }) };
+const pickVisit = ui.when({ name: 'visit', options: VISITS, value: 'first', onPick: id => { stopShow(); S.visit = VISITS.findIndex(x => x.id === id); apply(); } });
+let walkSlider = null; walkSlider = ui.track({ name: 'walk', title: 'How far she has walked', onInput: v => { S.going = false; S.s = v / 100 * laneLength(); st.look.s = S.s; person(); } }); walkSlider.show(false);
+ui.tools([{ name: 'sizes', label: 'Sizes', onClick: b => { S.sizes = !S.sizes; b.setAttribute('aria-pressed', String(S.sizes)); if (S.sizes && !['cut', 'above'].includes(st.look.name)) st.view('cut'); sizes(); } }]);
 const laneLength = () => st.length(routeOf(S.plan));
-function say() {
-  const P = S.plan, b = S.body, pc = Math.round(b.share * 100); status(P.id === 'roof' && S.visit ? `It hangs over ${Math.round(b.over * 100)}% of the room.` : `It covers ${pc}% of the floor and stands ${b.top.toFixed(1)} m high.`); idea(P.idea); now(P.text[S.visit]);
-  lane(`${P.lane}. ${P.wide.toFixed(2)} m wide, ${P.high}.` + (S.visit < 2 ? '' : ' Every few seconds a shiver runs along it toward her, with a knock from below: he is at it already.' + (P.lift || P.id === 'roof' || P.id === 'drag' || P.id === 'loft' ? '' : ' Near the end the smears are no higher than a child can reach.'))); good(P.good || ''); bad(P.bad || ''); cost(P.cost || '');
-}
 // first sight, the evening, the morning, and in along the lane
 const SHOW = [[0, 'door', 3.2], [1, 'door', 3.6], [2, 'door', 3.0], [2, 'walk', 99]];
-function startShow() { S.show = true; S.step = -1; S.t = 0; next(); acts.play.setAttribute('aria-pressed', 'true'); }
-function stopShow() { S.show = false; acts?.play.setAttribute('aria-pressed', 'false'); }
+function startShow() { S.show = true; S.step = -1; S.t = 0; next(); acts.play.set(true); }
+function stopShow() { S.show = false; acts?.play.set(false); }
 function next() { S.step++; const s = SHOW[S.step]; if (!s) return stopShow(); const go = () => { if (S.visit !== s[0] || S.step === 0) { S.visit = s[0]; pickVisit.set(VISITS[S.visit].id, true); apply(); } st.view(s[1]); }; S.t = s[2]; if (S.step && s[0] !== SHOW[S.step - 1][0]) { S.t += 2.6; st.between(VISITS[s[0]].caption, go); } else go(); }
 st.onTick((dt, t) => {
   skin.update(t); skin.setAgitation(0.12 + 0.06 * S.visit); glow.intensity = 6.5 * Object.values(CFG.light)[S.visit][2] * (1 + 0.05 * Math.sin(t * 9.1) + 0.04 * Math.sin(t * 14.7));

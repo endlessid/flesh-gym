@@ -21,7 +21,7 @@ An A/B is only useful if the two sides differ in exactly one thing. Same room, s
 - Touch only the files your task names. If you need a change in a shared file (harness, kit, metrics), do not make it. Finish as far as you can and list the change you need in your report. Parallel builders share those files.
 - Every size comes from `metrics.js`. However the growth is built, it must read as one continuous body: no visible stack of pieces, no single scaled-up lump.
 - Collision must match the picture. If it looks passable it is passable, and the reverse.
-- Each variant gets a name and one line saying what differs, shown on screen.
+- Each variant gets a short name that explains it. One line saying what differs goes behind "Details". See "How a page looks" in `CLAUDE.md`.
 - Low-poly is fine. Unclear is not: silhouettes, gaps and the character's size against the room must read at a glance.
 
 ## Check your own work

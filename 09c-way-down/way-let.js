@@ -56,7 +56,7 @@ const UP = sequence([
 ]);
 
 export default {
-  id: 'let', name: 'It let him in', build, growth: GROWTH, saw: GAP.z1 + 0.01, down: DOWN, up: UP, coat: COAT,
+  id: 'let', build, growth: GROWTH, saw: GAP.z1 + 0.01, down: DOWN, up: UP, coat: COAT,
   busy: strikes([-1.10, CELLAR, -0.18], RIGHT, [-0.52, CELLAR + 0.90, -0.24], 2.8),
   her: { finds: () => kneel(HER, [-0.80, 0, 0.32], RIGHT + 0.40, { hands: [null, [-0.44, 0.12, 0.02]] }), cut: () => kneel(HER, [-0.95, 0, -0.02], RIGHT, { hands: [[-0.45, 0.42, 0.06], [-0.42, 0.10, -0.06]] }) },
   views: { finds: { from: [-2.35, 1.85, -0.12], at: [0.02, 0.62, -0.10] }, closer: { from: [-1.18, 1.34, -0.02], at: [-0.10, 0.24, -0.20] }, below: { from: [-2.35, CELLAR + 1.60, 1.15], at: [0.10, -1.55, -0.45] } },

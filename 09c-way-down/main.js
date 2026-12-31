@@ -22,8 +22,8 @@ const CFG = {
   },
   colour: { path: 0xa9e6d6, shut: 0xff6a4a },
 };
-const MOMENTS = [{ id: 'night', label: 'Last night' }, { id: 'morning', label: 'This morning' }, { id: 'back', label: 'If he listens' }];
-const st = createStage({ title: '09C · How he got down', exposure: 1.32, background: 0x14120f, env: 0.40, fov: 52 }), { scene, ui } = st;
+const MOMENTS = [{ id: 'night', label: 'Last night' }, { id: 'morning', label: 'This morning' }, { id: 'back', label: 'Way back' }];
+const st = createStage({ key: 'c', exposure: 1.32, background: 0x14120f, env: 0.40, fov: 52 }), { scene, ui } = st;
 
 // ---------------------------------------------------------------- light
 const hemi = new THREE.HemisphereLight(0xffffff, 0xffffff, 1), sun = new THREE.DirectionalLight(0xffffff, 1), front = new THREE.DirectionalLight(0xfff1df, 1), hole = new THREE.PointLight(0xffa14d, 0, 4.2, 1.7), lamp = new THREE.PointLight(0xffb066, 0, 5.5, 1.8); scene.add(hemi, sun, sun.target, front, front.target, hole, lamp);
@@ -47,10 +47,10 @@ function pathOf(W) { if (!paths[W.id]) { const g = paths[W.id] = new THREE.Group
 // Inside the house one stands still and looks about, so that nobody ends up in a wall: the stage's walking camera, on a walk of no length.
 // from, at: where the eyes are and what they look at. A narrow picture gets a wider angle instead of more distance
 const EYE = 1.6, shape = 1.07;
-function eyes(v) { const a = [v.from[0], v.from[1] - EYE, v.from[2]], b = [v.at[0], v.at[1] - EYE + 0.42, v.at[2]], k = Math.max(1, shape / st.aspect()); return { ...v, route: [a, b], eye: EYE, back: 0, ahead: Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), start: 0, fov: Math.atan(Math.tan(v.fov * Math.PI / 360) * k) * 360 / Math.PI, hint: 'Drag to look around · pinch to zoom' }; }
+function eyes(v) { const a = [v.from[0], v.from[1] - EYE, v.from[2]], b = [v.at[0], v.at[1] - EYE + 0.42, v.at[2]], k = Math.max(1, shape / st.aspect()); return { ...v, raw: true, route: [a, b], eye: EYE, back: 0, ahead: Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), start: 0, fov: Math.atan(Math.tan(v.fov * Math.PI / 360) * k) * 360 / Math.PI }; }
 const knife = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0), side = new THREE.Plane(new THREE.Vector3(1, 0, 0), -SLICE.x0 - END);
 function viewsOf(W) {
-  const v = W.views, names = { finds: S.moment === 'morning' ? 'What she finds' : 'From the lane', closer: 'Closer', cut: 'Cutaway', below: 'From below' };
+  const v = W.views, names = { finds: 'Her view', closer: 'Close-up', cut: 'Cutaway', below: 'Cellar' };
   // on a narrow screen the buttons and the note take a share of the height, so the cutaway stands a little further off
   const cut = { from: [-5.15, 3.15, 14.1], at: [0.46, 0.06, -0.3], ...v.cut }, k = st.canvas.clientWidth < 700 ? 1.09 : 1; cut.from = cut.from.map((x, i) => cut.at[i] + (x - cut.at[i]) * k);
   return { finds: eyes({ fov: 55, ...v.finds, label: names.finds }), closer: eyes({ fov: 50, ...v.closer, label: names.closer }), cut: { fov: 31.5, wide: 6.3, off: true, free: 1.2, sawn: true, ...cut, label: names.cut }, below: eyes({ fov: 56, ...v.below, label: names.below }) };
@@ -61,7 +61,7 @@ function apply(view) {
   for (const b of Object.values(bodies)) { b.mesh.visible = false; if (b.sawn) b.sawn.visible = false; } for (const p of Object.values(paths)) p.visible = false;
   S.site = site; S.body = body; site.group.visible = body.mesh.visible = true;
   const L = CFG.light[night() ? 'night' : 'day']; hemi.color.set(L.skyC); hemi.groundColor.set(L.groundC); hemi.intensity = L.sky; sun.color.set(L.sunC); sun.intensity = L.sun * (W.light.sun ?? 1);
-  st.setViews(viewsOf(W), view || 'finds'); if (view && st.look.name !== view) st.view(view); say(); pose(); look(); st.note(night() ? 'Last night. Nobody in the game sees this.' : S.moment === 'back' ? W.blocked || '' : '');
+  st.setViews(viewsOf(W), view || 'finds'); if (view && st.look.name !== view) st.view(view); slide.show(S.moment !== 'morning'); pose(); look(); st.note(S.moment === 'back' ? W.blocked || '' : '');
 }
 function look() {
   if (!S.site) return; const W = S.way, cut = sawn(), L = CFG.light[night() ? 'night' : 'day']; S.site.show(cut); knife.constant = W.saw ?? 0; skin.material.clippingPlanes = cut ? [knife, side] : null; for (const o of S.body.films) o.material.clippingPlanes = skin.material.clippingPlanes; for (const o of S.site.when || []) { const u = o.userData; o.visible = (!u.when || u.when.includes(S.moment)) && (!u.view || (u.view === st.look.name && !night())); if (u.make && o.visible && u.sawn === cut) { o.add(u.make()); u.make = null; } } for (const b of Object.values(bodies)) if (b.sawn) b.sawn.visible = false; if (cut) { const f = S.body.face(); if (!f.parent) scene.add(f); f.visible = true; }
@@ -70,7 +70,7 @@ function look() {
 }
 function labels() {
   const W = S.way, v = st.look.name, words = [...(W.words?.[`${S.moment} ${v}`] || [])], sizes = []; if (v === 'cut') words.push([[-2.62, 1.75, 0], 'granary'], [[-2.62, -2.55, 0], 'cellar']); if (S.sizes) { if (v === 'cut') sizes.push([[-2.35, M.house.cellarFloor, 0.3], [-2.35, 0, 0.3], `${(-M.house.cellarFloor).toFixed(2)} m`]); else sizes.push(...((!night() && W.sizes.views?.[v]) || (v === 'below' ? W.sizes.below || [] : W.sizes.lines))); }
-  st.label({ sizes, words }); card.show(S.sizes ? W.sizes.hole : null, v === 'cut', !!st.page.note()); if (S.sizes && v !== 'cut') document.getElementById('hint').classList.add('gone');
+  st.label({ sizes, words }); card.show(S.sizes ? W.sizes.hole : null, v === 'cut', !!st.page.note());
 }
 function people() { const v = st.look.name, W = S.way; her.group.visible = S.moment === 'morning' && v !== 'closer' && (v !== 'finds' || !!W.her.finds); if (her.group.visible) her.pose(v === 'finds' ? W.her.finds() : W.her.cut()); }
 
@@ -80,31 +80,27 @@ function pose() {
   const at = p.lamp && p.lamp !== 'hand' ? p.lamp : [now.hands[0].x, now.hands[0].y, now.hands[0].z]; light.position.set(...at); lamp.position.set(at[0], at[1] - 0.06, at[2] + 0.24); const L = CFG.light[night() ? 'night' : 'day']; lamp.intensity = L.lamp * (p.lit ?? 1) * (1 + 0.05 * Math.sin(S.time * 9.1) + 0.04 * Math.sin(S.time * 14.7));
   const c = cord.geometry.attributes.position; cord.visible = !!p.empty && p.lamp !== 'hand' && !p.loose; if (cord.visible) { c.setXYZ(0, p.hip[0], p.hip[1], p.hip[2]); c.setXYZ(1, ...at); c.needsUpdate = true; } S.site.move?.(p, S.moment, S.t);
 }
-function play(on, from) { S.playing = on; if (from != null) { S.t = from; S.cue = -1; } S.wait = 0; if (buttons) { buttons.play.setAttribute('aria-pressed', String(on)); } look(); }
+function play(on, from) { S.playing = on; if (from != null) { S.t = from; S.cue = -1; } S.wait = 0; playing?.set(on); look(); }
 function finished() {
-  if (night()) { S.wait += 1e-6; } else { S.playing = false; buttons.play.setAttribute('aria-pressed', 'false'); look(); }
+  if (night()) { S.wait += 1e-6; } else { S.playing = false; playing.set(false); look(); }
 }
 st.onView((n, v) => { if (!S.site) return; if (v.route) { st.look.far = st.look.far0 = 1; S.fov = v.fov; } look(); });
 st.canvas.addEventListener('wheel', e => { if (st.look.walk) st.look.far = clamp(st.look.far * Math.exp(e.deltaY * 0.0012), 0.45, 1.25); }, { passive: true });
 
 // ---------------------------------------------------------------- panel
-let buttons = null;
-const pickWay = ui.pick({ name: 'way', label: 'How the boy got down into the cellar', columns: 2, small: true, options: WAYS.map(w => ({ id: w.id, label: w.name })), onPick: id => { S.way = WAYS.find(w => w.id === id); S.t = 0; S.playing = false; apply(st.look.name || 'finds'); if (S.moment !== 'morning') play(!AUTO, 0); else buttons?.play.setAttribute('aria-pressed', 'false'); } });
-const pickMoment = ui.pick({ name: 'moment', label: 'When', options: MOMENTS, value: S.moment, onPick: id => { sound.wake(); const was = S.moment; S.moment = id; S.t = 0; apply(id === 'morning' ? (was === 'morning' ? st.look.name : 'finds') : 'cut'); if (id !== 'morning') play(!AUTO, 0); else play(false); } });
-const slide = ui.slider({ name: 'time', left: 'Start', right: 'End', title: 'How far he has got', onInput: v => { const a = acts(); if (!a) return; S.playing = false; buttons.play.setAttribute('aria-pressed', 'false'); S.t = v / 100 * a.d; pose(); look(); } });
-buttons = ui.buttons([{ name: 'play', label: 'Play', strong: true, onClick: () => { sound.wake(); if (S.moment === 'morning') { pickMoment.set('night'); return; } const a = acts(); play(!S.playing, S.t >= a.d - 0.02 ? 0 : S.t); } }, { name: 'sizes', label: 'Sizes', onClick: b => { S.sizes = !S.sizes; b.setAttribute('aria-pressed', String(S.sizes)); look(); } }]);
-const status = ui.status(), idea = ui.text(''), sees = ui.text('What she sees first'), was = ui.text('What it was for'), follow = ui.text('Why she cannot follow'), back = ui.text('Can he come back'), good = ui.text('What speaks for it'), bad = ui.text('What speaks against it'), cost = ui.text('What it costs'); ui.text('Who is who')('He is the boy, ten years old. She is the player character, a grown woman, who comes in the morning.');
-function say() {
-  const W = S.way; idea(W.idea); sees(W.sees); was(W.was); follow(W.follow); back(W.back); good(W.good); bad(W.bad); cost(W.cost); status(W.status[0], W.status[1]); slide.el.closest('label').toggleAttribute('hidden', S.moment === 'morning');
-  buttons.play.textContent = S.moment === 'back' ? (W.status[1] === 'bad' ? 'Play him trying' : 'Play him coming back') : 'Play him going down';
-}
+let playing = null;
+const pickWay = ui.list({ name: 'way', about: id => WAYS.find(w => w.id === id), onPick: id => { S.way = WAYS.find(w => w.id === id); S.t = 0; S.playing = false; apply(st.look.name || 'finds'); if (S.moment !== 'morning') play(!AUTO, 0); else playing?.set(false); } });
+playing = ui.play(() => { sound.wake(); if (S.moment === 'morning') { pickMoment.set('night'); return; } const a = acts(); play(!S.playing, S.t >= a.d - 0.02 ? 0 : S.t); });
+const pickMoment = ui.when({ name: 'moment', options: MOMENTS, value: S.moment, onPick: id => { sound.wake(); const was = S.moment; S.moment = id; S.t = 0; apply(id === 'morning' ? (was === 'morning' ? st.look.name : 'finds') : 'cut'); if (id !== 'morning') play(!AUTO, 0); else play(false); } });
+const slide = ui.track({ name: 'time', title: 'How far he has got', onInput: v => { const a = acts(); if (!a) return; S.playing = false; playing.set(false); S.t = v / 100 * a.d; pose(); look(); } });
+ui.tools([{ name: 'sizes', label: 'Sizes', onClick: b => { S.sizes = !S.sizes; b.setAttribute('aria-pressed', String(S.sizes)); look(); } }]);
 
 // ---------------------------------------------------------------- the loop
 st.onTick((dt, t) => {
   S.time = t; if (st.look.walk) st.look.fov = S.fov * clamp(st.look.far, 0.45, 1.25); skin.update(t); skin.setAgitation(night() ? 0.05 : 0.20); bits.step(dt); puffs.step(dt); const a = acts();
   if (S.playing && a) {
     const was = S.t; S.t = Math.min(a.d, S.t + dt); if (!slide.held()) slide.set(S.t / a.d * 100, true); for (const m of a.moves) if (m.cue && m.t0 + (m.cueAt || 0) >= was && m.t0 + (m.cueAt || 0) < S.t) m.cue({ sound, bits, puffs, shake: st.shake });
-    if (S.t >= a.d) { if (night()) { S.wait += dt; if (S.wait > CFG.hold && S.playing) { S.playing = false; const v = st.look.name; st.between('Then it grew again.\nThe next morning…', () => { pickMoment.set('morning', true); S.moment = 'morning'; S.t = 0; buttons.play.setAttribute('aria-pressed', 'false'); apply(v); }); } } else finished(); }
+    if (S.t >= a.d) { if (night()) { S.wait += dt; if (S.wait > CFG.hold && S.playing) { S.playing = false; const v = st.look.name; st.between('Then it grew again.\nThe next morning…', () => { pickMoment.set('morning', true); S.moment = 'morning'; S.t = 0; playing.set(false); apply(v); }); } } else finished(); }
   }
   pose();
 });

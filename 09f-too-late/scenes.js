@@ -24,7 +24,7 @@ const SEVEN = 'The growth by the opening does not stir.';
 export const SCENES = [
   // ================================================================ 1
   {
-    id: 'snap', name: 'It snaps shut', hush: 4.4, shut: 6.02, rest: 7.6, run: 11.4,
+    id: 'snap', hush: 4.4, shut: 6.02, rest: 7.6, run: 11.4,
     idea: 'After the last blow everything stops for a second. Then the growth beside the opening slams across it, from one side.',
     moves: 'One stiff slab, 1.9 by 1.1 m. It slides 1.6 m in a third of a second, and gives a little when it hits the cut stone.',
     left: 'A flat wall of it from the shelf up to the vault; the timber is buried in it. His lantern glows through, dull red, then goes out.',
@@ -60,7 +60,7 @@ export const SCENES = [
   },
   // ================================================================ 2
   {
-    id: 'swing', name: 'Between two swings', hush: 2.3, shut: 8.2, rest: 8.75, run: 11.55,
+    id: 'swing', hush: 2.3, shut: 8.2, rest: 8.75, run: 11.55,
     idea: 'The last blow sets her lantern swinging, in and out behind a stone pier: a second of light, a second of dark. In the light nothing ever moves; after every dark it has come further.',
     moves: 'Only the lantern. Three copies of one stiff slab are put in place, one in every dark.',
     left: 'A wall in three flat layers under the timber. Whenever her light swings away, his shows through.',
@@ -102,7 +102,7 @@ export const SCENES = [
   },
   // ================================================================ 3
   {
-    id: 'lets-go', name: 'It lets go', hush: 4.0, shut: 9.2, rest: 10.6, run: 12.0,
+    id: 'lets-go', hush: 4.0, shut: 9.2, rest: 10.6, run: 12.0,
     idea: 'All this time it has been carrying something: the floor of a grain bin over his head. It stops carrying, and the grain comes down.',
     moves: 'The trunk leans back by a hand’s width. Then a flat heap rises by 1.4 m behind the falling grain, and a slope of it spreads over the shelf; the rest is points and dust.',
     left: 'The opening packed flush with grain, and a heap on her side, under the shelf. Weeks later it sprouts.',

@@ -14,13 +14,12 @@ const CFG = {
   idle: 2.5,                           // seconds from blow to blow while nothing plays
   moment: [1.7, 2.6],                  // "Only the moment": from this long before he is shut in to this long after
   wait: 5,                             // seconds until the page itself goes on when nobody holds the button
-  narrow: 0.88,                        // on a phone the talking shots go a little closer
   free: { free: 0.42, taken: 0 },      // how far the player may turn the camera in a shot
 };
 const ALL = [...SCENES, ...MORE];
 for (const s of ALL) { s.end = s.run + RUN; s.all = [...s.shots, ...RUNS[s.id].shots.map(q => ({ ...q, at: q.at + s.run }))]; s.all.forEach((q, i) => { q.len = (s.all[i + 1]?.at ?? s.end) - q.at; }); const sounds = []; for (let q = 0.25; q < s.hush - 1.0; q += 1.55) sounds.push([q, null, n => n.breath()]); for (let q = 0.55, i = 0; q < 4.75; q += 0.315, i++) sounds.push([s.run + q, null, n => n.step(q > 3.4 ? 1.1 : 0.9 + 0.2 * (i % 2))]); sounds.push([s.run + 4.6, null, n => n.wind()]);
   s.noise = [...s.cues, ...RUNS[s.id].cues().map(([q, ...x]) => [q + s.run, ...x]), ...sounds]; }
-const st = createStage({ title: '09F · Too late', exposure: CFG.exposure, background: 0x080605, env: CFG.env }), { ui, look } = st, w = createWorld(st);
+const st = createStage({ key: 'f', exposure: CFG.exposure, background: 0x080605, env: CFG.env }), { ui, look } = st, w = createWorld(st);
 const S = { s: ALL[0], t: 0, playing: false, until: 99, view: 'scene', wait: 0, idle: 0, held: false, slack: 0, stood: 0, auto: false, tug: 99, tugged: false, sprout: false };
 w.onDrip = () => { if (S.playing) sound.drip(0.9); };
 w.bite = (k = 1) => { w.chips([-0.24, 1.12, -1.66], [0.03, 0.03, 0.03], 14 * k, { v: [0.7, 1.0, 0.7], any: 0.6, colours: [0x7a3428, 0x5c2018, 0x8a4030], life: 0.9 }); };
@@ -43,7 +42,7 @@ function aim(c, free, walls, dt) {
   F.set(...c.from); A.set(...c.at); D.subVectors(A, F); const long = D.length(); D.normalize(); const p = c.pivot || long; I.copy(F).addScaledVector(D, p); const bt = Math.atan2(-D.x, -D.z), bl = Math.asin(-D.y); let turn = bt + turned.turn, lift = clamp(bl + turned.lift, -1.2, 1.45), far = p * turned.zoom;
   if (walls) { const co = Math.cos(lift), dx = Math.sin(turn) * co, dy = Math.sin(lift), dz = Math.cos(turn) * co; let ok = 0.30; for (let q = 0.30; q <= far; q += 0.04) { if (blocked(I.x + dx * q, I.y + dy * q, I.z + dz * q)) break; ok = q; } far = Math.min(far, ok + 0.04); }
   const k = w.kick, t = w.clock, still = 1 - w.still, sx = CFG.sway * still * Math.sin(t * 0.83) + k * Math.sin(t * 71), sy = CFG.sway * still * Math.sin(t * 1.13 + 1) + k * Math.cos(t * 83); look.at.set(I.x + sx, I.y + sy, I.z); look.turn0 = bt; look.lift0 = bl; look.free = free; look.turn = turn; look.lift = lift; look.far = look.far0 = far;
-  const fov = c.fov * (S.view === 'scene' && walls && st.aspect() < 1.15 ? CFG.narrow : 1), wide = c.wide ? 2 * Math.atan(c.wide / 2 / long / st.aspect()) * 180 / Math.PI : 0; look.fov = Math.max(fov, wide); turned.last = { turn: look.turn, lift: look.lift, far: look.far };
+  const fov = st.widen(c.fov), wide = c.wide ? 2 * Math.atan(c.wide / 2 / long / st.aspect()) * 180 / Math.PI : 0; look.raw = true; look.fov = Math.max(fov, wide); turned.last = { turn: look.turn, lift: look.lift, far: look.far };
 }
 
 // labels are only made anew when they say something else
@@ -61,7 +60,7 @@ function picture(dt = 0) {
   else if (S.view === 'yard') { aim(v, 0.35, false, dt); if (s.id === 'door') w.her.group.visible = false; label({}); }
   else { const h = run ? { from: [8.2, 8.4, 9.6], at: [0, 0.6, 5.0], fov: 40, show: { ...s.how.show, 'pass right': false, 'cell right': false, 'pass left': true, rib: true, end: true, yard: false } } : s.how; show = h.show; aim({ ...h, wide: run ? 10 : 6.4 }, 3, false, dt); w.L.air = 1.9; w.L.work = 1.5; w.haze = 0.7; if (run) RUNS[s.id].marks?.(t - s.run, w); const m = run ? { words: RUNS[s.id].words } : s.how.marks(t, w); label(m); const c = shotCam(s, i, t); if (!run || t - s.run < 3.3) w.showEye(c.from, c.at, c.fov); }
   if (S.view !== 'yard' && !(run && t - s.run > 3.2)) w.L.yard = S.view === 'how' ? 0 : w.L.yard;
-  w.finish(dt, { show }); if (st.note !== null) st.note(note); if (!PHONE || S.playing || S.view !== 'scene' || beat % 3 === 0) st.fresh(); if (S.view === 'left') strip.show(s.rest, { see: S.sprout ? 'Weeks later the grain has sprouted, toward the daylight.' : s.left }, S.sprout ? 901 : 900, 'What stays'); else if (S.view === 'yard') strip.show(t, { see: s.all[s.all.length - 1].see }, 902, 'After the run'); else strip.show(t, s.all[i], i); return i;
+  w.finish(dt, { show }); if (st.note !== null) st.note(note); if (!PHONE || S.playing || S.view !== 'scene' || beat % 3 === 0) st.fresh(); strip.show(S.view === 'left' ? s.rest : t, S.view === 'left' || S.view === 'yard' ? '' : s.all[i].who); return i;
 }
 // particles are the only thing with a memory: run the last seconds again, without a sound
 function rewind(t) { const s = S.s; w.clearFx(); const from = Math.max(0, t - 2.6), d = 1 / 30; for (let q = from; q < t - 1e-4; q += d) { fire(q, q + d, true); w.stepFx(d); } }
@@ -81,30 +80,25 @@ function tick(dt) {
   } else { strip.hold.hidden = true; if (S.view === 'scene' && S.t < 0.02) { const a = (S.idle - dt) % CFG.idle, b = S.idle % CFG.idle; if (a < 0.9 && b >= 0.9) w.bite(); w.stepFx(dt); } }
   picture(dt);
 }
-function play(from = 0, until = 99) { sound.wake(); warm(true); if (S.view !== 'how') { if (S.view !== 'scene') { S.view = 'scene'; st.view('scene'); } } S.t = from; S.until = until; S.playing = true; S.held = S.auto = false; S.stood = 0; S.slack = 0; rewind(from); sound.air(1); acts.play.textContent = 'Stop'; document.getElementById('hint').classList.add('gone'); }
-function stop() { S.playing = false; strip.hold.hidden = true; sound.quiet(0.25); acts.play.textContent = 'Play the scene'; }
+function play(from = 0, until = 99) { sound.wake(); warm(true); if (S.view !== 'how') { if (S.view !== 'scene') { S.view = 'scene'; st.view('scene'); } } S.t = from; S.until = until; S.playing = true; S.held = S.auto = false; S.stood = 0; S.slack = 0; rewind(from); sound.air(1); playing.set(true); }
+function stop() { S.playing = false; strip.hold.hidden = true; sound.quiet(0.25); playing.set(false); }
 function seek(t) { if (S.playing) stop(); if (S.view === 'left' || S.view === 'yard') { S.view = 'scene'; st.view('scene'); } S.t = clamp(t, 0, S.s.end); S.slack = 0; rewind(S.t); picture(0); }
 
 // ---------------------------------------------------------------- views and panel
 const viewsOf = s => ({
-  scene: { label: 'The scene', from: [0.10, 1.66, 3.18], at: [0.04, 1.40, 0], fov: 50 },
-  left: { label: 'What is left', ...(s.leftCam || { from: [0.12, 1.62, 3.05], at: [0.02, 1.32, 0.1], fov: 52, pivot: 1.75 }), hint: 'What stays when it is over. Drag to look round' },
-  yard: { label: 'From the yard', ...(s.id === 'door' ? INTO : outCam), hint: 'What the passage looks like after she has run' },
-  how: { label: 'How it is done', from: s.how.from, at: s.how.at, fov: s.how.fov, off: true, free: 3 },
+  scene: { label: 'Scene', from: [0.10, 1.66, 3.18], at: [0.04, 1.40, 0], fov: 50 },
+  left: { label: 'Aftermath', ...(s.leftCam || { from: [0.12, 1.62, 3.05], at: [0.02, 1.32, 0.1], fov: 52, pivot: 1.75 }) },
+  yard: { label: 'Outside', ...(s.id === 'door' ? INTO : outCam) },
+  how: { label: 'Cutaway', from: s.how.from, at: s.how.at, fov: s.how.fov, off: true, free: 3 },
 });
 st.onView((n, v) => { if (!ready) return; const was = S.view; S.view = n; turned.turn = turned.lift = 0; turned.zoom = 1; turned.last = null; if (n === 'left') { if (S.playing) stop(); S.wait = 0; S.tug = 99; S.tugged = false; w.clearFx(); sound.on && sound.air(0.4); } if (n === 'yard') { if (S.playing) stop(); w.clearFx(); } if ((was === 'left' || was === 'yard') && n !== was && !S.playing) { sound.quiet(); rewind(S.t); } extras(); picture(0); });
-let ready = false, acts = null, pickScene = null;
-const strip = createStrip(st, { onSeek: t => { sound.wake(); seek(t); }, onHold: v => { S.held = v; } });
-pickScene = ui.pick({ name: 'scene', label: 'How it shuts him in', columns: 2, small: true, options: ALL.map(s => ({ id: s.id, label: s.name })), onPick: id => choose(id) });
-acts = ui.buttons([{ name: 'play', label: 'Play the scene', strong: true, onClick: () => S.playing ? stop() : play(S.t > 0.02 && S.t < S.s.end - 0.05 ? S.t : 0) }, { name: 'moment', label: 'Only the moment', onClick: () => play(Math.max(0, S.s.shut - CFG.moment[0]), Math.min(S.s.shut + CFG.moment[1], S.s.run)) }, { name: 'touch', label: 'Touch the strap', onClick: () => { sound.wake(); if (S.view !== 'left') st.view('left'); touch(); } }, { name: 'later', label: 'Weeks later', onClick: () => { sound.wake(); const v = !S.sprout; if (S.view !== 'left') st.view('left'); S.sprout = v; S.wait = 9; extras(); picture(0); } }]);
-const idea = ui.text(''), moves = ui.text('What really moves'), left = ui.text('What is left'), away = ui.text('The run'), pieces = ui.text('What has to be made'), good = ui.text('What speaks for it'), bad = ui.text('What speaks against it'), cost = ui.text('What it costs');
-ui.text('For all six')('If she has walked away before it happens, “Behind her back” can stand in for any of them: when she returns, it is shut. His way in, upstairs, has to close at the same moment, or he climbs out again: one small piece of growth over the hole. And the run is drawn as if the player had control. Then standing still has to cost her something, which is a second ending to build.');
-const list = document.createElement('details'), rows = document.createElement('ol'); { const h = document.createElement('summary'); h.textContent = 'All shots, second by second'; list.append(h, rows); document.getElementById('panel').append(list); }
-function extras() { acts.touch.hidden = S.s.id !== 'back'; acts.later.hidden = S.s.id !== 'lets-go'; acts.later.setAttribute('aria-pressed', String(S.sprout && S.view === 'left')); }
+let ready = false; const pickScene = ui.list({ name: 'scene', about: id => ALL.find(s => s.id === id), onPick: id => choose(id) });
+const playing = ui.play(() => S.playing ? stop() : play(S.t > 0.02 && S.t < S.s.end - 0.05 ? S.t : 0)), strip = createStrip(st, { onSeek: t => { sound.wake(); seek(t); }, onHold: v => { S.held = v; } });
+const tools = ui.tools([{ name: 'touch', label: 'Touch the strap', onClick: () => { sound.wake(); if (S.view !== 'left') st.view('left'); touch(); } }, { name: 'later', label: 'Weeks later', onClick: () => { sound.wake(); const v = !S.sprout; if (S.view !== 'left') st.view('left'); S.sprout = v; S.wait = 9; extras(); picture(0); } }]);
+function extras() { tools.touch.hidden = S.s.id !== 'back'; tools.later.hidden = S.s.id !== 'lets-go'; tools.later.setAttribute('aria-pressed', String(S.sprout && S.view === 'left')); }
 function touch() { if (S.tugged) return; S.tugged = true; S.tug = 0; if (sound.on) { sound.squelch(0.15); setTimeout(() => { sound.creak(0.6); sound.knock(0.35); }, 1450); } }
 function choose(id) {
-  const s = ALL.find(x => x.id === id) || ALL[0]; if (S.playing) stop(); S.s = s; S.t = 0; S.wait = 0; S.tug = 99; S.tugged = S.sprout = false; w.clearFx(); beat = 0; jobs = AUTO ? [] : [s.shut + 0.2, s.rest, s.run + 1.6, s.run + 2.4, s.run + 3.1, s.run + 4.4, s.end]; strip.fill(s.all, s.end, [[s.shut, 'shut in'], [s.run, 'she runs']]); idea(s.idea); moves(s.moves); left(s.left); away(RUNS[s.id].title); pieces(s.make); good(s.good); bad(s.bad); cost(s.cost);
-  rows.replaceChildren(...s.all.map(q => { const li = document.createElement('li'), b = document.createElement('b'); li.className = q.who; b.textContent = `${q.at.toFixed(1)} s, ${q.len.toFixed(1)} s long. ${q.who === 'free' ? 'She has control' : 'Control taken'}. `; li.append(b, `${q.see} `, Object.assign(document.createElement('i'), { textContent: `Heard: ${q.hear} Moves: ${q.moves}` })); li.onclick = () => { sound.wake(); seek(q.at + 0.02); }; return li; }));
+  const s = ALL.find(x => x.id === id) || ALL[0]; if (S.playing) stop(); S.s = s; S.t = 0; S.wait = 0; S.tug = 99; S.tugged = S.sprout = false; w.clearFx(); beat = 0; jobs = AUTO ? [] : [s.shut + 0.2, s.rest, s.run + 1.6, s.run + 2.4, s.run + 3.1, s.run + 4.4, s.end]; strip.fill(s.all, s.end, [[s.shut, 'trapped'], [s.run, 'she runs']]);
   ready = true; extras(); st.setViews(viewsOf(s), 'scene');
 }
 // the strap can be touched in the picture as well

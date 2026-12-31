@@ -326,6 +326,37 @@ All three weak spots follow one rule: a blow gives at once, and a moment later t
 
 No page was changed.
 
+## 09, laid out again
+
+Still round 09. Not one option was added, dropped or changed. Only the pages round them are new.
+
+**Designer's feedback.**
+- Far too many words, and a screen full of moving previews is overwhelming.
+- On the front page round 09 lay spread out, unlike every round before it. It should unfold instead.
+- Every page carried too much at once. The controls filled the screen, and that made choosing confusing.
+- The names of the options were hard to understand. They should explain, and stay short.
+- Where a title is enough, there is no note behind it.
+- As plain as possible, but he must still be able to get to every option and every stage, in more than one way.
+
+**Decided.**
+- Three choices, three places, the same on all six pages: which option on the left, which stage at the bottom, which camera at the top right. On a phone the list of options unfolds from one bar under the picture.
+- Everything else (a line on the idea, one point for, one against, the cost, sizes, extra tools) sits behind "Details", which is closed.
+- One still picture for each option. Nothing moves until he presses play.
+- The overview is now "Compare and pick": six rows, one open at a time. What is marked there is marked on the pages as well.
+- The front page gives every round one line. Rounds with several pages unfold.
+- The long texts moved to `09-shared/notes/options.md`, for the page in `handoff/`.
+
+**New names.** The old ones, still used in the entry on round 09 and in its notes, stand in brackets.
+
+| Page | Options |
+|---|---|
+| A | Wall across the room (*Divides the room*); Covers the floor (*Floods the floor*); Walkway over the top (*Lifts the path*); Hangs from the ceiling (*Hangs in the roof*); Pushes barrels forward (*Shoves things ahead*); Splits the house wall (*Pushes the house apart*); Overflows the grain bins (*Rises in the bins*); Drags the grain bins away (*Drags the bins along*); Collapses the hayloft (*Brings down the loft*); Covers every wall (*Takes the walls*) |
+| B | Sweats, leaves salt (*It weeps*); Turns pale (*Turns pale*); Turns see-through (*Goes clear*); Foams up (*Foams it off*); Absorbs it (*Drinks it*); Dries and cracks (*The coat cracks*); Grows mould (*Goes mouldy*); Glows in the dark (*Shines in the dark*); Stops breathing (*Falls asleep*) |
+| C | Gap that closed again (*It let him in*); Ladder in a floor hole (*A hen ladder*); Turnip chute (*The root chute*); Barrel as a tunnel (*The cask*); Crawled over the top (*Over the top*); Hatch in his hideout (*His hiding place*); Open gap along the wall (*The slot along the wall*) |
+| D | Stone counter, low gap (*Across a trough*); Millstone in the doorway (*Past a millstone*); Fallen pillar (*Under a fallen pillar*); Collapsed floor (*Across a pit*); Stone floor, he is below (*Under her feet*); High ledge, he is above (*Over her head*); Door he barred himself (*Behind a barred door*); Window, only his shadow (*Only his shadow*) |
+| E | Thuds come faster (*It answers sooner*); Dripping stops (*The drip stops*); Dust gets sucked in (*The air turns*); Dark stain spreads (*The dark creeps on*); Cut pieces curl up (*The chips curl*); Iron spikes pop out (*It pushes out the iron*); Cat runs away (*The cat leaves*); Hatchet bounces off (*The hatchet rings*); Boy backs away (*He gives ground*); Everything goes quiet (*It goes still*) |
+| F | Slams shut (*Snaps shut*); Shuts as the lamp swings (*Between two swings*); Grain crashes down (*Lets go*); Growth falls like a tree (*He fells it*); Shuts behind her back (*Behind her back*); She bars the door (*She shuts the door*) |
+
 ## Rejected directions
 
 Do not propose these again.
@@ -356,6 +387,7 @@ Do not propose these again.
 - **The propped arch, the sunken bay and the cheese press** of 07B.
 - **An opening that closes little by little while they talk** (08). Too expensive, and odd. While he strikes, nothing changes the space.
 - **A rope through the floorboards** as the boy's way down (08).
+- **Pages full of text, controls or moving previews** (09). See "Pages" in `CLAUDE.md`.
 - **Stone shelves, a wall with vents, a fallen stair** (08): anything between them that is mostly gaps between loose stones. One blast or one kick would bring it down.
 
 ## Open questions
