@@ -10,8 +10,10 @@ All in `09-shared/`. Do not edit them; if you need a change, work round it in yo
 |---|---|
 | `stage.js` | The whole page frame: canvas, camera views, orbit and pinch, list of options, stages, play, details, labels, fades, loop, test hooks. `createStage({ key, ... })` |
 | `options.js` | Every name, line, reason and budget (1 to 5) of all 50 options. The only place where they stand |
-| `marks.js` | What is kept and dropped, shared by all pages and the overview |
 | `picks.js` | "Your picks": the button and the sheet, the same on every page |
+| `marks.js` | What he keeps and drops, and where it is saved: the browser, then Claude or GitHub |
+| `github.js` | His picks in 1 issue of the project on GitHub, with his own key |
+| `words.js` | His picks as text, and back again |
 | `tools.js` | An element, an icon, the budget in dollar signs |
 | `shell.js` | The column on the left and the line at the top of a phone, icons, the cost bar |
 | `ui.css` | The look. Your `index.html` links it and holds nothing else but head, meta and your script (copy `09a-granary/index.html`) |

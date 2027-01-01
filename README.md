@@ -36,7 +36,7 @@ A new iteration that differs a lot gets a new numbered folder; small fixes go in
 
 ## What comes out of it
 
-`handoff/picks-09.md` says what he picked in round 09 and why. `handoff/` also holds one page for the team that builds the real thing: the goal, a few ways to reach it, what has to stay,
+`handoff/picks-09.md` says what he picked in round 09 and why. His newest picks are in this project's issue "Round 09: what the designer has picked", which his page writes by itself. `handoff/` also holds one page for the team that builds the real thing: the goal, a few ways to reach it, what has to stay,
 what they may change, and what was tried and dropped. `handoff/TEMPLATE.md` is the empty form.
 
 ## How a round is run
