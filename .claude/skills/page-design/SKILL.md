@@ -76,7 +76,8 @@ A colour never stands alone: there is a tick, a cross or a word with it. No grad
 - One line says what it does: a subject, a verb, what follows. Under 90 characters.
 - One reason for and one against, about ten words each. The best one, not all of them. No full stop.
 - A number is a digit, also at the start of a line: "Compare all 50", "3 visits". A word such as "fifty" has to be read, a digit is seen. The exception is "one" where it counts nothing: "one by one", "on one side".
-- A quantity is drawn as well as written: the cost is a bar of six steps and a word.
+- A quantity is drawn as well as written: the cost is a bar of 6 steps and a number of days. Words such as "small" were taken for the size of the thing.
+- Never ask for reasons on a page. He says them in the conversation.
 - If a title says it, nothing repeats it. Everything longer goes into the round's notes.
 
 ## Pictures

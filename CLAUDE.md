@@ -37,6 +37,7 @@ The designer decides by looking and playing, not by reading.
 - **It works like a knockout.** "Keep" means that he wants to explore a direction further. It is not a final decision, and he may keep as many as he likes. "Drop" is final: it goes into "Rejected directions". An option he has not marked is undecided, not dropped.
 - **Kept options may contradict each other.** Treat them as separate routes and take each one further. Never merge them, and never choose between them for him. Say which ones cannot be in the same version only so that the routes can be put together.
 - What he picks to compare is built as an A/B: the answers in the same room, switchable with one key from the same spot.
+- **His picks and his reasons stand in `handoff/picks-09.md`.** Read it before planning anything. He picks on the page and says why in the conversation; whoever he says it to writes both down there, at once. The next agent knows nothing else about it.
 - Do not settle an open design question yourself, and do not build one side better than the other.
 - State the trade-off in one short reason for and one against, and let the demo do the rest.
 - If you think everything he picked is wrong, build it anyway and say so in your report.
@@ -103,7 +104,7 @@ Learned from looking at pictures without labels (09):
 What he asked for, for every page from now on. How to get there is in `.claude/skills/page-design/`; read it before touching a page.
 
 - **Weight.** One thing leads on every screen, the next is read after it, the rest stays quiet. If everything has the same size and strength, it is wrong, however little there is.
-- **Short, but enough to decide.** Always in sight: the name of the open option, one line that says what it does, one reason for, one against, and the cost. Nothing longer. Neither walls of text nor names alone.
+- **Short, but enough to decide.** Always in sight: the name of the open option, one line that says what it does, one reason for, one against, and what it costs to build, in work days. Nothing longer. Neither walls of text nor names alone.
 - **A tool, not a shop window.** Like a debug tool or a workshop for parts. No effects, no decoration, no imitation of things from the real world.
 - **Colours and mood of the project**: soot, parchment, blood, lantern light, nearly square corners. Not the cool grey and blue of a software website. Lettering with character in very few places: the title, and that is all.
 - **Every kind of choice has one place**: which option on the left, from where above the picture, when below it, the words under that.

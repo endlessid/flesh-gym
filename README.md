@@ -16,7 +16,7 @@ Each release is kept in its own folder and stays playable as it was; `index.html
 - `09d-between/` — 09D, What keeps them apart: eight ways to keep her and the boy apart, in which stone and iron hold and the growth does the rest. Push it, take the growth away, shut it. `places.js` holds the eight.
 - `09e-signs/` — 09E, Warning signs: ten cheap signs that it is about to strike back, over twenty blows, and the same signs upstairs where she meets them first. `signs.js` has the texts, `set.js` the two places.
 - `09f-too-late/` — 09F, How he gets trapped: six staged scenes of the moment when it fails, on a timeline that shows who has control, with what is left and how it is done. `scenes.js` and `scenes2.js` hold them as functions of time.
-- `09-shared/` — what the six pages share: sizes, page frame, building parts for house and cellar, props, people, the growth from a field, its skin with all nine answers to the salve, effects, sound. `options.js` holds every name and line, `marks.js` what is kept or dropped, `shell.js` and `ui.css` the look. `BUILDING.md` says how to build a page with it; `notes/` has the facts behind the round, all fifty options in full, and the production review.
+- `09-shared/` — what the six pages share: sizes, page frame, building parts for house and cellar, props, people, the growth from a field, its skin with all nine answers to the salve, effects, sound. `options.js` holds every name and line and the guessed build cost, `picks.js` the sheet with his picks, `marks.js` what is kept or dropped, `shell.js` and `ui.css` the look. `BUILDING.md` says how to build a page with it; `notes/` has the facts behind the round, all fifty options in full, and the production review.
 - `08-boy/` — 08, The boy: she sees him through a piece of stone building and cannot get to him. Three structures (stone shelves, a wall with vents, a fallen stair) and two ways out for him (back up the gap he came down, or through to her), all in the same room. In twenty blows the opening goes from 0.30 to 0.20 m. Six small signs that can be switched on and off, sizes, a cutaway, and what each version costs. Works by touch. `place.js` is his room and the granary over it, `between.js` the three structures.
 - `07b-boy/` — 07B, The boy: three ways to shut him in at the end of a cheese cellar, each made of ordinary stone and timber with the growth working in it, and each with its own place he strikes. Five blows, sizes on demand. Works by touch. `ideas.js` holds the three designs, `cellar.js` the building.
 - `07a-pieces/` — 07A, Pieces: the growth as an asset request. Two general models and one or two one-offs, shown finished, by piece, or laid out with sizes. Works by touch. `07a-pieces/BUILDING.md` says how to move or add a piece.
@@ -36,7 +36,7 @@ A new iteration that differs a lot gets a new numbered folder; small fixes go in
 
 ## What comes out of it
 
-`handoff/` holds one page for the team that builds the real thing: the goal, a few ways to reach it, what has to stay,
+`handoff/picks-09.md` says what he picked in round 09 and why. `handoff/` also holds one page for the team that builds the real thing: the goal, a few ways to reach it, what has to stay,
 what they may change, and what was tried and dropped. `handoff/TEMPLATE.md` is the empty form.
 
 ## How a round is run

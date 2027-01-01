@@ -4,9 +4,10 @@
 // that what the open option does, why, why not, and what it costs. Nothing lies on top of the picture but what belongs to the picture.
 import * as THREE from '../vendor/three.module.js';
 import { surroundings } from '../06a-looks/room.js';
-import { question, numberOf, COSTS } from './options.js';
+import { question, numberOf, costOf, shares } from './options.js';
 import { markOf, toggleMark, onMarks } from './marks.js';
-import { shell, make, icon, meter, narrow } from './shell.js';
+import { shell, narrow } from './shell.js';
+import { make, icon, meter } from './tools.js';
 export { THREE };
 
 export const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, lerp = (a, b, k) => a + (b - a) * k;
@@ -96,11 +97,11 @@ export function createStage({ key, exposure = 1.1, background = 0x0a0807, env = 
       const c = { value: null, options: items, set(id, quiet) { if (!items.some(o => o.id === id)) return false; c.value = id; if (!several) c.show([id]); else paint(); if (!quiet) onPick?.(id); return true; }, show(ids) { c.lit = ids; paint(); }, lit: [] };
       rows.setAttribute('role', 'group'); rows.setAttribute('aria-label', Q9.title); rows.append(...items.map((o, i) => { const b = make('button', { type: 'button', onclick: () => c.set(o.id) }, make('i', { textContent: i + 1 }), make('span', { textContent: o.name })); b.dataset.id = o.id; return b; }));
       const sign = (v, word, name2) => { const b = make('button', { type: 'button', className: v, onclick: () => { toggleMark(key, c.value, v); paint(); } }, icon(name2), word); return b; }, keep = sign('keep', 'Keep', 'yes'), drop = sign('drop', 'Drop', 'no');
-      const no = make('b'), called = make('span'), line = make('p', { className: 'line' }), fact = (word, cls) => { const d = make('dd'); facts.append(make('div', { className: cls }, make('dt', { textContent: word }), d)); return d; }, facts = make('dl'), plus = fact('For', 'plus'), minus = fact('Against', 'minus'), cost = fact('Cost', 'price');
+      const no = make('b'), called = make('span'), line = make('p', { className: 'line' }), fact = (word, cls) => { const d = make('dd'); facts.append(make('div', { className: cls }, make('dt', { textContent: word }), d)); return d; }, facts = make('dl'), plus = fact('For', 'plus'), minus = fact('Against', 'minus'), cost = fact('Build cost', 'price');
       const arrow = (d, word, n) => { const b = make('button', { type: 'button', onclick: () => step(d) }, icon(n)); b.setAttribute('aria-label', word); b.className = 'step'; return b; };
       info.setAttribute('aria-live', 'polite'); info.append(make('div', { className: 'read' }, make('div', { className: 'what' }, make('h1', {}, no, called), line), facts, more), make('div', { className: 'marks' }, arrow(-1, 'Previous', 'back'), keep, drop, arrow(1, 'Next', 'on')));
       more.append(make('h2', { textContent: Q9.title }), make('p', { className: 'ask', textContent: Q9.ask }));
-      function paint() { const o = items.find(q => q.id === c.value); for (const b of rows.children) { const m = markOf(key, b.dataset.id); press(b, c.lit.includes(b.dataset.id)); if (b.dataset.mark !== m) { b.dataset.mark = m; b.querySelector('svg')?.remove(); if (m) b.append(icon(m === 'keep' ? 'yes' : 'no')); } } if (!o) return; const m = markOf(key, o.id); press(keep, m === 'keep'); press(drop, m === 'drop'); no.textContent = numberOf(key, o.id); called.textContent = c.lit.length > 1 ? `${o.name} + ${c.lit.length - 1} more` : o.name; line.textContent = o.line; plus.textContent = o.plus; minus.textContent = o.minus; cost.replaceChildren(meter(COSTS.indexOf(o.cost) + 1, o.cost)); }
+      function paint() { const o = items.find(q => q.id === c.value); for (const b of rows.children) { const m = markOf(key, b.dataset.id); press(b, c.lit.includes(b.dataset.id)); if (b.dataset.mark !== m) { b.dataset.mark = m; b.querySelector('svg')?.remove(); if (m) b.append(icon(m === 'keep' ? 'yes' : 'no')); } } if (!o) return; const m = markOf(key, o.id); press(keep, m === 'keep'); press(drop, m === 'drop'); no.textContent = numberOf(key, o.id); called.textContent = c.lit.length > 1 ? `${o.name} + ${c.lit.length - 1} more` : o.name; line.textContent = o.line; plus.textContent = o.plus; minus.textContent = o.minus; cost.replaceChildren(meter(costOf(o)), make('small', { textContent: o.why })); cost.title = shares(o); }
       // the same list stands in the column on a wide screen and under the words on a phone
       const put = () => (narrow.matches ? more : frame.slot).append(rows); narrow.addEventListener('change', put); put(); onMarks(paint); controls[name] = c; menu = { step, c, at: i => items[i] && c.set(items[i].id) }; return c;
     },

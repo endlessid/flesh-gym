@@ -357,6 +357,8 @@ Still round 09. Not one option was added, dropped or changed. Only the pages rou
 - Numbers are digits everywhere ("Compare all 50", not "fifty"). He asked for that afterwards.
 - The older rounds stay as they are.
 - The long texts moved to `09-shared/notes/options.md`, for the page in `handoff/`.
+- He asked where his choice is kept and how it reaches a new agent, and wanted it simple. "Your picks" is on every page now, with 1 button that copies them as text. Inside Claude they are saved by themselves as well. Why he chose so he says in the conversation, never on the page. Both end up in `handoff/picks-09.md`.
+- "Small" and "medium" were taken for sizes. The cost is now given in work days of 1 person, as a rough guess, with what most of it goes into. "Build cost" shows all 50 on one scale, and what every version needs anyway. The split by team is in `09-shared/notes/costs.md`.
 
 **New names.** The old ones, still used in the entry on round 09 and in its notes, stand in brackets.
 

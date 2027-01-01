@@ -6,6 +6,7 @@
 <meta name="claude:search" content="The Flesh is a set of 3D game prototypes about living flesh growing through a medieval farm cellar. This page is the index of releases, one line for each: ten ways a living growth takes a log granary on three visits, nine ways it answers a salve, seven ways a boy gets down into the cellar beside it, eight ways to keep a woman and the boy apart, ten cheap signs that it is about to strike back, six staged endings when it does; a boy seen through stone shelves, a wall with vents or a fallen stair, chopping at the growth while his way out slowly closes; the growth taken apart into a few game models with their sizes, three ways it can shut a boy in at the end of a cheese cellar, a study of the growth as one body with weak spots to strike, a third-person room for testing how it closes off a granary and a cellar, an earlier third-person room for comparing design options side by side, a viewer for three looks of the growth, a concept sheet, a traversal course where fire reshapes the growth so you can get past it, a test gym of eight ways flesh can react to a sword and fire, and a first short cellar level. Pick a release to open it.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="fonts/title.css">
+<link rel="stylesheet" href="09-shared/ui.css">
 <style>
   /* the same colours and sizes as in 09-shared/ui.css */
   :root { --ground: #151010; --raised: #241b18; --pressed: #3a2b23; --edge: rgba(216, 200, 168, .13); --ink: #f3e8d2; --text: #d3c5aa; --quiet: #9c8b74; --open: #e6a94f; --go: #d2702f; --on-go: #1a0d07; --blood: #b8362f; --corner: 3px; color-scheme: dark; }
@@ -20,7 +21,7 @@
   /* the round that waits for an answer */
   .now { background: var(--raised); border-radius: var(--corner); overflow: hidden; margin-bottom: 36px; } .now .top { display: grid; grid-template-columns: 300px minmax(0, 1fr); } .now .top > img { width: 100%; height: 100%; }
   .now .say { padding: 20px 24px; display: flex; flex-direction: column; align-items: flex-start; } .now h2 { font-size: 21px; line-height: 1.25; font-weight: 650; letter-spacing: -.01em; color: var(--ink); } .now h2 i { color: var(--open); font-weight: 650; } .now p { margin: 6px 0 18px; }
-  .go { display: inline-flex; align-items: center; min-height: 42px; padding: 0 20px; border-radius: var(--corner); background: var(--go); color: var(--on-go); font-weight: 650; margin-top: auto; } .go:hover { background: #e38240; }
+.do { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; } .go, .picks { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 42px; padding: 0 20px; border-radius: var(--corner); font-weight: 650; } .go { background: var(--go); color: var(--on-go); } .go:hover { background: #e38240; } .picks { background: var(--pressed); color: var(--ink); }
   .now summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 20px 0 24px; border-top: 1px solid var(--edge); color: var(--ink); font-weight: 600; } .now summary:hover { background: var(--pressed); } .now .pages { padding: 4px 12px 12px; }
 
   /* the rounds before it */
@@ -28,7 +29,7 @@
   .round { display: flex; align-items: center; gap: 20px; padding: 10px 12px 10px 10px; margin: 0 -10px; border-radius: var(--corner); } .round:hover { background: var(--raised); } .round > img { width: 120px; border-radius: var(--corner); flex: none; } .text { flex: 1; min-width: 0; display: grid; gap: 1px; } .text strong { font-size: 16px; font-weight: 600; color: var(--ink); }
   .fold .pages { padding: 2px 0 10px 130px; }
   .page { display: flex; align-items: baseline; gap: 16px; padding: 9px 12px; border-radius: var(--corner); color: var(--ink); } .page:hover { background: var(--pressed); } .page span { flex: 1; min-width: 0; display: grid; grid-template-columns: 24px 232px minmax(0, 1fr); align-items: baseline; } .page b { font-weight: 600; color: var(--open); } em { font-style: normal; font-weight: 500; } q { quotes: none; color: var(--quiet); font-size: 14px; } .page small { flex: none; } .fold .page span { grid-template-columns: 24px minmax(0, 1fr); }
-  @media (max-width: 620px) { main { padding: calc(24px + env(safe-area-inset-top)) 16px 56px; } .now .top { grid-template-columns: minmax(0, 1fr); } .now .top > img { height: auto; aspect-ratio: 2 / 1; } .now .say { padding: 16px 18px 18px; } .go { align-self: stretch; justify-content: center; min-height: 46px; border-radius: var(--corner); } .now summary { padding: 0 16px 0 18px; } .now .pages { padding: 0 8px 10px; }
+  @media (max-width: 620px) { main { padding: calc(24px + env(safe-area-inset-top)) 16px 56px; } .now .top { grid-template-columns: minmax(0, 1fr); } .now .top > img { height: auto; aspect-ratio: 2 / 1; } .now .say { padding: 16px 18px 18px; } .do { align-self: stretch; } .do > * { flex: 1; min-height: 46px; padding: 0 12px; white-space: nowrap; } .now summary { padding: 0 16px 0 18px; } .now .pages { padding: 0 8px 10px; }
     .round { gap: 14px; align-items: flex-start; } .round > img { width: 92px; margin-top: 3px; } .text span { font-size: 14px; line-height: 1.4; } .round > .icon { margin-top: 4px; } .fold .pages { padding-left: 0; } .page span { grid-template-columns: 24px minmax(0, 1fr); } q { grid-column: 2; } }
 </style>
 </head>
@@ -39,7 +40,7 @@
 
   <section class="now">
     <div class="top"><img src="09-shared/pictures/d-slant.jpg" alt="" width="480" height="300">
-      <div class="say"><h2><i>09</i>The whole story in 6 parts</h2><p>50 ideas, from the first sight in the granary to the moment the boy is trapped. Keep the ones worth taking further.</p><a class="go" href="09-overview/index.html">Compare all 50</a></div></div>
+      <div class="say"><h2><i>09</i>The whole story in 6 parts</h2><p>50 ideas, from the first sight in the granary to the moment the boy is trapped. Keep the ones worth taking further.</p><div class="do"><a class="go" href="09-overview/index.html">Compare all 50</a></div></div></div>
     <details><summary>6 parts, one page each<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg></summary>
       <div class="pages">
       <a class="page" href="09a-granary/index.html"><span><b>A</b><em>How it fills the granary</em><q>3 visits. It is bigger every time.</q></span><small>10 ways</small></a>
@@ -76,5 +77,9 @@
   <a class="round" href="02-gym/index.html"><img src="pictures/02.jpg" alt="" width="480" height="300"><span class="text"><strong><i>02</i>Reactions to sword and fire</strong><span>8 gates, each blocked by flesh that reacts in its own way.</span><small>Mouse and keyboard</small></span></a>
   <a class="round" href="01-cellar/index.html"><img src="pictures/01.jpg" alt="" width="480" height="300"><span class="text"><strong><i>01</i>First cellar level</strong><span>5 dark rooms. Cut and burn a way through to the boy.</span><small>Mouse and keyboard</small></span></a>
 </main>
+<script type="module">
+  // what he has picked in round 09, one press away
+  import { picksButton } from './09-shared/picks.js'; document.querySelector('.do').append(picksButton());
+</script>
 </body>
 </html>

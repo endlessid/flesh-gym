@@ -2,7 +2,7 @@
 const make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const CSS = `
 body.page { --free: #93a88a; --taken: #d2702f; }
-#strip { flex: 1; min-width: 0; } #when:has(#strip) { height: 76px; } body.page:has(#strip) { grid-template-rows: 48px minmax(0, 1fr) 76px 156px; }
+#strip { flex: 1; min-width: 0; } #when:has(#strip) { height: 76px; } body.page:has(#strip) { grid-template-rows: 48px minmax(0, 1fr) 76px 156px; } @media (max-width: 1100px) { body.page:has(#strip) { grid-template-rows: 48px minmax(0, 1fr) 76px 196px; } }
 #strip .key { display: flex; align-items: center; gap: 7px; height: 20px; font-size: var(--small); font-weight: 600; color: var(--ink); } #strip .key::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--free); } #strip .key.taken::before { background: var(--taken); } #strip .key:empty { visibility: hidden; }
 #strip .marks { position: relative; height: 18px; font-size: var(--small); color: var(--quiet); } #strip .marks span { position: absolute; top: 0; white-space: nowrap; padding-left: 5px; border-left: 1px solid var(--quiet); line-height: 14px; } #strip .marks span:first-child { transform: translateX(-100%); padding: 0 5px 0 0; border: 0; border-right: 1px solid var(--quiet); }
 #strip .bar { position: relative; height: 20px; } #strip .segs { position: absolute; left: 0; right: 0; top: 6px; height: 8px; display: flex; gap: 2px; overflow: hidden; opacity: .38; } #strip .segs.past { opacity: 1; pointer-events: none; }
