@@ -358,7 +358,7 @@ Still round 09. Not one option was added, dropped or changed. Only the pages rou
 - The older rounds stay as they are.
 - The long texts moved to `09-shared/notes/options.md`, for the page in `handoff/`.
 - He asked where his choice is kept and how it reaches a new agent, and wanted it simple. "Your picks" is on every page now, with 1 button that copies them as text. Inside Claude they are saved by themselves as well. Why he chose so he says in the conversation, never on the page. Both end up in `handoff/picks-09.md`.
-- Copying by hand was still too much work for him. Of 3 ways he chose this one: the website saves every pick by itself into 1 issue of the project, with a key he makes once for each browser. The key may write issues and nothing else. No pull request, no copying, and whoever reads the project finds them.
+- Saving from the website straight to GitHub with a key of his own was built and dropped at once: making the key is more trouble than it saves. Do not offer it again. It stays at "Copy picks", and at saving by itself inside Claude.
 - "Small" and "medium" were taken for sizes. Work days were tried next and dropped at once: they look more exact than they are, and he only wants to know which option is dearer than which. The budget is now 5 dollar signs and a word, from "very cheap" to "very expensive". "Budget" lists all 50 from the cheapest to the dearest, and what every version needs anyway. The example set "Cheapest" now takes what is cheapest in every question; before, it held the grain that crashes down, which is expensive.
 
 **New names.** The old ones, still used in the entry on round 09 and in its notes, stand in brackets.
