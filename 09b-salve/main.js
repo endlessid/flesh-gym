@@ -66,7 +66,7 @@ const live = () => S.play > 0 || S.own;
 const VIEWS = {
   close: { label: 'Close-up', from: [-0.05, 1.22, 2.25], at: [0.02, 1.06, 0], fov: 46, wide: 1.62, free: 0.9 },
   room: { label: 'Room', from: [-1.05, 1.86, 4.05], at: [-0.05, 1.08, 0], fov: 50, wide: 3.1, free: 0.9 },
-  all: { label: 'All nine', from: [0, GRID.y - 0.03, GRID.z + 4.15], at: [0, GRID.y - 0.03, GRID.z], fov: 46, wide: 3.42, free: 0.7 },
+  all: { label: 'All 9', from: [0, GRID.y - 0.03, GRID.z + 4.15], at: [0, GRID.y - 0.03, GRID.z], fov: 46, wide: 3.42, free: 0.7 },
 };
 function setTime() { U.uAge.value = S.now; U.uMorn.value = S.dawn; for (const t of tiles) { t.s.uniforms.uAge.value = S.now; t.s.uniforms.uMorn.value = S.dawn; } bodies[0].visible = !S.dawn; bodies[1].visible = !!S.dawn; }
 function strokes(full = true) { paint.clear(); S.done = 0; if (full) { lay(paint, PLAN, 0, 99, 0.001); S.done = 99; } }

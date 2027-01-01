@@ -458,7 +458,7 @@ It has grown over the window like a skin. She sees his shadow on it.
 
 ### E1 Thuds come faster (*It answers sooner*)
 
-A thud from deep inside follows each blow: after four seconds, then two, then at once.
+A thud from deep inside follows each blow: after 4 seconds, then 2, then at once.
 
 - **First blows, half way, last blows:** Four seconds after the blow, a thud from deep inside it, and a shiver. / Two seconds. / The thud comes with the blow. The next one comes before it.
 - **Where she has met it before:** After her first burst of fire the thud comes late, like thunder. After her last one, at once. By the next visit it has grown.

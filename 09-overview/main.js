@@ -28,7 +28,7 @@ function sets() {
   return make('div', {}, ...STORIES.map(s => make('section', { className: 'set' }, make('header', {}, make('h2', { textContent: s.name }), make('button', { type: 'button', textContent: 'Keep all', onclick: () => { for (const q of QUESTIONS) for (const id of s.picks[q.key]) setMark(q.key, id, 'keep'); } })),
     make('div', { className: 'six' }, ...QUESTIONS.map(q => make('a', { href: link(q, s.picks[q.key][0]) }, picture(q, s.picks[q.key][0]), ...s.picks[q.key].flatMap((id, n) => [n ? make('br') : '', make('b', { textContent: `${numberOf(q.key, id)} ` }), nameOf(q.key, id)])))))));
 }
-const PAGES = [...QUESTIONS.map(q => ({ id: q.key, letter: q.key.toUpperCase(), title: q.title, ask: q.ask, body: () => cards(q) })), { id: 'sets', letter: '', title: 'Example sets', ask: 'Four ways in which parts from all six questions go together.', body: sets }];
+const PAGES = [...QUESTIONS.map(q => ({ id: q.key, letter: q.key.toUpperCase(), title: q.title, ask: q.ask, body: () => cards(q) })), { id: 'sets', letter: '', title: 'Example sets', ask: '4 ways in which parts from all 6 questions go together.', body: sets }];
 function open() {
   const i = Math.max(0, PAGES.findIndex(p => p.id === location.hash.slice(1))), p = PAGES[i], n = PAGES[i + 1]; painters = []; frame.show(p.id, p.title);
   document.querySelector('#main h1').replaceChildren(...(p.letter ? [make('b', { textContent: p.letter })] : []), p.title); document.querySelector('#main .ask').textContent = p.ask; by('body').replaceChildren(p.body());

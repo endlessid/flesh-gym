@@ -107,6 +107,7 @@ What he asked for, for every page from now on. How to get there is in `.claude/s
 - **A tool, not a shop window.** Like a debug tool or a workshop for parts. No effects, no decoration, no imitation of things from the real world.
 - **Every kind of choice has one place**: which option on the left, from where above the picture, when below it, the words under that.
 - **Names explain** in two to five words: "Hangs from the ceiling", not "Hangs in the roof". Options are numbered, so that he can answer "A4".
+- **Numbers are digits**, always: "Compare all 50", "6 parts", "20 blows". Never written out as words.
 - **One still picture for a thing.** Nothing moves until he presses play. Never a wall of moving pictures, and no long rows of small ones.
 - **One group at a time** in a long list. On the front page a round has one picture, a title and one sentence, and unfolds when it has several pages.
 - Every name and every line stands in one file only (`09-shared/options.js` in round 09). Long texts go into the round's notes.

@@ -353,6 +353,7 @@ Still round 09. Not one option was added, dropped or changed. Only the pages rou
 - On a phone the picture and its controls stay, the words scroll under them, and "Keep", "Drop" and the steps to either side stay at the bottom.
 - "Compare all" shows one question at a time, one still picture and one line for each option. The same column on the left moves through both.
 - The front page gives every round a picture, a title and a sentence. Round 09 stands out, and its six parts unfold.
+- Numbers are digits everywhere ("Compare all 50", not "fifty"). He asked for that afterwards.
 - The older rounds stay as they are.
 - The long texts moved to `09-shared/notes/options.md`, for the page in `handoff/`.
 

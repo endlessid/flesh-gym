@@ -62,6 +62,7 @@ Grey ground, because the pictures are red and brown. Each colour has one meaning
 - A name says what one sees, in two to five words. Someone who has never seen the page must know what he will get.
 - One line says what it does: a subject, a verb, what follows. Under 90 characters.
 - One reason for and one against, about ten words each. The best one, not all of them. No full stop.
+- A number is a digit, also at the start of a line: "Compare all 50", "3 visits". A word such as "fifty" has to be read, a digit is seen. The exception is "one" where it counts nothing: "one by one", "on one side".
 - A quantity is drawn as well as written: the cost is a bar of six steps and a word.
 - If a title says it, nothing repeats it. Everything longer goes into the round's notes.
 
