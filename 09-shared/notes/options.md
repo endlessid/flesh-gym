@@ -1,14 +1,14 @@
 # Round 09: all fifty options in full
 
-What the pages leave out. They show a name, one line, the first sentence for and against, and a price. This is the rest, for the page in `handoff/`.
+What the pages leave out. They show a name, one line, one reason for and one against, and a cost. This is the rest, for the page in `handoff/`.
 
 Until the pages were laid out again the options had other names. Those are given in brackets, because the notes and `HISTORY.md` still use them.
 
 ## 09A How it fills the granary
 
-### Wall across the room (*Divides the room*)
+### A1 Wall across the room (*Divides the room*)
 
-It grows across the house. The lane runs beside it, along the logs.
+It grows across the house like a wall. The lane runs beside it, along the logs.
 
 - **How it works:** It grows across the house like a wall, from one side to the other. The lane is what is left along the logs.
 - **The three visits:** A stump as high as her chest, where it came up through the floor. She walks round it. / A wall from the left side to the middle posts, up to the beams. Only the right-hand side of the house is still open. / It fills the back of the house. Along the logs on the right, where the salve went, it has stayed back by a metre.
@@ -18,9 +18,9 @@ It grows across the house. The lane runs beside it, along the logs.
 - **Against:** The closest to what rounds 06 and 07 already had. And its lane has the shape that means "burn it and pass": players will burn it wider, and nothing will happen.
 - **Cost:** Small. The divider from the kit, more of it on every visit. Nothing here has to open, so no lip.
 
-### Covers the floor (*Floods the floor*)
+### A2 Covers the floor (*Floods the floor*)
 
-It rises like water. The lane is the trail of the salve.
+It spreads flat and rises like water. The lane is a trench where the salve was poured.
 
 - **How it works:** It spreads flat and rises like water. The lane is a trench along the line where the salve was poured.
 - **The three visits:** A low cake of it round the broken boards, ankle to knee deep. / Waist-deep from the back wall to the middle of the house. The bins stand in it, the floor is gone. / Over her head on the left, up to her hip on the right. From the door to the break, where they poured the salve, there is a trench one person wide.
@@ -30,9 +30,9 @@ It rises like water. The lane is the trail of the salve.
 - **Against:** A low growth is less of a threat on the first two visits, and players will climb onto it.
 - **Cost:** Small. One wide surface in three heights, and the walls of the trench from the kit.
 
-### Walkway over the top (*Lifts the path*)
+### A3 Walkway over the top (*Lifts the path*)
 
-Old doors laid on it have risen with it. She crosses on top.
+The farmer laid old doors on it. They have risen with it, and she crosses on top.
 
 - **How it works:** It rises evenly, wall to wall. The farmer laid old doors on it to walk on, and they have risen with it. She crosses on top, up among the beams.
 - **The three visits:** Ankle-deep and flat, three metres across. The farmer has laid two old doors on it, to get to his grain. / Knee-deep, wall to wall. The same doors, only now there is a step up to them. / As deep as her chest. The same doors, but her head is among the beams. At the end of them a wooden box without a bottom stands sunk in it, like a well.
@@ -42,7 +42,7 @@ Old doors laid on it have risen with it. She crosses on top.
 - **Against:** She walks on the growth, so the game must explain why that is safe here. Not much room under the beams for the camera.
 - **Cost:** Medium. The surface and the doors are cheap. Walking on it is not: footing, footsteps, and a camera under two low beams.
 
-### Hangs from the ceiling (*Hangs in the roof*)
+### A4 Hangs from the ceiling (*Hangs in the roof*)
 
 It spreads along the beams and comes down. She walks under it.
 
@@ -54,9 +54,9 @@ It spreads along the beams and comes down. She walks under it.
 - **Against:** A low ceiling pushes the camera down, and players seldom look up on the first visit.
 - **Cost:** Medium. A hanging piece the kit does not have.
 
-### Pushes barrels forward (*Shoves things ahead*)
+### A5 Pushes barrels forward (*Shoves things ahead*)
 
-Cart, mill and casks are pushed nearer on every visit.
+Cart, hand mill and barrels are pushed closer to the door on every visit.
 
 - **How it works:** Whatever stands in its way, it pushes along. The same row of things, in the same order, is nearer on every visit. The lane is the strip in front of them.
 - **The three visits:** A meal chest, a plough, a hand mill, casks and a cart stand along the back wall. It is only in the chinks between them. / The same row, in the same order, two metres nearer. It stands chest-high behind it. / Five metres nearer, and it leans over them. She has a strip along the front wall. At its end stands the cart. It holds the growth off, and under its bed there is a low dark space, as deep as the cart is long.
@@ -66,9 +66,9 @@ Cart, mill and casks are pushed nearer on every visit.
 - **Against:** The lane is short and never goes in. And cart, chest and barrels are what her push throws about elsewhere: here they must not move.
 - **Cost:** Small. A plain front, and the same props moved twice.
 
-### Splits the house wall (*Pushes the house apart*)
+### A6 Splits the house wall (*Pushes the house apart*)
 
-The house gives way first. The lane is the crack along the wall.
+It breaks the house before it fills it. The lane is the crack along the wall.
 
 - **How it works:** It lifts from below, and the house gives way first. The lane is the crack between the floor and the wall it has pushed out.
 - **The three visits:** Hardly anything to see: the floor has heaved, and it shows red between the lifted boards. / It has broken through and shoved the bins aside. The logs at the back lean out, and daylight comes in where they part. / The right-hand wall hangs a good half metre out. Floor and wall have parted, and she walks along the crack with the sky between the logs.
@@ -78,9 +78,9 @@ The house gives way first. The lane is the crack along the wall.
 - **Against:** The house itself needs three states, and an open wall lets the player ask why he does not simply go round.
 - **Cost:** Large. Little growth, but the house needs three shapes: inside, outside and seen from far away.
 
-### Overflows the grain bins (*Rises in the bins*)
+### A7 Overflows the grain bins (*Rises in the bins*)
 
-Like dough in a trough. The lane is the aisle between the boards.
+It rises in the grain bins like dough. The lane is the aisle between the boards.
 
 - **How it works:** It eats the grain, and it rises in the bins like dough in a trough. Boards hold it back. The lane is the aisle between two rows of them.
 - **The three visits:** One bin at the back is full of something that is not grain. It has risen over the front board. / Every bin but two is full and running over. The boards bulge, but they hold. / It has run over the tops and lies on the cross-beams over the aisle. Below, between the boards they smeared, there is still room to walk. One bin at the end is empty.
@@ -90,9 +90,9 @@ Like dough in a trough. The lane is the aisle between the boards.
 - **Against:** The boards must look strong enough to hold it, and she could ask why the push does not break them.
 - **Cost:** Small to medium. Six bins of the same boards, and six fillings that must not look the same.
 
-### Drags the grain bins away (*Drags the bins along*)
+### A8 Drags the grain bins away (*Drags the bins along*)
 
-It drew in and took the bins with it. The lane is where they stood.
+It shrank in the night and pulled the bins with it. The lane is where they stood.
 
 - **How it works:** It has taken hold of the grain bins. When it drew in during the night, it dragged them with it. The lane is the strip along the wall where they used to stand.
 - **The three visits:** A stump in the back of the house. Three grain bins stand flush against the left-hand wall. / It has reached the bins and grown over their fronts. They still stand flush against the wall. That is where the salve goes on. / The bins stand more than a metre further in, and it stands behind them, twice as high. Along the wall, where they used to be, the boards are clean and scraped.
@@ -102,9 +102,9 @@ It drew in and took the bins with it. The lane is where they stood.
 - **Against:** She has to notice on the first two visits that the bins stand flush with the wall.
 - **Cost:** Small. The same bins, moved once, with backs to them.
 
-### Collapses the hayloft (*Brings down the loft*)
+### A9 Collapses the hayloft (*Brings down the loft*)
 
-The hay loft hangs by one side. She walks under the slope.
+The hayloft hangs down on one side. She walks under the slope.
 
 - **How it works:** It climbs up behind the hay loft and lies down on it. In the night one side of the loft gives way. The lane is what is left under the slope.
 - **The three visits:** A stump on the right-hand side. On the left is the hay loft, on its posts, with sacks under it. / It has gone up the back wall and lies on the loft. The boards sag. The farmer smears the salve on them from below, with a broom. / The loft hangs from the wall by one side, and its edge lies on the floor of the house like a lean-to. The growth is on top of it and behind it. Under the slope there is room to walk.
@@ -114,7 +114,7 @@ The hay loft hangs by one side. She walks under the slope.
 - **Against:** She sees the least of the growth, just when it is at its biggest. There is hay, and she carries fire: players will try it.
 - **Cost:** Small to medium. Boards of the house, moved once and stiff. The growth needs only its outside.
 
-### Covers every wall (*Takes the walls*)
+### A10 Covers every wall (*Takes the walls*)
 
 It lines the whole house. The lane is what is left of the room.
 
@@ -128,9 +128,9 @@ It lines the whole house. The lane is what is left of the room.
 
 ## 09B How it reacts to the salve
 
-### Sweats, leaves salt (*It weeps*)
+### B1 Sweats, leaves salt (*It weeps*)
 
-Salt draws clear drops out of it. By morning they are a crust.
+Salt draws clear drops out of it. By morning they have dried to a crust.
 
 - **What they smear on it:** Lard and coarse salt.
 - **Right away:** Grey grains stand in the white grease.
@@ -142,9 +142,9 @@ Salt draws clear drops out of it. By morning they are a crust.
 - **Against:** Drops and runs were already its sign of anger in round 06.
 - **Cost:** Small. One mask, the running drops the skin already has, and a crust.
 
-### Turns pale (*Turns pale*)
+### B2 Turns pale (*Turns pale*)
 
-The brown draws back from the strokes. By morning it is the other way round.
+The colour draws back from the strokes. By morning it is the other way round.
 
 - **What they smear on it:** Goose fat and wormwood, nearly clear.
 - **Right away:** Under their fingers the brown drains out of it.
@@ -156,9 +156,9 @@ The brown draws back from the strokes. By morning it is the other way round.
 - **Against:** Pale, soft patches come close to human skin, and what fire has dried is pale as well. The strokes have to stay long and straight.
 - **Cost:** Smallest. Two tints on one mask.
 
-### Turns see-through (*Goes clear*)
+### B3 Turns see-through (*Goes clear*)
 
-Like greased paper. The next morning a ladder shows through it.
+The skin goes clear, like greased paper. Next morning a ladder shows through it.
 
 - **What they smear on it:** Linseed oil and beeswax.
 - **Right away:** The grease sinks in, and the strokes turn dark.
@@ -170,9 +170,9 @@ Like greased paper. The next morning a ladder shows through it.
 - **Against:** The false depth breaks when one looks from the side. Too smooth, and it is a polished pebble again.
 - **Cost:** Medium. A second, false layer under the skin that has to hold up close.
 
-### Foams up (*Foams it off*)
+### B4 Foams up (*Foams it off*)
 
-It lifts the paste off and lets it slide down.
+It foams up, lifts the paste off and lets it slide down.
 
 - **What they smear on it:** Chalk, lard and sour whey.
 - **Right away:** It hisses, and small bubbles come up through the paste.
@@ -184,9 +184,9 @@ It lifts the paste off and lets it slide down.
 - **Against:** It can look like soap, and it says the salve has failed.
 - **Cost:** Small to medium. Foam that slides, and a sound.
 
-### Absorbs it (*Drinks it*)
+### B5 Absorbs it (*Drinks it*)
 
-It sucks the paste in, and is fed.
+It sucks the paste in, and is fed by it.
 
 - **What they smear on it:** Honey, flour and sleeping herbs.
 - **Right away:** The paste stands in thick ridges.
@@ -198,9 +198,9 @@ It sucks the paste in, and is fed.
 - **Against:** A dark stain is close to a burn, the one thing it must not look like.
 - **Cost:** Small. One mask that grows, and a second one for the rings.
 
-### Dries and cracks (*The coat cracks*)
+### B6 Dries and cracks (*The coat cracks*)
 
-A coat of clay shows by its cracks how much it has grown.
+The clay coat dries, and its cracks show how much it has grown.
 
 - **What they smear on it:** Wet clay, egg white and ash.
 - **Right away:** A coat of clay hides the skin.
@@ -212,7 +212,7 @@ A coat of clay shows by its cracks how much it has grown.
 - **Against:** The clay answers, not the growth. It is less alive than the others.
 - **Cost:** Small. One crack mask with two widths.
 
-### Grows mould (*Goes mouldy*)
+### B7 Grows mould (*Goes mouldy*)
 
 White bloom, then golden powder that keeps every print.
 
@@ -226,7 +226,7 @@ White bloom, then golden powder that keeps every print.
 - **Against:** Gold is pretty. It must not turn into fairy dust.
 - **Cost:** Small. Powder on a mask, and prints as decals.
 
-### Glows in the dark (*Shines in the dark*)
+### B8 Glows in the dark (*Shines in the dark*)
 
 Cover the lantern, and its pores light up.
 
@@ -240,9 +240,9 @@ Cover the lantern, and its pores light up.
 - **Against:** Glowing growth is a habit of fantasy games, and one has to cover the lantern to see it.
 - **Cost:** Small, if she can already cover her lantern. If not, a new action.
 
-### Stops breathing (*Falls asleep*)
+### B9 Stops breathing (*Falls asleep*)
 
-Under the strokes it stops breathing. Dust settles there.
+It stops breathing under the strokes, and dust settles there.
 
 - **What they smear on it:** Henbane, poppy and hemlock in goose fat.
 - **Right away:** One shiver runs through it.
@@ -256,9 +256,9 @@ Under the strokes it stops breathing. Dust settles there.
 
 ## 09C How the boy got down
 
-### Gap that closed again (*It let him in*)
+### C1 Gap that closed again (*It let him in*)
 
-The original story. It had drawn back from the wall, and by morning it had shut.
+It drew back from the wall in the night and let him in. By morning it has shut again.
 
 - **How it works:** The original story. For a few hours the growth had drawn back from the wall, and he slid down between its side and the logs.
 - **What she sees first:** Small bare footprints that walk up to the growth and stop. His jacket lies there, its hem caught under it, and above that a strip as wide as a child is wiped out of the salve.
@@ -270,9 +270,9 @@ The original story. It had drawn back from the wall, and by morning it had shut.
 - **Against:** She finds no opening, only signs of one, so everything hangs on the jacket and the footprints being read. It takes away the simple way out in the cellar.
 - **Cost:** Small. A jacket, two decals, a growth piece, and an answer for the player who burns it back.
 
-### Ladder in a floor hole (*A hen ladder*)
+### C2 Ladder in a floor hole (*A hen ladder*)
 
-Taken from the henhouse and stood in a hole one board wide.
+A ladder from the henhouse, standing in a hole one board wide.
 
 - **How it works:** He carried the hen ladder over, took up half a metre of the broadest board and stood the ladder in the hole.
 - **What she sees first:** A hen ladder where no hen goes, its end sticking out of the floor. Two scraped lines lead to it from the door, with a feather or two beside them.
@@ -283,9 +283,9 @@ Taken from the henhouse and stood in a hole one board wide.
 - **Against:** She could widen the hole or pull the ladder up, so the game has to answer both. A hole in the middle of a floor is also the plainest of the seven.
 - **Cost:** Small: one static ladder and one floor piece with a hole. His climb is the only animation, and a ladder climb is the likeliest one for the game to have already.
 
-### Turnip chute (*The root chute*)
+### C3 Turnip chute (*The root chute*)
 
-The plank slide for turnips. He slid down on a sack.
+The slide for turnips. He went down it on a sack.
 
 - **How it works:** The farm tips its turnips down a plank slide beside the wall. He sat on a sack and went after them.
 - **What she sees first:** A wooden mouth beside the wall, its flap thrown open, light at the far end. The slide is worn smooth, with two fresh lines down it from his heels, and a sack still hangs over the edge.
@@ -296,9 +296,9 @@ The plank slide for turnips. He slid down on a sack.
 - **Against:** She could break the boards open, or call down it. It needs a heap of roots below and two animations nobody else in the game uses.
 - **Cost:** Medium. A box through two floors, and a heap of roots. The box must not break: behind it she would fit.
 
-### Barrel as a tunnel (*The cask*)
+### C4 Barrel as a tunnel (*The cask*)
 
-It closes every gap, so he lined one with casks without ends.
+He set barrels without ends into the gap, so that it could not close.
 
 - **How it works:** He has seen the growth close every gap. So he gave his gap a lining: a cask without ends, set through it like the wall of a well.
 - **What she sees first:** The rim of a slim cask standing chest-deep in the growth, a square of boards round it as on a well, light coming up out of it. In front of it a box to climb on, and on the box a pair of small shoes, side by side.
@@ -309,9 +309,9 @@ It closes every gap, so he lined one with casks without ends.
 - **Against:** She will want to know why he needed no help to set up two casks. Raised above the growth and round, it is the opening that needs the most care to stay a cask and nothing else.
 - **Cost:** Medium: two casks, a square of boards, a log and a growth piece shaped round them, and he has to climb out of a tube. If the staves are to break on screen, it becomes a destruction scene of its own.
 
-### Crawled over the top (*Over the top*)
+### C5 Crawled over the top (*Over the top*)
 
-Up on a chest and a tub, and flat under the beams to the old ladder.
+He climbed on a chest and crawled flat under the beams to the old ladder.
 
 - **How it works:** The house has a ladder down to the cellar, but the growth stands in front of it. He piled up what he could find and crawled over.
 - **What she sees first:** A chest, a wash tub and a stool, piled up in steps as a child needs them. Above them a strip of light under the beams, and two boards he has pushed across.
@@ -322,9 +322,9 @@ Up on a chest and a tub, and flat under the beams to the old ladder.
 - **Against:** Players seldom look up, and it is the longest route to understand. It also shows her a ladder she cannot reach, so she will try to burn her way to it.
 - **Cost:** Medium. Growth up to the beams, with the ladder of the house behind it. The night is never shown, and on the way back one sees only the ladder.
 
-### Hatch in his hideout (*His hiding place*)
+### C6 Hatch in his hideout (*His hiding place*)
 
-The last bin has a loose floor. He has always hidden there.
+The last grain bin has a loose floor. He has always hidden there.
 
 - **How it works:** He did not find a way, he had one. The last grain bin is where he always hides, and part of its floor lifts off.
 - **What she sees first:** A child's den in an empty bin: a blanket, a candle stub, apple cores, a wooden horse. Beside them a square hole with rungs, and grain that has run toward it.
@@ -335,9 +335,9 @@ The last bin has a loose floor. He has always hidden there.
 - **Against:** It needs ground under half of the granary, a shaft and a passage. A secret way makes the player ask why the farmer did not think of it first.
 - **Cost:** Small. A bin with his things, and the two ends of the way. Nobody sees what lies between.
 
-### Open gap along the wall (*The slot along the wall*)
+### C7 Open gap along the wall (*The slot along the wall*)
 
-The floor ends a hand short of the logs. He climbs down them.
+The floor stops a hand short of the wall. He climbs down the logs.
 
 - **How it works:** The house stands on an older cellar that does not quite fit, and the floor ends a hand short of the wall. He climbs down the logs like a ladder.
 - **What she sees first:** Light coming up along the foot of the wall. In the old soot there is a ladder of clean toe marks, and two small black hands on the edge of the floor.
@@ -350,9 +350,9 @@ The floor ends a hand short of the logs. He climbs down them.
 
 ## 09D What keeps them apart
 
-### Stone counter, low gap (*Across a trough*)
+### D1 Stone counter, low gap (*Across a trough*)
 
-One low gap over a block of stone, like a counter.
+One low gap over a block of stone, like a shop counter.
 
 - **How it works:** Between the two rooms stands the salting trough, cut from one stone, so that one could work at it from both sides. A second block has been set on it and walled in at both ends. The growth has come in from the left and over the top.
 - **Where he is:** He is on the other side of a wall
@@ -363,9 +363,9 @@ One low gap over a block of stone, like a counter.
 - **Against:** She sees no more of him than his head and his hands, and an opening in a wall is the most ordinary of the eight.
 - **Cost:** Small. A trough and one block. The rest is the kit.
 
-### Millstone in the doorway (*Past a millstone*)
+### D2 Millstone in the doorway (*Past a millstone*)
 
-Somebody rolled it in front of the doorway. One corner is still open.
+Somebody rolled a millstone in front of the doorway. One corner is still open.
 
 - **How it works:** To shut the thing in, the farmer rolled an old millstone in front of the inner doorway and set two cornerstones against it. The growth has since closed round all three. One corner under the lintel is still open.
 - **Where he is:** He is behind a doorway that was blocked on purpose
@@ -376,9 +376,9 @@ Somebody rolled it in front of the doorway. One corner is still open.
 - **Against:** She could ask why nobody rolls it back. One has to see how deep it is grown in.
 - **Cost:** Small to medium. The stone is one good prop, and the same quarry serves for the hand mill upstairs.
 
-### Fallen pillar (*Under a fallen pillar*)
+### D3 Fallen pillar (*Under a fallen pillar*)
 
-A slanting band of air between a pillar of stone and a rock.
+A stone pillar has fallen on a rock. Between them is a slanting gap.
 
 - **How it works:** The cellar was dug round a rock that nobody could move. The stone pillar beside it has come down on it, and the wall it carried lies on top. Between rock and pillar there is a slanting band of air.
 - **Where he is:** He is behind what came down
@@ -389,9 +389,9 @@ A slanting band of air between a pillar of stone and a rock.
 - **Against:** Wreckage invites the player to look for a way through, and it has to be plain that there is none.
 - **Cost:** Medium. The rock and the pillar are two large one-off pieces.
 
-### Collapsed floor (*Across a pit*)
+### D4 Collapsed floor (*Across a pit*)
 
-No wall at all. He is on a pier, and the floor is gone.
+No wall at all. He stands on a pier, and the floor between them is gone.
 
 - **How it works:** The floor has fallen in, and the growth has taken the pit under it. He is on the pier in the middle, which used to carry the house. Somebody put a ladder down there, and it has swallowed half of it.
 - **Where he is:** There is no wall. There is no floor either
@@ -402,9 +402,9 @@ No wall at all. He is on a pier, and the floor is gone.
 - **Against:** The player will try to jump. They have to talk across a room, not face to face.
 - **Cost:** Medium to large. Players will jump, so she needs an edge that stops her or a way back up. And what shuts it falls in full view.
 
-### Stone floor, he is below (*Under her feet*)
+### D5 Stone floor, he is below (*Under her feet*)
 
-She walks on two slabs of stone, and he is under them. Their hands cannot quite meet.
+He is under the stone slabs she walks on. Their hands cannot quite meet.
 
 - **How it works:** The old cistern, dry for years, is covered with two slabs of stone, a foot thick. The growth has pushed one of them aside and holds it there. She walks on the lid, and he is under it.
 - **Where he is:** He is one floor lower than she is
@@ -415,7 +415,7 @@ She walks on two slabs of stone, and he is under them. Their hands cannot quite 
 - **Against:** From further off she sees his light, not him. To talk she has to kneel, and she sees him from above.
 - **Cost:** Smallest. Two slabs of stone and a pit.
 
-### High ledge, he is above (*Over her head*)
+### D6 High ledge, he is above (*Over her head*)
 
 He is on a ledge, twice as high as she is.
 
@@ -428,7 +428,7 @@ He is on a ledge, twice as high as she is.
 - **Against:** The camera has to look up the whole time. The player will try to climb and has to slide off once.
 - **Cost:** Medium. A room twice as high, though it is only walls.
 
-### Door he barred himself (*Behind a barred door*)
+### D7 Door he barred himself (*Behind a barred door*)
 
 He has locked himself in and looks out over the door. Only he can open it.
 
@@ -441,9 +441,9 @@ He has locked himself in and looks out over the door. Only he can open it.
 - **Against:** She sees little more than his face. The player must believe that this door cannot be broken, when others in the game can. It is the one barrier made of timber.
 - **Cost:** Small to build. But his face is closer than anywhere else for the whole talk, and lifting the bar is an animation of its own.
 
-### Window, only his shadow (*Only his shadow*)
+### D8 Window, only his shadow (*Only his shadow*)
 
-It has grown the window shut like a skin, and his shadow falls on it.
+It has grown over the window like a skin. She sees his shadow on it.
 
 - **How it works:** The wall between the two rooms is older than the farm, and it still has its window, a low arch. A stone from the vault has come down across it, and the growth has closed the rest with a sheet as thick as a hand. His lantern shines through, and she sees his shadow, as large as life.
 - **Where he is:** He is right behind it
@@ -456,9 +456,9 @@ It has grown the window shut like a skin, and his shadow falls on it.
 
 ## 09E Warning signs
 
-### Thuds come faster (*It answers sooner*)
+### E1 Thuds come faster (*It answers sooner*)
 
-A thud from deep inside: four seconds after the blow, two, none.
+A thud from deep inside follows each blow: after four seconds, then two, then at once.
 
 - **First blows, half way, last blows:** Four seconds after the blow, a thud from deep inside it, and a shiver. / Two seconds. / The thud comes with the blow. The next one comes before it.
 - **Where she has met it before:** After her first burst of fire the thud comes late, like thunder. After her last one, at once. By the next visit it has grown.
@@ -466,7 +466,7 @@ A thud from deep inside: four seconds after the blow, two, none.
 - **Against:** It hangs on the sound. The shiver and the falling dust have to carry it for players who cannot hear.
 - **Cost:** Smallest. One sound and one shiver, moved in time.
 
-### Dripping stops (*The drip stops*)
+### E2 Dripping stops (*The drip stops*)
 
 Water runs into the pail, then it drips, then it stops.
 
@@ -476,9 +476,9 @@ Water runs into the pail, then it drips, then it stops.
 - **Against:** It takes something away, so the player must have noticed it first.
 - **Cost:** Smallest. One sound, a run of drops, one decal.
 
-### Dust gets sucked in (*The air turns*)
+### E3 Dust gets sucked in (*The air turns*)
 
-Chaff drifts away from it, hangs still, and drifts in.
+Dust drifts away from it, hangs still, then drifts in.
 
 - **First blows, half way, last blows:** Chaff drifts away from it through the lantern light. / It hangs still. / It drifts in, and the flame leans toward the trunk.
 - **Where she has met it before:** In the granary chaff drifts off it. After her last burst it drifts in, and sticks.
@@ -486,9 +486,9 @@ Chaff drifts away from it, hangs still, and drifts in.
 - **Against:** Dust is the first thing a low graphics setting takes away.
 - **Cost:** Small. One direction, on dust that is there anyway.
 
-### Dark stain spreads (*The dark creeps on*)
+### E4 Dark stain spreads (*The dark creeps on*)
 
-With every blow a dark, wet stain comes nearer to his way out.
+With every blow a dark, wet stain creeps closer to his way out.
 
 - **First blows, half way, last blows:** A dark, wet stain round the place where he strikes, as big as a hand. / It has climbed the trunk and reached the ceiling. / It has reached the wall above his way out.
 - **Where she has met it before:** Every burst of fire lets the stain creep further along it. On the evening it reaches the far end, it grows.
@@ -496,7 +496,7 @@ With every blow a dark, wet stain comes nearer to his way out.
 - **Against:** Dark red on red is easy to miss by lantern light. And round the wound it has to stay a ragged stain, never a ring.
 - **Cost:** Small. One painted mask with an edge that moves.
 
-### Cut pieces curl up (*The chips curl*)
+### E5 Cut pieces curl up (*The chips curl*)
 
 What he cuts off rolls up like a dead leaf.
 
@@ -506,9 +506,9 @@ What he cuts off rolls up like a dead leaf.
 - **Against:** Too small to see from further off, and the chips have to land near her: that needs a sill or a ledge between them.
 - **Cost:** Smallest. One small prop in three shapes.
 
-### Iron spikes pop out (*It pushes out the iron*)
+### E6 Iron spikes pop out (*It pushes out the iron*)
 
-Iron spikes with strips of linen come out one by one and ring on the floor.
+Iron spikes come out one by one and ring on the floor.
 
 - **First blows, half way, last blows:** Five spikes stand in it, driven in to the head, a strip of linen tied to each. / They have come out by half. The strips hang free. / They drop, and ring on the floor one after another.
 - **Where she has met it before:** The farmer drove them in, with linen from the altar tied to them. On the next visit they lie on the boards, and it has grown.
@@ -516,9 +516,9 @@ Iron spikes with strips of linen come out one by one and ring on the floor.
 - **Against:** Somebody must have driven iron into it down here as well.
 - **Cost:** Small. Stiff props that slide.
 
-### Cat runs away (*The cat leaves*)
+### E7 Cat runs away (*The cat leaves*)
 
-It sleeps, it sits up, it is gone.
+The farm cat sleeps, sits up, then is gone.
 
 - **First blows, half way, last blows:** The farm cat has come down with him and sleeps on the cask. / It sits up and stares at the trunk. / It has gone.
 - **Where she has met it before:** Upstairs it sleeps beside the growth, where it is warm. The evening before it spreads, the cat is out in the yard.
@@ -526,9 +526,9 @@ It sleeps, it sits up, it is gone.
 - **Against:** An animal with three states and a way out. And the player may worry about the cat instead.
 - **Cost:** Medium, unless the farm has a cat already.
 
-### Hatchet bounces off (*The hatchet rings*)
+### E8 Hatchet bounces off (*The hatchet rings*)
 
-A slap, a thud, a knock as on a hoof.
+The sound of the hatchet turns from a slap to a thud to a hard knock.
 
 - **First blows, half way, last blows:** A wet slap. The blade sinks in. / A thud. It sticks, and he has to pull. / A knock, as on a hoof. It bounces off.
 - **Where she has met it before:** On the first visit the farmer's pitchfork sits loose in it. On the next nobody can pull it out.
@@ -536,9 +536,9 @@ A slap, a thud, a knock as on a hoof.
 - **Against:** He needs three ways to strike. And it says only that it resists, not that it will hit back.
 - **Cost:** Medium. Three sounds, and three strikes that must fit between his lines.
 
-### Boy backs away (*He gives ground*)
+### E9 Boy backs away (*He gives ground*)
 
-Only the boy moves. One would swear that it came closer.
+The boy gives way step by step, as if the growth were coming closer.
 
 - **First blows, half way, last blows:** He stands right up against it. / A step back. The lantern has moved as well. / His back is at the wall, and he has to lean forward to reach it.
 - **Where she has met it before:** On the first visit the farmer stands beside her. On the second he talks from the doorway.
@@ -546,9 +546,9 @@ Only the boy moves. One would swear that it came closer.
 - **Against:** It needs those cuts, and a cell with nearly a metre to give away.
 - **Cost:** Small. Three marks on the floor, and a strike that still reaches from each.
 
-### Everything goes quiet (*It goes still*)
+### E10 Everything goes quiet (*It goes still*)
 
-At the very end everything stops, breath and dust as well.
+At the very end everything stops: breath, dust and sound.
 
 - **First blows, half way, last blows:** It breathes, and it is never quite quiet. / It breathes more slowly. / It has stopped, and the whole room with it.
 - **Where she has met it before:** After her last burst it holds its breath until she has left. That night it grows.
@@ -558,7 +558,7 @@ At the very end everything stops, breath and dust as well.
 
 ## 09F How he gets trapped
 
-### Slams shut (*Snaps shut*)
+### F1 Slams shut (*Snaps shut*)
 
 Silence. Then it slams across the opening from one side.
 
@@ -570,9 +570,9 @@ Silence. Then it slams across the opening from one side.
 - **Against:** The slowest creature in the story springs like a trap, once. Something earlier has to show that it can.
 - **Cost:** Small: one static piece pushed along a line for ten frames in the sequence editor, dust, one camera. The most expensive part is her being thrown back.
 
-### Shuts as the lamp swings (*Between two swings*)
+### F2 Shuts as the lamp swings (*Between two swings*)
 
-The lantern swings. Every time the light comes back, there is less of the opening.
+The lantern swings. Each time the light comes back, the opening is smaller.
 
 - **How it works:** The last blow sets her lantern swinging, in and out behind a stone pier: a second of light, a second of dark. In the light nothing ever moves; after every dark it has come further.
 - **What really moves:** Only the lantern. Three copies of one stiff slab are put in place, one in every dark.
@@ -582,7 +582,7 @@ The lantern swings. Every time the light comes back, there is less of the openin
 - **Against:** The player may look away, or light the place with her own fire, and miss it. The lantern has to be the only light she has.
 - **Cost:** Small to medium. The pieces are cheap, the dark is not: no light of hers may spoil it, and she must be kept a step back.
 
-### Grain crashes down (*Lets go*)
+### F3 Grain crashes down (*Lets go*)
 
 It has been holding up a bin of grain, and now it lets go.
 
@@ -594,9 +594,9 @@ It has been holding up a bin of grain, and now it lets go.
 - **Against:** Grain can be dug away, and players will try. It has to be plain that more keeps running down. And the bin it ran out of is now an open hole over his head.
 - **Cost:** Medium: a particle effect that has to look like a ton of grain for three seconds; the heap itself is a flat piece that slides up behind it.
 
-### Growth falls like a tree (*He fells it*)
+### F4 Growth falls like a tree (*He fells it*)
 
-The last blow goes through, and the trunk comes down like a tree.
+His last blow goes through, and the trunk comes down like a tree.
 
 - **How it works:** He gets what he wanted. The trunk he has been cutting comes down over his head, against the inside of the opening, and the vault it carried cracks.
 - **What really moves:** One stiff trunk on a hinge. Nine loose stones fall on her side.
@@ -606,7 +606,7 @@ The last blow goes through, and the trunk comes down like a tree.
 - **Against:** Nobody strikes back here, so it says less about what the growth is. It is also the loudest of the six.
 - **Cost:** Medium: one hinge in the sequence editor, a second, broken version of the vault, and the hardest piece of acting for the boy. The loose stones can be left to the physics.
 
-### Shuts behind her back (*Behind her back*)
+### F5 Shuts behind her back (*Behind her back*)
 
 She looks round. When she turns back, there is a wall.
 
@@ -618,7 +618,7 @@ She looks round. When she turns back, there is a wall.
 - **Against:** The camera is taken away for three seconds, and some players will feel tricked. What makes her turn has to be worth turning for.
 - **Cost:** Smallest: two versions of the end of the passage, switched while the camera looks away, one strap, and very good sound.
 
-### She bars the door (*She shuts the door*)
+### F6 She bars the door (*She shuts the door*)
 
 It comes for the passage, and she has to bar the door on him.
 

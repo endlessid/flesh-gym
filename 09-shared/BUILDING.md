@@ -9,8 +9,9 @@ All in `09-shared/`. Do not edit them; if you need a change, work round it in yo
 | File | What it gives you |
 |---|---|
 | `stage.js` | The whole page frame: canvas, camera views, orbit and pinch, list of options, stages, play, details, labels, fades, loop, test hooks. `createStage({ key, ... })` |
-| `options.js` | The names of all six questions and all fifty options. The only place where a name stands |
+| `options.js` | Every name, line, reason and cost of all fifty options. The only place where they stand |
 | `marks.js` | What is kept and dropped, shared by all pages and the overview |
+| `shell.js` | The column on the left and the line at the top of a phone, icons, the cost bar |
 | `ui.css` | The look. Your `index.html` links it and holds nothing else but head, meta and your script (copy `09a-granary/index.html`) |
 | `metrics.js` | Every size: `METRICS.character` (her, 1.70), `child` (boy, 1.35), `hole`, `lane`, `house`, `boy`, `gap` ... |
 | `house.js` | The log granary: `createHouse({ holes, bins, posts, loft, cellar })`, `floor()`, `bin()`, `notchedLog()`, `grain()`, `sack()`, `stoneBox()`, `layStone()`, `bag()` for many timbers in one mesh, `woods()`, `HOUSE`, `dayInside()` |
@@ -34,9 +35,9 @@ All in `09-shared/`. Do not edit them; if you need a change, work round it in yo
 
 ## The page
 
-- Read "How a page looks" in `CLAUDE.md`. `st.ui` gives a place to everything: `list` for the options (left), `when` for the stages, `play`, `act` and `track` (bottom), the views (top right), and `tools` for anything rare (behind "Details"). There is nowhere else to put a control.
+- Read "How a page looks" in `CLAUDE.md` and `.claude/skills/page-design/`. `st.ui` gives a place to everything: `list` for the options, `when` for the stages, `play`, `act` and `track` below the picture, the views above it, and `tools` for switches at the right end of that line. There is nowhere else to put a control.
 - Views come first in `st.setViews({ id: { label, from, at, fov, wide, off, show } })`. `off: true` marks a view she can never have. `wide` is how many metres must fit across on a narrow phone. Always give one view from where she really stands, one cutaway that explains, and no more than five in all.
-- Behind "Details": the `line` and `cost` from `options.js`, and the first sentence of `good` and of `bad` from your own data. The full texts go into `notes/options.md`. Be honest: you do not know a winner.
+- The words under the picture come from `options.js`. The full texts go into `notes/options.md`. Be honest: you do not know a winner.
 - Everything has to work with `?auto=1` (no loop: `__page.step(seconds)` advances and draws), and every control must be reachable through `__page.pick(name, id)`, `__page.click(name)`, `__page.slide(name, value)`, `__page.view(id)`. The query may also set the version, as in 09A.
 - On a phone the picture is about 390 by 400. Text and the important thing in the scene must be readable there.
 - Keep it light: under about 250,000 triangles in view, shadows from one or two lights at the most, `st.fresh()` when a shadow caster has moved.

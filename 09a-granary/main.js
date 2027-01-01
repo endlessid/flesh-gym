@@ -140,7 +140,7 @@ function sizes() {
 st.onView((n, v) => { if (!S.house) return; S.house.show(v.show || {}); rootOf(S.plan).visible = n === 'cut'; cutOpen(n); if (n === 'walk') { S.s = 0; S.going = !AUTO; } else S.going = false; day.door.castShadow = !v.off; day.door.intensity = 260 * Object.values(CFG.light)[S.visit][1] * (n === 'walk' || n === 'end' ? 0.5 : 1); walkSlider?.show(n === 'walk'); person(); sizes(); st.fresh(); });
 
 // ---------------------------------------------------------------- panel
-const pickPlan = ui.list({ name: 'plan', about: id => PLANS.find(p => p.id === id), onPick: id => { S.plan = PLANS.find(p => p.id === id); stopShow(); apply(); } });
+const pickPlan = ui.list({ name: 'plan', onPick: id => { S.plan = PLANS.find(p => p.id === id); stopShow(); apply(); } });
 const acts = { play: ui.play(() => { sound.wake(); if (S.show) stopShow(); else startShow(); }) };
 const pickVisit = ui.when({ name: 'visit', options: VISITS, value: 'first', onPick: id => { stopShow(); S.visit = VISITS.findIndex(x => x.id === id); apply(); } });
 let walkSlider = null; walkSlider = ui.track({ name: 'walk', title: 'How far she has walked', onInput: v => { S.going = false; S.s = v / 100 * laneLength(); st.look.s = S.s; person(); } }); walkSlider.show(false);

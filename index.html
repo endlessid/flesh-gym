@@ -4,49 +4,76 @@
 <meta charset="utf-8">
 <title>The Flesh</title>
 <meta name="claude:search" content="The Flesh is a set of 3D game prototypes about living flesh growing through a medieval farm cellar. This page is the index of releases, one line for each: ten ways a living growth takes a log granary on three visits, nine ways it answers a salve, seven ways a boy gets down into the cellar beside it, eight ways to keep a woman and the boy apart, ten cheap signs that it is about to strike back, six staged endings when it does; a boy seen through stone shelves, a wall with vents or a fallen stair, chopping at the growth while his way out slowly closes; the growth taken apart into a few game models with their sizes, three ways it can shut a boy in at the end of a cheese cellar, a study of the growth as one body with weak spots to strike, a third-person room for testing how it closes off a granary and a cellar, an earlier third-person room for comparing design options side by side, a viewer for three looks of the growth, a concept sheet, a traversal course where fire reshapes the growth so you can get past it, a test gym of eight ways flesh can react to a sword and fire, and a first short cellar level. Pick a release to open it.">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-  :root { --bg: #0b0908; --line: #2a2420; --ink: #ece4d8; --dim: #9a8f83; --accent: #d98a4c; color-scheme: dark; }
+  /* the same greys, blue and sizes as in 09-shared/ui.css */
+  :root { --ground: #161617; --raised: #232325; --pressed: #333336; --edge: rgba(255, 255, 255, .09); --ink: #f5f5f6; --text: #c9c9ce; --quiet: #94949c; --open: #6db3ff; --go: #2f7fe0; color-scheme: dark; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16.5px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
-  main { max-width: 620px; margin: 0 auto; padding: max(56px, env(safe-area-inset-top)) 20px 60px; }
-  h1 { font-size: 26px; font-weight: 650; margin: 0 0 22px; }
-  .line { display: flex; align-items: center; gap: 4px; min-height: 58px; border-top: 1px solid var(--line); color: inherit; text-decoration: none; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; } .line::-webkit-details-marker { display: none; }
-  .line:hover span { color: var(--accent); } .line:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  i { flex: none; width: 42px; font-style: normal; color: var(--dim); font-variant-numeric: tabular-nums; } span { flex: 1; } small { color: var(--dim); font-size: 13px; }
-  summary::after { content: ""; flex: none; width: 10px; height: 6px; background: var(--dim); clip-path: polygon(0 0, 100% 0, 50% 100%); } [open] > summary::after { transform: scaleY(-1); } [open] > summary span { font-weight: 650; }
-  .sub { min-height: 46px; margin-left: 46px; border-top: 0; font-size: 15.5px; } .sub i { width: 26px; } details .sub:last-child { margin-bottom: 12px; } i:empty { width: 26px; }
+  body { margin: 0; background: var(--ground); color: var(--text); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; }
+  main { max-width: 860px; margin: 0 auto; padding: calc(40px + env(safe-area-inset-top)) 24px 72px; }
+  h1, h2, h3, p { margin: 0; text-wrap: pretty; } a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; } img { display: block; object-fit: cover; aspect-ratio: 8 / 5; height: auto; background: #0b0b0b; } :focus-visible { outline: 2px solid var(--open); outline-offset: 2px; }
+  h1 { font-size: 28px; line-height: 1.2; font-weight: 650; letter-spacing: -.015em; color: var(--ink); } h1 + p { margin: 4px 0 28px; color: var(--quiet); }
+  .icon { width: 16px; height: 16px; flex: none; fill: none; stroke: var(--quiet); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } [open] > summary .icon { transform: scaleY(-1); } summary { list-style: none; cursor: pointer; -webkit-tap-highlight-color: transparent; } summary::-webkit-details-marker { display: none; }
+  i { font-style: normal; font-variant-numeric: tabular-nums; color: var(--quiet); font-weight: 500; margin-right: 10px; } small { font-size: 13px; color: var(--quiet); }
+
+  /* the round that waits for an answer */
+  .now { background: var(--raised); border-radius: 12px; overflow: hidden; margin-bottom: 36px; } .now .top { display: grid; grid-template-columns: 300px minmax(0, 1fr); } .now .top > img { width: 100%; height: 100%; }
+  .now .say { padding: 20px 24px; display: flex; flex-direction: column; align-items: flex-start; } .now h2 { font-size: 21px; line-height: 1.25; font-weight: 650; letter-spacing: -.01em; color: var(--ink); } .now h2 i { color: var(--open); font-weight: 650; } .now p { margin: 6px 0 18px; }
+  .go { display: inline-flex; align-items: center; min-height: 42px; padding: 0 20px; border-radius: 21px; background: var(--go); color: #fff; font-weight: 600; margin-top: auto; } .go:hover { background: #428fec; }
+  .now summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 20px 0 24px; border-top: 1px solid var(--edge); color: var(--ink); font-weight: 600; } .now summary:hover { background: var(--pressed); } .now .pages { padding: 4px 12px 12px; }
+
+  /* the rounds before it */
+  h3 { font-size: 13px; font-weight: 500; color: var(--quiet); padding-bottom: 8px; }
+  .round { display: flex; align-items: center; gap: 20px; padding: 10px 12px 10px 10px; margin: 0 -10px; border-radius: 10px; } .round:hover { background: var(--raised); } .round > img { width: 120px; border-radius: 6px; flex: none; } .text { flex: 1; min-width: 0; display: grid; gap: 1px; } .text strong { font-size: 16px; font-weight: 600; color: var(--ink); }
+  .fold .pages { padding: 2px 0 10px 130px; }
+  .page { display: flex; align-items: baseline; gap: 16px; padding: 9px 12px; border-radius: 8px; color: var(--ink); } .page:hover { background: var(--pressed); } .page span { flex: 1; min-width: 0; display: grid; grid-template-columns: 24px 232px minmax(0, 1fr); align-items: baseline; } .page b { font-weight: 600; color: var(--open); } em { font-style: normal; font-weight: 500; } q { quotes: none; color: var(--quiet); font-size: 14px; } .page small { flex: none; } .fold .page span { grid-template-columns: 24px minmax(0, 1fr); }
+  @media (max-width: 620px) { main { padding: calc(24px + env(safe-area-inset-top)) 16px 56px; } .now .top { grid-template-columns: minmax(0, 1fr); } .now .top > img { height: auto; aspect-ratio: 2 / 1; } .now .say { padding: 16px 18px 18px; } .go { align-self: stretch; justify-content: center; min-height: 46px; border-radius: 23px; } .now summary { padding: 0 16px 0 18px; } .now .pages { padding: 0 8px 10px; }
+    .round { gap: 14px; align-items: flex-start; } .round > img { width: 92px; margin-top: 3px; } .text span { font-size: 14px; line-height: 1.4; } .round > .icon { margin-top: 4px; } .fold .pages { padding-left: 0; } .page span { grid-template-columns: 24px minmax(0, 1fr); } q { grid-column: 2; } }
 </style>
 </head>
 <body>
 <main>
   <h1>The Flesh</h1>
-  <details name="round"><summary class="line"><i>09</i><span>The whole story in six parts</span></summary>
-    <a class="line sub" href="09-overview/index.html"><i></i><span>Compare and pick</span></a>
-    <a class="line sub" href="09a-granary/index.html"><i>A</i><span>How it fills the granary</span></a>
-    <a class="line sub" href="09b-salve/index.html"><i>B</i><span>How it reacts to the salve</span></a>
-    <a class="line sub" href="09c-way-down/index.html"><i>C</i><span>How the boy got down</span></a>
-    <a class="line sub" href="09d-between/index.html"><i>D</i><span>What keeps them apart</span></a>
-    <a class="line sub" href="09e-signs/index.html"><i>E</i><span>Warning signs</span></a>
-    <a class="line sub" href="09f-too-late/index.html"><i>F</i><span>How he gets trapped</span></a>
+  <p>Prototypes for one obstacle: living flesh that has taken over a medieval farm.</p>
+
+  <section class="now">
+    <div class="top"><img src="09-shared/pictures/d-slant.jpg" alt="" width="480" height="300">
+      <div class="say"><h2><i>09</i>The whole story in six parts</h2><p>Fifty ideas, from the first sight in the granary to the moment the boy is trapped. Keep the ones worth taking further.</p><a class="go" href="09-overview/index.html">Compare all fifty</a></div></div>
+    <details><summary>Six parts, one page each<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg></summary>
+      <div class="pages">
+      <a class="page" href="09a-granary/index.html"><span><b>A</b><em>How it fills the granary</em><q>Three visits. It is bigger every time.</q></span><small>10 ways</small></a>
+      <a class="page" href="09b-salve/index.html"><span><b>B</b><em>How it reacts to the salve</em><q>She smears a salve on it in the evening.</q></span><small>9 ways</small></a>
+      <a class="page" href="09c-way-down/index.html"><span><b>C</b><em>How the boy got down</em><q>Alone, in the night, past the growth.</q></span><small>7 ways</small></a>
+      <a class="page" href="09d-between/index.html"><span><b>D</b><em>What keeps them apart</em><q>She sees him at once, but cannot reach him.</q></span><small>8 ways</small></a>
+      <a class="page" href="09e-signs/index.html"><span><b>E</b><em>Warning signs</em><q>While he strikes, something says that time runs out.</q></span><small>10 signs</small></a>
+      <a class="page" href="09f-too-late/index.html"><span><b>F</b><em>How he gets trapped</em><q>She fails to talk him out of it, and has to run.</q></span><small>6 scenes</small></a>
+      </div></details>
+  </section>
+
+  <h3>Earlier rounds</h3>
+  <a class="round" href="08-boy/index.html"><img src="pictures/08.jpg" alt="" width="480" height="300"><span class="text"><strong><i>08</i>Talking to the boy while the gap closes</strong><span>Three stone structures between them. Twenty blows close the opening from 30 to 20 cm.</span></span></a>
+  <details class="fold" name="round"><summary class="round"><img src="pictures/07a.jpg" alt="" width="480" height="300"><span class="text"><strong><i>07</i>Reusable pieces, trapping the boy</strong><span>The growth as a few models, and three ways it can shut him in.</span></span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg></summary>
+    <div class="pages">
+      <a class="page" href="07a-pieces/index.html"><span><b>A</b>The growth as a few models</span><small></small></a>
+      <a class="page" href="07b-boy/index.html"><span><b>B</b>Three ways to trap the boy</span><small></small></a>
+    </div>
   </details>
-  <a class="line" href="08-boy/index.html"><i>08</i><span>Talking to the boy while the gap closes</span></a>
-  <details name="round"><summary class="line"><i>07</i><span>Reusable pieces, trapping the boy</span></summary>
-    <a class="line sub" href="07a-pieces/index.html"><i>A</i><span>The growth as a few models</span></a>
-    <a class="line sub" href="07b-boy/index.html"><i>B</i><span>Three ways to trap the boy</span></a>
+  <details class="fold" name="round"><summary class="round"><img src="pictures/06a.jpg" alt="" width="480" height="300"><span class="text"><strong><i>06</i>One body: its look and its gap</strong><span>One unbroken growth. How it shows danger, and how fire opens a way past it.</span></span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg></summary>
+    <div class="pages">
+      <a class="page" href="06a-looks/index.html"><span><b>A</b>Danger signs and weak spots</span><small></small></a>
+      <a class="page" href="06b-space/index.html"><span><b>B</b>Squeezing past it</span><small>Mouse and keyboard</small></a>
+    </div>
   </details>
-  <details name="round"><summary class="line"><i>06</i><span>One body: its look and its gap</span></summary>
-    <a class="line sub" href="06a-looks/index.html"><i>A</i><span>Danger signs and weak spots</span></a>
-    <a class="line sub" href="06b-space/index.html"><i>B</i><span>Squeezing past it</span> <small title="Needs a mouse and a keyboard">keyboard</small></a>
+  <details class="fold" name="round"><summary class="round"><img src="pictures/05a.jpg" alt="" width="480" height="300"><span class="text"><strong><i>05</i>First comparisons</strong><span>The first room where options can be switched on the spot, and three materials.</span></span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg></summary>
+    <div class="pages">
+      <a class="page" href="05-ab/index.html"><span><b>A</b>Rooms, side by side</span><small>Mouse and keyboard</small></a>
+      <a class="page" href="05-ab/look-view.html"><span><b>B</b>Three materials</span><small></small></a>
+    </div>
   </details>
-  <details name="round"><summary class="line"><i>05</i><span>First comparisons</span></summary>
-    <a class="line sub" href="05-ab/index.html"><i>A</i><span>Rooms, side by side</span> <small title="Needs a mouse and a keyboard">keyboard</small></a>
-    <a class="line sub" href="05-ab/look-view.html"><i>B</i><span>Three materials</span></a>
-  </details>
-  <a class="line" href="04-concept/index.html"><i>04</i><span>Concept sketches</span></a>
-  <a class="line" href="03-traversal/index.html"><i>03</i><span>Obstacle course</span> <small title="Needs a mouse and a keyboard">keyboard</small></a>
-  <a class="line" href="02-gym/index.html"><i>02</i><span>Eight reactions to attacks</span> <small title="Needs a mouse and a keyboard">keyboard</small></a>
-  <a class="line" href="01-cellar/index.html"><i>01</i><span>First cellar level</span> <small title="Needs a mouse and a keyboard">keyboard</small></a>
+  <a class="round" href="04-concept/index.html"><img src="pictures/04.jpg" alt="" width="480" height="300"><span class="text"><strong><i>04</i>Concept sketches</strong><span>Nine sketches: what it is made of, and where it stands.</span></span></a>
+  <a class="round" href="03-traversal/index.html"><img src="pictures/03.jpg" alt="" width="480" height="300"><span class="text"><strong><i>03</i>Obstacle course</strong><span>One tunnel, six stations. Fire shrinks the flesh for a few seconds.</span><small>Mouse and keyboard</small></span></a>
+  <a class="round" href="02-gym/index.html"><img src="pictures/02.jpg" alt="" width="480" height="300"><span class="text"><strong><i>02</i>Eight reactions to attacks</strong><span>Eight gates, each blocked by flesh that reacts in its own way.</span><small>Mouse and keyboard</small></span></a>
+  <a class="round" href="01-cellar/index.html"><img src="pictures/01.jpg" alt="" width="480" height="300"><span class="text"><strong><i>01</i>First cellar level</strong><span>Five dark rooms. Cut and burn a way through to the boy.</span><small>Mouse and keyboard</small></span></a>
 </main>
 </body>
 </html>

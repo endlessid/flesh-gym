@@ -38,7 +38,7 @@ The designer decides by looking and playing, not by reading.
 - **Kept options may contradict each other.** Treat them as separate routes and take each one further. Never merge them, and never choose between them for him. Say which ones cannot be in the same version only so that the routes can be put together.
 - What he picks to compare is built as an A/B: the answers in the same room, switchable with one key from the same spot.
 - Do not settle an open design question yourself, and do not build one side better than the other.
-- State the trade-off in one line behind "Details" and let the demo do the rest.
+- State the trade-off in one short reason for and one against, and let the demo do the rest.
 - If you think everything he picked is wrong, build it anyway and say so in your report.
 
 ## What the designer is asking for now
@@ -100,16 +100,16 @@ Learned from looking at pictures without labels (09):
 
 ## How a page looks
 
-He said this about the first layout of round 09, and it holds for every page from now on.
+What he asked for, for every page from now on. How to get there is in `.claude/skills/page-design/`; read it before touching a page.
 
-- As plain as it can be. If a title says it, there is no note behind it. No captions, no introductions, no explanation on the picture.
-- Names explain and stay short: "Hangs from the ceiling", not "Hangs in the roof" or "It lets go". Someone who has never seen the page must know what he will get. Two to five words.
-- Three choices, three places, always the same: which option on the left (on a phone, one bar under the picture that unfolds), which stage at the bottom, which camera at the top right.
-- Everything else is behind "Details", closed by default: one line, one point for, one against, the cost, extra tools.
-- Previews are still pictures. Nothing moves until he presses play. Never a wall of moving pictures.
-- A list of many things shows one group at a time. On the front page a round is one line, and unfolds when it has several pages.
-- Every option, stage and camera stays within reach in one or two presses.
-- Every name stands in one file only (`09-shared/options.js` in round 09). Long texts go into the round's notes.
+- **Weight.** One thing leads on every screen, the next is read after it, the rest stays quiet. If everything has the same size and strength, it is wrong, however little there is.
+- **Short, but enough to decide.** Always in sight: the name of the open option, one line that says what it does, one reason for, one against, and the cost. Nothing longer. Neither walls of text nor names alone.
+- **A tool, not a shop window.** Like a debug tool or a workshop for parts. No effects, no decoration, no imitation of things from the real world.
+- **Every kind of choice has one place**: which option on the left, from where above the picture, when below it, the words under that.
+- **Names explain** in two to five words: "Hangs from the ceiling", not "Hangs in the roof". Options are numbered, so that he can answer "A4".
+- **One still picture for a thing.** Nothing moves until he presses play. Never a wall of moving pictures, and no long rows of small ones.
+- **One group at a time** in a long list. On the front page a round has one picture, a title and one sentence, and unfolds when it has several pages.
+- Every name and every line stands in one file only (`09-shared/options.js` in round 09). Long texts go into the round's notes.
 
 ## Working baseline
 

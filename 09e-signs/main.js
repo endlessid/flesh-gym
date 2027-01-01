@@ -52,7 +52,7 @@ function light() {
 }
 
 // ---------------------------------------------------------------- panel
-const signs = ui.list({ name: 'signs', several: true, about: id => SIGNS.find(s => s.id === id), onPick: id => { sound.wake(); if (!S.many) for (const s of SIGNS) on[s.id] = s.id === id; else { on[id] = !on[id]; if (!SIGNS.some(s => on[s.id])) on[id] = true; } S.sign = SIGNS.find(s => s.id === id && on[id]) || SIGNS.find(s => on[s.id]); lit(); placeBoy(true); say(); st.fresh(); } });
+const signs = ui.list({ name: 'signs', several: true, onPick: id => { sound.wake(); if (!S.many) for (const s of SIGNS) on[s.id] = s.id === id; else { on[id] = !on[id]; if (!SIGNS.some(s => on[s.id])) on[id] = true; } S.sign = SIGNS.find(s => s.id === id && on[id]) || SIGNS.find(s => on[s.id]); lit(); placeBoy(true); say(); st.fresh(); } });
 const lit = () => { signs.set(S.sign.id, true); signs.show(SIGNS.filter(s => on[s.id]).map(s => s.id)); };
 const playing = ui.play(() => { sound.wake(); if (S.run) return play(false); if (S.up) { S.eve = 0; S.grown = false; granary.later(false); } else { S.blow = 0; S.t = CFG.every; S.answers = []; S.stand = 0; } play(true); });
 const slider = ui.track({ name: 'blow', inline: true, min: 1, max: 20, step: 1, value: 1, title: 'Blow', onInput: v => { if (S.up) { S.eve = (v - 1) / 19; S.grown = false; granary.later(false); } else { S.blow = v; S.run = false; placeBoy(true); } play(false); say(); } });

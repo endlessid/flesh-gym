@@ -328,22 +328,32 @@ No page was changed.
 
 ## 09, laid out again
 
-Still round 09. Not one option was added, dropped or changed. Only the pages round them are new.
+Still round 09. Not one option was added, dropped or changed. Only the pages round them are new. It took two passes.
 
-**Designer's feedback.**
+**Designer's feedback on the first layout.**
 - Far too many words, and a screen full of moving previews is overwhelming.
 - On the front page round 09 lay spread out, unlike every round before it. It should unfold instead.
 - Every page carried too much at once. The controls filled the screen, and that made choosing confusing.
 - The names of the options were hard to understand. They should explain, and stay short.
-- Where a title is enough, there is no note behind it.
-- As plain as possible, but he must still be able to get to every option and every stage, in more than one way.
+- He must still be able to get to every option and every stage, in more than one way.
 
-**Decided.**
-- Three choices, three places, the same on all six pages: which option on the left, which stage at the bottom, which camera at the top right. On a phone the list of options unfolds from one bar under the picture.
-- Everything else (a line on the idea, one point for, one against, the cost, sizes, extra tools) sits behind "Details", which is closed.
-- One still picture for each option. Nothing moves until he presses play.
-- The overview is now "Compare and pick": six rows, one open at a time. What is marked there is marked on the pages as well.
-- The front page gives every round one line. Rounds with several pages unfold.
+**First pass: dropped.** Names only, everything else hidden behind "Details". He called it bare bones: words that say what a thing does are needed.
+
+**What he said about that.**
+- The old pages were not that bad. What they lacked was weight: nothing was bigger, stronger or earlier than anything else, and there was too much of it.
+- He wants the balance: short and clear, but enough to decide. The important things in the right place.
+- Not a page that sells something, no effects. Closer to the debug tool of a game, or to websites with complex functions. Signs in a station were only an example of clear information, not something to copy.
+- On the front page: a title, one plain sentence, and one still picture for each round.
+- Learn from something that already exists, such as a well-known skill for tool interfaces.
+
+**Second pass: decided.** What was learned is in `.claude/skills/page-design/`.
+- Built like a workshop for parts. Left: the six questions, the open one unfolded into its numbered options. Above the picture: from where. Below it: when. Under that, in words: the option's name in the largest type, one line on what it does, one reason for, one against, the cost as a bar, and "Keep" and "Drop".
+- Four sizes of text and no more. Grey everywhere, so that the red of the pictures is the only strong colour. Blue means "this one is open", green "kept", red "dropped".
+- Every option has a number: A4 is the fourth of question A. He can answer with that.
+- On a phone the picture and its controls stay, the words scroll under them, and "Keep", "Drop" and the steps to either side stay at the bottom.
+- "Compare all" shows one question at a time, one still picture and one line for each option. The same column on the left moves through both.
+- The front page gives every round a picture, a title and a sentence. Round 09 stands out, and its six parts unfold.
+- The older rounds stay as they are.
 - The long texts moved to `09-shared/notes/options.md`, for the page in `handoff/`.
 
 **New names.** The old ones, still used in the entry on round 09 and in its notes, stand in brackets.

@@ -89,7 +89,7 @@ st.canvas.addEventListener('wheel', e => { if (st.look.walk) st.look.far = clamp
 
 // ---------------------------------------------------------------- panel
 let playing = null;
-const pickWay = ui.list({ name: 'way', about: id => WAYS.find(w => w.id === id), onPick: id => { S.way = WAYS.find(w => w.id === id); S.t = 0; S.playing = false; apply(st.look.name || 'finds'); if (S.moment !== 'morning') play(!AUTO, 0); else playing?.set(false); } });
+const pickWay = ui.list({ name: 'way', onPick: id => { S.way = WAYS.find(w => w.id === id); S.t = 0; S.playing = false; apply(st.look.name || 'finds'); if (S.moment !== 'morning') play(!AUTO, 0); else playing?.set(false); } });
 playing = ui.play(() => { sound.wake(); if (S.moment === 'morning') { pickMoment.set('night'); return; } const a = acts(); play(!S.playing, S.t >= a.d - 0.02 ? 0 : S.t); });
 const pickMoment = ui.when({ name: 'moment', options: MOMENTS, value: S.moment, onPick: id => { sound.wake(); const was = S.moment; S.moment = id; S.t = 0; apply(id === 'morning' ? (was === 'morning' ? st.look.name : 'finds') : 'cut'); if (id !== 'morning') play(!AUTO, 0); else play(false); } });
 const slide = ui.track({ name: 'time', title: 'How far he has got', onInput: v => { const a = acts(); if (!a) return; S.playing = false; playing.set(false); S.t = v / 100 * a.d; pose(); look(); } });

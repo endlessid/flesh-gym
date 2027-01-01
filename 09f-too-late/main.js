@@ -92,13 +92,13 @@ const viewsOf = s => ({
   how: { label: 'Cutaway', from: s.how.from, at: s.how.at, fov: s.how.fov, off: true, free: 3 },
 });
 st.onView((n, v) => { if (!ready) return; const was = S.view; S.view = n; turned.turn = turned.lift = 0; turned.zoom = 1; turned.last = null; if (n === 'left') { if (S.playing) stop(); S.wait = 0; S.tug = 99; S.tugged = false; w.clearFx(); sound.on && sound.air(0.4); } if (n === 'yard') { if (S.playing) stop(); w.clearFx(); } if ((was === 'left' || was === 'yard') && n !== was && !S.playing) { sound.quiet(); rewind(S.t); } extras(); picture(0); });
-let ready = false; const pickScene = ui.list({ name: 'scene', about: id => ALL.find(s => s.id === id), onPick: id => choose(id) });
+let ready = false; const pickScene = ui.list({ name: 'scene', onPick: id => choose(id) });
 const playing = ui.play(() => S.playing ? stop() : play(S.t > 0.02 && S.t < S.s.end - 0.05 ? S.t : 0)), strip = createStrip(st, { onSeek: t => { sound.wake(); seek(t); }, onHold: v => { S.held = v; } });
-const tools = ui.tools([{ name: 'touch', label: 'Touch the strap', onClick: () => { sound.wake(); if (S.view !== 'left') st.view('left'); touch(); } }, { name: 'later', label: 'Weeks later', onClick: () => { sound.wake(); const v = !S.sprout; if (S.view !== 'left') st.view('left'); S.sprout = v; S.wait = 9; extras(); picture(0); } }]);
+const tools = ui.tools([{ name: 'touch', label: 'Touch the strap', act: true, onClick: () => { sound.wake(); if (S.view !== 'left') st.view('left'); touch(); } }, { name: 'later', label: 'Weeks later', onClick: () => { sound.wake(); const v = !S.sprout; if (S.view !== 'left') st.view('left'); S.sprout = v; S.wait = 9; extras(); picture(0); } }]);
 function extras() { tools.touch.hidden = S.s.id !== 'back'; tools.later.hidden = S.s.id !== 'lets-go'; tools.later.setAttribute('aria-pressed', String(S.sprout && S.view === 'left')); }
 function touch() { if (S.tugged) return; S.tugged = true; S.tug = 0; if (sound.on) { sound.squelch(0.15); setTimeout(() => { sound.creak(0.6); sound.knock(0.35); }, 1450); } }
 function choose(id) {
-  const s = ALL.find(x => x.id === id) || ALL[0]; if (S.playing) stop(); S.s = s; S.t = 0; S.wait = 0; S.tug = 99; S.tugged = S.sprout = false; w.clearFx(); beat = 0; jobs = AUTO ? [] : [s.shut + 0.2, s.rest, s.run + 1.6, s.run + 2.4, s.run + 3.1, s.run + 4.4, s.end]; strip.fill(s.all, s.end, [[s.shut, 'trapped'], [s.run, 'she runs']]);
+  const s = ALL.find(x => x.id === id) || ALL[0]; if (S.playing) stop(); S.s = s; S.t = 0; S.wait = 0; S.tug = 99; S.tugged = S.sprout = false; w.clearFx(); beat = 0; jobs = AUTO ? [] : [s.shut + 0.2, s.rest, s.run + 1.6, s.run + 2.4, s.run + 3.1, s.run + 4.4, s.end]; strip.fill(s.all, s.end, [[s.shut, 'He is trapped'], [s.run, 'She runs']]);
   ready = true; extras(); st.setViews(viewsOf(s), 'scene');
 }
 // the strap can be touched in the picture as well

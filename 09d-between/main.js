@@ -63,7 +63,7 @@ function doPush() { S.push = S.time; sound.air?.(1); setTimeout(() => sound.air?
 function burst() { const P = S.P, [cx, cy] = P.id === 'pit' ? [0, 0.1] : P.id === 'above' ? [0, 2.6] : P.id === 'gulf' ? [0, 0.4] : [0, 1.3]; for (let i = 0; i < 26; i++) puffs.put(cx + rnd(-1.2, 1.2), cy + rnd(-0.8, 0.8), P.id === 'gulf' ? rnd(-2, 0.4) : 0.35 + rnd(0, 0.3), rnd(-0.4, 0.4), rnd(0, 0.5), rnd(0.2, 0.9), { strong: 0.20, life: rnd(1.2, 2.4) }); for (let i = 0; i < 60; i++) bits.put(rnd(-1.4, 1.4), rnd(1.6, 2.3), rnd(0.1, 0.9), rnd(-0.2, 0.2), 0, rnd(0, 0.4), rnd() < 0.5 ? 0x8a7a66 : 0x4a3f36, 1.6); st.shake(0.05); sound.slam?.(0.5); S.wave = 0.01; }
 
 // ---------------------------------------------------------------- panel
-let state = null; const pick = ui.list({ name: 'place', about: id => PLACES.find(p => p.id === id), onPick: id => { sound.wake(); apply(id); } });
+let state = null; const pick = ui.list({ name: 'place', onPick: id => { sound.wake(); apply(id); } });
 ui.act({ name: 'push', label: 'Push it', onClick: () => { sound.wake(); doPush(); } });
 state = ui.when({ name: 'shut', options: [{ id: 'open', label: 'Open' }, { id: 'closed', label: 'Closed' }], value: 'open', onPick: id => { sound.wake(); if (id === 'open') S.shut = S.shutting = 0; else S.shutting = 1; if (AUTO) S.shut = S.shutting; show(); st.fresh(); } });
 ui.tools([

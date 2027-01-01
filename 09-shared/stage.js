@@ -1,28 +1,27 @@
 // The Flesh, round 09: the frame every page of this round shares. Canvas, camera, controls, labels, loop, test hooks.
 // A page makes one stage, puts its things into stage.scene, builds its controls with stage.ui and starts the loop.
-// Three things can be chosen, and each has its own place: which option in the list, when at the bottom of the picture, from where at its top.
-// Everything else waits behind "Details". Names stand alone: no captions, no headings, no explanations beside them.
+// The page is built like a workshop for parts: what there is on the left, the picture in the middle with its tools above and its time below it, and under
+// that what the open option does, why, why not, and what it costs. Nothing lies on top of the picture but what belongs to the picture.
 import * as THREE from '../vendor/three.module.js';
 import { surroundings } from '../06a-looks/room.js';
-import { QUESTIONS, question } from './options.js';
+import { question, numberOf, COSTS } from './options.js';
 import { markOf, toggleMark, onMarks } from './marks.js';
+import { shell, make, icon, meter, narrow } from './shell.js';
 export { THREE };
 
 export const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, lerp = (a, b, k) => a + (b - a) * k;
 export const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 export const Q = new URLSearchParams(location.search), AUTO = Q.get('auto') === '1';
 export const PHONE = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 820;
-const make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 
 export function createStage({ key, exposure = 1.1, background = 0x0a0807, env = 0.36, fov = 50, near = 0.05, far = 60 }) {
   document.body.classList.add('page');
-  const canvas = make('canvas', { id: 'c' }), tagBox = make('div', { id: 'tags' }), hint = make('p', { id: 'hint' }), viewBox = make('div', { id: 'views' }), viewMenu = make('select', { id: 'viewmenu' }), noteBox = make('p', { id: 'note' }), dark = make('div', { id: 'dark' }), caption = make('p', { id: 'caption' }), wait = make('div', { id: 'wait' }), lines2 = make('div', { id: 'tracks' }), when = make('div', { id: 'when' }), foot = make('div', { id: 'foot' }, hint, noteBox, lines2, when);
-  tagBox.setAttribute('aria-hidden', 'true'); noteBox.setAttribute('aria-live', 'polite'); viewBox.setAttribute('role', 'group'); for (const o of [viewBox, viewMenu]) o.setAttribute('aria-label', 'Camera'); wait.setAttribute('role', 'status'); wait.setAttribute('aria-label', 'Loading');
-  const box = make('div', { id: 'stage' }, canvas, dark, tagBox, viewBox, viewMenu, foot, caption, wait), panel = make('div', { id: 'panel' }), Q9 = question(key);
-  // the title is also the way to the other questions
-  const title = make('select', { id: 'where' }, ...QUESTIONS.map(q => make('option', { value: q.page, textContent: `09${q.key.toUpperCase()}  ${q.title}`, selected: q === Q9 })), make('hr'), make('option', { value: '09-overview', textContent: 'Compare and pick' }), make('option', { value: '', textContent: 'All releases' }));
-  title.setAttribute('aria-label', 'Question'); title.onchange = () => { const to = title.value; title.value = Q9.page; location.href = to ? `../${to}/index.html` : '../index.html'; };
-  panel.append(title); document.body.append(panel, box);
+  const canvas = make('canvas', { id: 'c' }), tagBox = make('div', { id: 'tags' }), hint = make('p', { id: 'hint' }), noteBox = make('p', { id: 'note' }), dark = make('div', { id: 'dark' }), caption = make('p', { id: 'caption' }), wait = make('div', { id: 'wait' }), lines2 = make('div', { id: 'tracks' });
+  tagBox.setAttribute('aria-hidden', 'true'); noteBox.setAttribute('aria-live', 'polite'); wait.setAttribute('role', 'status'); wait.setAttribute('aria-label', 'Loading');
+  const viewBox = make('div', { id: 'views' }), show = make('div', { id: 'show' }), tool = make('div', { id: 'tool' }, viewBox, show), when = make('div', { id: 'when' }), info = make('section', { id: 'info' }), more = make('div', { id: 'more' }), Q9 = question(key), frame = shell(key);
+  viewBox.setAttribute('role', 'group'); viewBox.setAttribute('aria-label', 'Camera'); show.setAttribute('role', 'group'); show.setAttribute('aria-label', 'Show');
+  const box = make('div', { id: 'stage' }, canvas, dark, tagBox, make('div', { id: 'foot' }, hint, noteBox, lines2), caption, wait);
+  document.body.append(frame.head, frame.side, tool, box, when, info);
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: AUTO });
   let ratio = AUTO ? 1 : Math.min(devicePixelRatio || 1, PHONE ? 1.6 : 2);
@@ -44,14 +43,13 @@ export function createStage({ key, exposure = 1.1, background = 0x0a0807, env = 
     const v = views[name]; if (!v) return false; look.name = name; look.fov = v.fov || fov; look.free = v.free ?? 1.1; look.raw = !!v.raw;
     if (v.route) { look.walk = { ...curveOf(v), back: v.back ?? 2.1, eye: v.eye ?? 1.72, ahead: v.ahead ?? 1.1 }; if (!keep) { look.s = v.start ?? 0; } look.yaw = look.pitch = 0; }
     else { look.walk = null; const d = V.set(...v.from).sub(V2.set(...v.at)); look.at.set(...v.at); look.turn = look.turn0 = Math.atan2(d.x, d.z); look.lift = look.lift0 = Math.asin(d.y / d.length()); look.far = Math.max(d.length(), need(v)); look.far0 = look.far; }
-    for (const b of viewBox.children) b.setAttribute('aria-pressed', String(b.dataset.id === name)); viewMenu.value = name;
+    for (const b of viewBox.children) b.setAttribute('aria-pressed', String(b.dataset.id === name));
     onView?.(name, v); placeTags(); return true;
   }
   function setViews(list, start) {
-    views = list; const named = Object.entries(list).filter(([, v]) => v.label); viewBox.replaceChildren(...named.map(([id, v]) => { const b = make('button', { type: 'button', textContent: v.label }); b.dataset.id = id; b.onclick = () => view(id); return b; })); viewMenu.replaceChildren(...named.map(([id, v]) => make('option', { value: id, textContent: v.label })));
+    views = list; const named = Object.entries(list).filter(([, v]) => v.label); viewBox.replaceChildren(...named.map(([id, v]) => { const b = make('button', { type: 'button', textContent: v.label }); b.dataset.id = id; b.onclick = () => view(id); return b; }));
     const keep = look.name && list[look.name] ? look.name : start || Object.keys(list)[0]; view(keep, look.name === keep);
   }
-  viewMenu.onchange = () => view(viewMenu.value);
   // said once in a visit, and gone with the first touch
   { let told = false; try { told = !!sessionStorage.getItem('flesh-09-told'); sessionStorage.setItem('flesh-09-told', '1'); } catch { /* no storage here: it is said on every page */ } if (!told && !AUTO) { hint.textContent = 'Drag to look around'; setTimeout(() => hint.classList.add('gone'), 5000); } else hint.classList.add('gone'); }
   function placeCamera() {
@@ -87,22 +85,24 @@ export function createStage({ key, exposure = 1.1, background = 0x0a0807, env = 
   function placeTags() { const w = canvas.clientWidth, h = canvas.clientHeight; for (const { el, p } of tags) { V.copy(p).project(camera); const on = V.z < 1 && Math.abs(V.x) < 1.12 && Math.abs(V.y) < 1.08; el.style.display = on ? '' : 'none'; if (on) { const half = el.offsetWidth / 2 + 4, x = clamp((V.x * 0.5 + 0.5) * w, half, w - half), y = clamp((-V.y * 0.5 + 0.5) * h, 14, h - 14); el.style.transform = `translate(-50%, -50%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`; } } }
 
   // ---------------------------------------------------------------- the controls
-  const controls = {}, press = (b, on) => b.setAttribute('aria-pressed', String(!!on)); let facts = null, menu = null, stageOf = null, playOf = null;
+  const controls = {}, press = (b, on) => b.setAttribute('aria-pressed', String(!!on)); let menu = null, stageOf = null, playOf = null;
   const button = (text, onclick, cls = '') => make('button', { type: 'button', textContent: text, className: cls, onclick });
   const trackBox = (i, c) => { const read = make('output'), l = make('label', { className: 'track' }, i, read); c.read = t => { if (read.textContent !== t) read.textContent = t; }; c.show = v => { l.hidden = !v; }; c.box = l; return l; };
   const ui = {
-    // which option. One list of names, and below it: keep, drop, details. On a phone the list folds into one bar with a step to either side.
-    // about(id): { good, bad } for the details. several: the page itself decides what a tap does and tells the list with show()
-    list({ name, onPick, about, several }) {
-      const items = Q9.items, open = button('', () => fold(panel.classList.contains('open') ? false : true), 'now'), rows = make('div', { id: 'list' }), step = d => { const i = items.findIndex(o => o.id === c.value); tap(items[(i + d + items.length) % items.length].id, false); };
+    // which option: a list of numbers and names, and under the picture what the open one does.
+    // several: the page itself decides what a tap does and tells the list with show()
+    list({ name, onPick, several }) {
+      const items = Q9.items, rows = make('div', { id: 'list' }), step = d => { const i = items.findIndex(o => o.id === c.value); c.set(items[(i + d + items.length) % items.length].id); };
       const c = { value: null, options: items, set(id, quiet) { if (!items.some(o => o.id === id)) return false; c.value = id; if (!several) c.show([id]); else paint(); if (!quiet) onPick?.(id); return true; }, show(ids) { c.lit = ids; paint(); }, lit: [] };
-      const fold = v => { panel.classList.toggle('open', v); open.setAttribute('aria-expanded', String(v)); }, tap = (id, shut = true) => { c.set(id); if (shut && !c.stay) fold(false); };
-      rows.setAttribute('role', 'group'); rows.setAttribute('aria-label', Q9.title); rows.append(...items.map(o => { const b = button(o.name, () => tap(o.id)); b.dataset.id = o.id; return b; }));
-      const keep = button('Keep', () => mark('keep'), 'keep'), drop = button('Drop', () => mark('drop'), 'drop'), more = button('Details', () => { const v = facts.hidden; facts.hidden = !v; press(more, v); more.setAttribute('aria-expanded', String(v)); panel.classList.toggle('told', v); }), mark = v => { toggleMark(key, c.value, v); paint(); };
-      const line = make('p'), good = make('p', { className: 'plus' }), bad = make('p', { className: 'minus' }), cost = make('p'); facts = make('div', { id: 'facts', hidden: true }, line, good, bad, cost); facts.setAttribute('aria-live', 'polite');
-      function paint() { const o = items.find(q => q.id === c.value); for (const b of rows.children) { press(b, c.lit.includes(b.dataset.id)); b.dataset.mark = markOf(key, b.dataset.id); } if (!o) return; const m = markOf(key, o.id), a = about?.(o.id) || {}; press(keep, m === 'keep'); press(drop, m === 'drop'); open.textContent = c.lit.length > 1 ? `${o.name} +${c.lit.length - 1}` : o.name; open.dataset.mark = m; line.textContent = o.line; good.textContent = a.good || ''; bad.textContent = a.bad || ''; cost.textContent = `Cost: ${o.cost.toLowerCase()}`; }
-      const back = button('‹', () => step(-1), 'step'), on = button('›', () => step(1), 'step'); back.setAttribute('aria-label', 'Previous'); on.setAttribute('aria-label', 'Next');
-      panel.append(make('div', { id: 'bar' }, back, open, on), rows, make('div', { id: 'marks' }, keep, drop, more), facts); onMarks(paint); controls[name] = c; menu = { step, c }; return c;
+      rows.setAttribute('role', 'group'); rows.setAttribute('aria-label', Q9.title); rows.append(...items.map((o, i) => { const b = make('button', { type: 'button', onclick: () => c.set(o.id) }, make('i', { textContent: i + 1 }), make('span', { textContent: o.name })); b.dataset.id = o.id; return b; }));
+      const sign = (v, word, name2) => { const b = make('button', { type: 'button', className: v, onclick: () => { toggleMark(key, c.value, v); paint(); } }, icon(name2), word); return b; }, keep = sign('keep', 'Keep', 'yes'), drop = sign('drop', 'Drop', 'no');
+      const no = make('b'), called = make('span'), line = make('p', { className: 'line' }), fact = (word, cls) => { const d = make('dd'); facts.append(make('div', { className: cls }, make('dt', { textContent: word }), d)); return d; }, facts = make('dl'), plus = fact('For', 'plus'), minus = fact('Against', 'minus'), cost = fact('Cost', 'price');
+      const arrow = (d, word, n) => { const b = make('button', { type: 'button', onclick: () => step(d) }, icon(n)); b.setAttribute('aria-label', word); b.className = 'step'; return b; };
+      info.setAttribute('aria-live', 'polite'); info.append(make('div', { className: 'read' }, make('div', { className: 'what' }, make('h1', {}, no, called), line), facts, more), make('div', { className: 'marks' }, arrow(-1, 'Previous', 'back'), keep, drop, arrow(1, 'Next', 'on')));
+      more.append(make('h2', { textContent: Q9.title }), make('p', { className: 'ask', textContent: Q9.ask }));
+      function paint() { const o = items.find(q => q.id === c.value); for (const b of rows.children) { const m = markOf(key, b.dataset.id); press(b, c.lit.includes(b.dataset.id)); if (b.dataset.mark !== m) { b.dataset.mark = m; b.querySelector('svg')?.remove(); if (m) b.append(icon(m === 'keep' ? 'yes' : 'no')); } } if (!o) return; const m = markOf(key, o.id); press(keep, m === 'keep'); press(drop, m === 'drop'); no.textContent = numberOf(key, o.id); called.textContent = c.lit.length > 1 ? `${o.name} + ${c.lit.length - 1} more` : o.name; line.textContent = o.line; plus.textContent = o.plus; minus.textContent = o.minus; cost.replaceChildren(meter(COSTS.indexOf(o.cost) + 1, o.cost)); }
+      // the same list stands in the column on a wide screen and under the words on a phone
+      const put = () => (narrow.matches ? more : frame.slot).append(rows); narrow.addEventListener('change', put); put(); onMarks(paint); controls[name] = c; menu = { step, c, at: i => items[i] && c.set(items[i].id) }; return c;
     },
     // when: the stages of this question, in order
     when({ name, options, value, onPick }) {
@@ -111,15 +111,15 @@ export function createStage({ key, exposure = 1.1, background = 0x0a0807, env = 
     },
     play(onClick) { const b = button('', () => onClick(), 'play'), c = { el: b, click: () => b.click(), set(v) { press(b, v); b.setAttribute('aria-label', v ? 'Stop' : 'Play'); } }; c.set(false); when.append(b); controls.play = playOf = c; return c; },
     act({ name, label, onClick }) { const b = button(label, () => onClick(b), 'act'); when.append(b); controls[name] = { click: () => b.click(), el: b }; return b; },
-    // a slider in the picture. inline: beside the play button instead of on a line of its own
+    // a slider along the lower edge of the picture. inline: beside the play button instead
     track({ name, min = 0, max = 100, step = 1, value = 0, onInput, title, inline }) {
-      const i = make('input', { type: 'range', min, max, step }); i.value = value; i.setAttribute('aria-label', title); i.oninput = () => onInput?.(+i.value); const c = { get value() { return +i.value; }, set(v, quiet) { i.value = v; if (!quiet) onInput?.(+i.value); }, el: i, held: () => document.activeElement === i && i.matches(':active') };
+      const i = make('input', { type: 'range', min, max, step }); i.value = value; i.setAttribute('aria-label', title); const at = () => i.style.setProperty('--at', `${(i.value - min) / (max - min) * 100}%`); at(); i.oninput = () => { at(); onInput?.(+i.value); }; const c = { get value() { return +i.value; }, set(v, quiet) { i.value = v; at(); if (!quiet) onInput?.(+i.value); }, el: i, held: () => document.activeElement === i && i.matches(':active') };
       (inline ? when : lines2).append(trackBox(i, c)); if (inline) stageOf = { step: d => c.set(c.value + d * step) }; controls[name] = c; return c;
     },
-    // small switches, at the top of the details
-    tools(list) { const r = make('div', { className: 'tools' }), out = {}; for (const o of list) { const b = button(o.label, () => o.onClick(b)); press(b, false); r.append(b); controls[o.name] = { click: () => b.click(), el: b }; out[o.name] = b; } facts.prepend(r); return out; },
+    // switches for the picture, at the right end of the line above it. act: it does something once instead of staying on
+    tools(list) { const out = {}; for (const o of list) { const b = button(o.label, () => o.onClick(b), o.act ? '' : 'tick'); if (!o.act) press(b, false); show.append(b); controls[o.name] = { click: () => b.click(), el: b }; out[o.name] = b; } return out; },
   };
-  addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return; const k = e.key; if (k === 'ArrowDown' || k === 'ArrowUp') menu?.step(k === 'ArrowDown' ? 1 : -1); else if (k === 'ArrowRight' || k === 'ArrowLeft') stageOf?.step(k === 'ArrowRight' ? 1 : -1); else if (k === ' ' && e.target.tagName !== 'BUTTON') playOf?.click(); else return; e.preventDefault(); });
+  addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return; const k = e.key; if (k === 'ArrowDown' || k === 'ArrowUp') menu?.step(k === 'ArrowDown' ? 1 : -1); else if (k === 'ArrowRight' || k === 'ArrowLeft') stageOf?.step(k === 'ArrowRight' ? 1 : -1); else if (k === ' ' && e.target.tagName !== 'BUTTON') playOf?.click(); else if (/^[0-9]$/.test(k)) menu?.at((+k + 9) % 10); else return; e.preventDefault(); });
   let noteTimer = 0;
   const note = (t, seconds = 0) => { noteBox.textContent = t || ''; noteTimer = seconds; };
   // go dark, change something, come back: for the time between two visits
