@@ -29,11 +29,11 @@ It is the frame of a workshop for user-interface parts: what there is, the thing
 | Left column | The questions, the open one unfolded into its numbered options | list |
 | Line above the picture | From where (left end), what to show (right end) | tabs, tick boxes |
 | The picture | Nothing but what belongs to the picture: sizes, spoken lines, a scrubber at its lower edge | - |
-| Line below the picture | Play, and when | one round button, one segmented control |
+| Line below the picture | Play, and when | one button, one segmented control |
 | Panel under that | Name, one line, for, against, cost, keep and drop | text, two buttons |
 
 - One kind of choice has one place and one kind of control, the same on every page. Two controls that lead to the same thing are one too many.
-- The way through the pages keeps quiet: grey, small, always in the same place. It must not compete with the picture or the name.
+- The way through the pages keeps quiet: dim, small, always in the same place. It must not compete with the picture or the name.
 - The panel has a fixed height, so that nothing jumps when one flips.
 - A phone is laid out anew, not squeezed: picture and its controls stay on top, the words scroll under them, the buttons pressed most are at the bottom under the thumb. At 390 by 700 the name, the line and both reasons are in sight without scrolling.
 
@@ -43,10 +43,10 @@ Four steps of text, and no fifth:
 
 | Step | For | Size on a wide screen | Colour |
 |---|---|---|---|
-| Lead | the open option's name | 24, bold | white |
-| Read | what it does | 16 | light grey |
-| Press | options, tabs, buttons, reasons | 14.5 | light grey; the open one white and bold |
-| Label | "For", "Cost", numbers | 13 | grey |
+| Lead | the open option's name | 24, bold | ink |
+| Read | what it does | 16 | text |
+| Press | options, tabs, buttons, reasons | 14.5 | text; the open one ink and bold |
+| Label | "For", "Cost", numbers | 13 | quiet |
 
 - Weight and colour separate more than size does. Two sizes one point apart separate nothing.
 - Blur your eyes at a screenshot. One thing has to stand out, then a second. If it is an even carpet, it is not done.
@@ -55,7 +55,20 @@ Four steps of text, and no fifth:
 
 ## Colour
 
-Grey ground, because the pictures are red and brown. Each colour has one meaning: blue is "open" and the main button, green is "kept", red is "dropped". A colour never stands alone: there is a tick, a cross or a word with it. No gradients, no glow, no blur.
+The colours of the first rounds: soot, parchment, blood and lantern light. A cool grey with a blue accent was tried and read as the website of a software company.
+
+| Name | Value | Meaning |
+|---|---|---|
+| ground, raised, pressed | `#151010`, `#241b18`, `#3a2b23` | three steps of soot |
+| ink, text, quiet | `#f3e8d2`, `#d3c5aa`, `#9c8b74` | parchment: leads, is read, steps back |
+| open | `#e6a94f` | ochre: this one is open |
+| go | `#d2702f` | ember: the one thing to press first |
+| keep, drop | `#a3bd6c`, `#dd6a57` | moss and red: kept, dropped |
+| blood | `#b8362f` | the title, nothing else |
+
+A colour never stands alone: there is a tick, a cross or a word with it. No gradients, no glow, no blur. Corners are nearly square (3 px), which is what is left of the pixel look of the first rounds.
+
+**The title has lettering of its own**, a blackletter drawn in pixels (`fonts/title.css`), at 24, 48 or 72 px. It is for "The Flesh" only. Everything that has to be read or pressed stays in the plain system font.
 
 ## Words
 

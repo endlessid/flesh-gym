@@ -105,6 +105,7 @@ What he asked for, for every page from now on. How to get there is in `.claude/s
 - **Weight.** One thing leads on every screen, the next is read after it, the rest stays quiet. If everything has the same size and strength, it is wrong, however little there is.
 - **Short, but enough to decide.** Always in sight: the name of the open option, one line that says what it does, one reason for, one against, and the cost. Nothing longer. Neither walls of text nor names alone.
 - **A tool, not a shop window.** Like a debug tool or a workshop for parts. No effects, no decoration, no imitation of things from the real world.
+- **Colours and mood of the project**: soot, parchment, blood, lantern light, nearly square corners. Not the cool grey and blue of a software website. Lettering with character in very few places: the title, and that is all.
 - **Every kind of choice has one place**: which option on the left, from where above the picture, when below it, the words under that.
 - **Names explain** in two to five words: "Hangs from the ceiling", not "Hangs in the roof". Options are numbered, so that he can answer "A4".
 - **Numbers are digits**, always: "Compare all 50", "6 parts", "20 blows". Never written out as words.

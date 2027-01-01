@@ -348,7 +348,8 @@ Still round 09. Not one option was added, dropped or changed. Only the pages rou
 
 **Second pass: decided.** What was learned is in `.claude/skills/page-design/`.
 - Built like a workshop for parts. Left: the six questions, the open one unfolded into its numbered options. Above the picture: from where. Below it: when. Under that, in words: the option's name in the largest type, one line on what it does, one reason for, one against, the cost as a bar, and "Keep" and "Drop".
-- Four sizes of text and no more. Grey everywhere, so that the red of the pictures is the only strong colour. Blue means "this one is open", green "kept", red "dropped".
+- Four sizes of text and no more.
+- Colours: first a cool grey with blue. He said it looked like the website of a software company, and that he liked the colours of the first rounds better, with their touch of old pixel games. Now soot, parchment, blood and lantern light again, nearly square corners, and a title in a blackletter drawn in pixels. That lettering stays on the title.
 - Every option has a number: A4 is the fourth of question A. He can answer with that.
 - On a phone the picture and its controls stay, the words scroll under them, and "Keep", "Drop" and the steps to either side stay at the bottom.
 - "Compare all" shows one question at a time, one still picture and one line for each option. The same column on the left moves through both.
